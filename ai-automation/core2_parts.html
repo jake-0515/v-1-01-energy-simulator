@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2차시 — 정보 통신과 자동화 · 전기·전자 부품 (압축본)</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI','Malgun Gothic',sans-serif; background:linear-gradient(160deg,#0f172a,#1e293b); color:#e2e8f0; min-height:100vh; }
+.container { max-width:980px; margin:0 auto; padding:20px 18px 80px; }
+.top-nav { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; flex-wrap:wrap; gap:8px; }
+.top-nav a { color:#7dd3fc; text-decoration:none; font-size:.9rem; }
+h1 { color:#86efac; font-size:1.55rem; margin-bottom:6px; }
+.lesson-tag { display:inline-block; background:#4ade80; color:#1e293b; font-weight:800; border-radius:8px; padding:3px 12px; font-size:.8rem; margin-bottom:10px; }
+.unit-tag { display:inline-block; background:#334155; color:#94a3b8; border-radius:8px; padding:3px 10px; font-size:.75rem; margin-left:6px; }
+.goal-box { background:rgba(74,222,128,.08); border-left:4px solid #4ade80; border-radius:0 12px 12px 0; padding:12px 16px; margin:12px 0 14px; font-size:.9rem; line-height:1.7; }
+.goal-box b { color:#86efac; }
+.flow-bar { display:flex; gap:6px; flex-wrap:wrap; background:rgba(15,23,42,.6); border:1px solid #334155; border-radius:12px; padding:10px 12px; margin-bottom:26px; font-size:.76rem; color:#94a3b8; }
+.flow-bar span { background:#1e293b; border:1px solid #475569; border-radius:999px; padding:4px 11px; white-space:nowrap; }
+.flow-bar span b { color:#86efac; }
+.step-title { font-size:1.2rem; color:#86efac; margin:36px 0 6px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.step-num { background:#22c55e; color:#0f172a; width:28px; height:28px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:.9rem; flex-shrink:0; }
+.step-time { font-size:.7rem; background:#334155; color:#94a3b8; border-radius:999px; padding:3px 10px; font-weight:600; }
+.step-desc { color:#94a3b8; font-size:.9rem; margin-bottom:14px; line-height:1.6; }
+.panel { background:rgba(30,41,59,.7); border:1px solid #475569; border-radius:16px; padding:20px; }
+.hook { margin-top:14px; background:rgba(74,222,128,.08); border-left:4px solid #4ade80; border-radius:0 12px 12px 0; padding:12px 14px; font-size:.88rem; line-height:1.7; }
+.hook b { color:#86efac; }
+.btn-main { background:linear-gradient(135deg,#4ade80,#16a34a); color:#0f172a; font-weight:800; border:none; border-radius:10px; padding:10px 22px; font-size:.92rem; cursor:pointer; font-family:inherit; }
+.btn-sub { background:#334155; color:#cbd5e1; border:1px solid #64748b; border-radius:10px; padding:9px 16px; font-size:.86rem; cursor:pointer; font-family:inherit; }
+/* 자동화 흐름 */
+.auto-flow { display:flex; align-items:stretch; justify-content:center; gap:10px; flex-wrap:wrap; }
+.af { flex:1; min-width:170px; max-width:260px; border:2px solid; border-radius:14px; padding:12px 14px; text-align:center; background:#0f172a; }
+.af.in { border-color:#fbbf24; } .af.proc { border-color:#38bdf8; } .af.out { border-color:#4ade80; }
+.af h4 { font-size:.95rem; margin-bottom:4px; } .af.in h4 { color:#fde68a; } .af.proc h4 { color:#7dd3fc; } .af.out h4 { color:#86efac; }
+.af p { font-size:.8rem; color:#cbd5e1; line-height:1.5; } .af .ex { display:block; margin-top:6px; font-size:.78rem; color:#94a3b8; }
+.af .body { font-size:1.4rem; }
+.afarrow { display:flex; align-items:center; font-size:1.4rem; color:#86efac; }
+@media(max-width:640px){ .afarrow{transform:rotate(90deg)} }
+.pins { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; font-size:.84rem; }
+.pins span { background:#1e293b; border:1px solid #475569; border-radius:999px; padding:5px 12px; }
+.pins b { color:#fde68a; }
+/* 부품 카드 */
+.parts { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+@media(max-width:760px){ .parts{grid-template-columns:1fr} }
+.part { background:#0f172a; border:2px solid #475569; border-radius:14px; padding:14px; }
+.part.in { border-color:rgba(251,191,36,.6); } .part.out { border-color:rgba(74,222,128,.6); }
+.part h4 { font-size:1rem; margin-bottom:6px; } .part.in h4 { color:#fde68a; } .part.out h4 { color:#86efac; }
+.part .def { font-size:.85rem; line-height:1.6; color:#e2e8f0; margin-bottom:8px; }
+.part .def b { color:#7dd3fc; }
+.part .ex { font-size:.78rem; color:#94a3b8; margin-top:8px; line-height:1.5; }
+.lab { background:#1e293b; border-radius:10px; padding:10px; margin-top:6px; }
+.lab svg { width:100%; height:auto; display:block; }
+.ctl { font-size:.8rem; font-weight:700; display:flex; justify-content:space-between; margin-top:6px; }
+.ctl span { color:#fde68a; }
+input[type=range] { width:100%; accent-color:#4ade80; }
+.seg { display:flex; gap:5px; flex-wrap:wrap; margin-top:6px; }
+.seg button { flex:1; min-width:52px; background:#0f172a; border:2px solid #475569; border-radius:8px; padding:6px 4px; cursor:pointer; font-family:inherit; color:#e2e8f0; font-size:.78rem; font-weight:700; }
+.seg button.on { border-color:#4ade80; color:#86efac; background:rgba(74,222,128,.14); }
+.chk { display:flex; align-items:center; gap:6px; font-size:.8rem; margin-top:6px; } .chk input { accent-color:#4ade80; }
+.read { font-size:.8rem; line-height:1.55; margin-top:8px; padding:8px 10px; border-radius:8px; background:#0f172a; border:1px solid #334155; min-height:48px; }
+.read b { color:#fde68a; } .read.ok { border-color:#4ade80; } .read.warn { border-color:#f87171; }
+.etc { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
+.etc span { background:#1e293b; border:1px solid #475569; border-radius:999px; padding:4px 10px; font-size:.76rem; }
+/* 판별 */
+.sort-card { background:linear-gradient(135deg,#1e293b,#0f172a); border:2px solid #64748b; border-radius:14px; padding:16px; text-align:center; margin-bottom:12px; }
+.sort-card .e { font-size:2rem; display:block; } .sort-card .n { font-size:1rem; font-weight:700; }
+.sort-btns { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+.sort-btn { border-radius:12px; padding:10px 22px; font-size:.92rem; font-weight:800; cursor:pointer; font-family:inherit; border:2px solid; }
+.sort-btn.i { background:rgba(251,191,36,.12); border-color:#fbbf24; color:#fde68a; } .sort-btn.o { background:rgba(74,222,128,.12); border-color:#4ade80; color:#86efac; }
+.sort-btn:disabled { opacity:.5; cursor:default; }
+.sort-fb { text-align:center; margin-top:10px; font-size:.86rem; min-height:2.2em; line-height:1.5; } .sort-fb.ok { color:#4ade80; } .sort-fb.no { color:#f87171; }
+.sort-prog { text-align:center; font-size:.8rem; color:#94a3b8; margin-top:6px; }
+.tb { background:rgba(251,191,36,.07); border:1px dashed rgba(251,191,36,.45); border-radius:12px; padding:14px; margin-top:14px; font-size:.88rem; line-height:1.8; }
+.tb h4 { color:#fde68a; font-size:.92rem; margin-bottom:6px; }
+.tb input[type=text] { background:#0f172a; color:#fde68a; border:1px solid #64748b; border-radius:6px; padding:3px 8px; width:80px; font-family:inherit; text-align:center; }
+.tb .ox button { background:#334155; color:#e2e8f0; border:1px solid #64748b; border-radius:8px; padding:4px 14px; margin-right:4px; cursor:pointer; font-family:inherit; font-weight:800; }
+.tb .ox button.on { background:#16a34a; border-color:#4ade80; }
+.tb .fb { font-size:.82rem; margin-top:6px; } .tb .fb.ok { color:#4ade80; } .tb .fb.no { color:#f87171; }
+/* 정리/퀴즈 */
+.sum { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+.sum div { background:#1e293b; border-left:4px solid #4ade80; border-radius:0 10px 10px 0; padding:10px 12px; font-size:.86rem; line-height:1.6; }
+.sum b { color:#86efac; }
+.qz { margin-top:14px; }
+.qitem { background:#0f172a; border:1px solid #475569; border-radius:12px; padding:14px; margin-bottom:10px; }
+.qitem .qq { font-weight:700; font-size:.92rem; line-height:1.6; margin-bottom:8px; } .qitem .qq span { color:#c4b5fd; }
+.qopts { display:flex; flex-direction:column; gap:6px; }
+.qopts button { text-align:left; background:#1e293b; border:2px solid #475569; border-radius:9px; padding:8px 12px; color:#e2e8f0; cursor:pointer; font-family:inherit; font-size:.86rem; line-height:1.45; }
+.qopts button:hover:not(:disabled) { border-color:#a78bfa; }
+.qopts button.ok { border-color:#4ade80; background:#14532d; } .qopts button.no { border-color:#f87171; background:#7f1d1d; } .qopts button:disabled { cursor:default; }
+.qfb { font-size:.82rem; margin-top:8px; line-height:1.6; min-height:1.2em; } .qfb.ok { color:#4ade80; } .qfb.no { color:#fca5a5; }
+.qscore { text-align:center; font-size:.95rem; color:#fde68a; font-weight:700; margin-top:8px; }
+.next-link { display:block; text-align:center; margin-top:30px; }
+.next-link a { display:inline-block; background:linear-gradient(135deg,#38bdf8,#0284c7); color:#0f172a; font-weight:800; text-decoration:none; border-radius:12px; padding:13px 30px; font-size:1rem; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top-nav"><a href="core1_prompt.html">← 1차시: 프롬프트 엔지니어링</a><a href="index.html">🏠 홈</a></div>
+  <span class="lesson-tag">2차시</span><span class="unit-tag">04 정보 통신과 자동화 · 교과서 221~225쪽</span>
+  <h1>🔬 자동화와 전기·전자 부품 — 받아들이는 부품, 출력하는 부품</h1>
+  <div class="goal-box"><b>학습 목표</b> ① <b>자동화</b>를 입력 → 처리 → 출력으로 설명할 수 있다. ② 신호를 <b>받아들이는 부품</b>(밝기·터치·초음파 센서)의 원리를 안다. ③ 신호를 <b>출력하는 부품</b>(LED·서보 모터·스피커)의 원리를 실험으로 설명할 수 있다.</div>
+  <div class="flow-bar"><span><b>1</b> 자동화란 7분</span><span><b>2</b> 받아들이는 부품 13분</span><span><b>3</b> 출력하는 부품 15분</span><span><b>4</b> 판별·정리·퀴즈 10분</span></div>
+
+  <div class="step-title"><span class="step-num">1</span> 자동화란? — 입력 → 처리 → 출력 <span class="step-time">7분 · 개념</span></div>
+  <p class="step-desc"><b>자동화</b>는 인간의 개입 없이 기계와 시스템이 <b>스스로</b> 작업하는 것입니다. 자동문·가로등·엘리베이터가 모두 같은 구조로 움직여요. 전기·전자 회로는 스스로 동작하지 않으므로 반드시 외부 정보를 <b>받아들이는 부품</b>과 결과를 <b>출력하는 부품</b>이 필요합니다.</p>
+  <div class="panel">
+    <div class="auto-flow">
+      <div class="af in"><div class="body">👀</div><h4>📥 입력 — 센서</h4><p>바깥 세상을 느껴 전기 신호로 바꾼다</p><span class="ex">자동문: 사람이 다가옴을 감지</span></div>
+      <div class="afarrow">➜</div>
+      <div class="af proc"><div class="body">🧠</div><h4>처리 — 마이크로컨트롤러</h4><p>프로그래밍이 가능한 아주 작은 컴퓨터가 "만약 ~이면"을 판단</p><span class="ex">마이크로비트 · 아두이노</span></div>
+      <div class="afarrow">➜</div>
+      <div class="af out"><div class="body">💪</div><h4>📤 출력 — 작동 부품</h4><p>빛·움직임·소리로 결과를 나타낸다</p><span class="ex">자동문: 모터가 문을 연다</span></div>
+    </div>
+    <div class="pins">센서 모듈 → 마이크로비트 연결 규칙: <span><b>G</b> → GND</span><span><b>V</b> → 3V</span><span><b>S</b>(신호) → 0~2번 핀</span></div>
+    <div class="hook">🔑 사람의 <b>눈·귀·피부(입력)</b> → <b>뇌(처리)</b> → <b>손·입(출력)</b>과 똑같은 구조입니다. 부품을 두 묶음으로 나누어 기억하세요: <b>받아들이는 부품</b>과 <b>출력하는 부품</b>.</div>
+  </div>
+
+  <div class="step-title"><span class="step-num">2</span> 신호를 받아들이는 부품 — 센서 <span class="step-time">13분 · 🔬 실험</span></div>
+  <div class="panel"><div class="parts">
+    <div class="part in"><h4>🌞 ① 밝기 센서 (CdS · 조도 센서)</h4><div class="def">빛의 감도에 따라 <b>전기 저항 값이 변하는</b> 부품. 빛이 있으면 저항이 <b>작아지고</b>, 없으면 <b>커진다</b>. 극성 구별이 없다.</div>
+      <div class="lab"><svg viewBox="0 0 300 120"><rect id="sky" x="0" y="0" width="300" height="120" fill="#0c1a3a"/><circle id="sun" cx="50" cy="40" r="18" fill="#fbbf24"/><rect x="226" y="40" width="6" height="80" fill="#64748b"/><rect x="204" y="32" width="50" height="10" rx="3" fill="#475569"/><circle id="lampGlow" cx="229" cy="46" r="36" fill="#fde68a" opacity="0"/><ellipse id="lamp" cx="229" cy="44" rx="14" ry="6" fill="#334155" stroke="#94a3b8"/><g transform="translate(120,70)"><rect x="-20" y="-12" width="40" height="24" rx="5" fill="#dc2626" stroke="#fca5a5"/><path d="M-12 -5 h24 M-12 0 h24 M-12 5 h24" stroke="#fde68a" stroke-width="2"/></g><text x="120" y="104" font-size="10" fill="#e2e8f0" text-anchor="middle">저항 <tspan id="cdsR" fill="#fde68a" font-weight="bold">—</tspan></text><text x="229" y="112" font-size="10" fill="#94a3b8" text-anchor="middle" id="lampTxt">가로등 OFF</text></svg>
+        <div class="ctl">주변 밝기 <span id="luxV">80 %</span></div><input type="range" id="lux" min="0" max="100" value="80"><div class="read" id="cdsOut"></div></div>
+      <div class="ex">생활 속 예: 어두워지면 켜지는 가로등, 주변 밝기에 따라 변하는 스마트폰 화면</div></div>
+    <div class="part in"><h4>👆 ② 터치 센서 (정전식)</h4><div class="def">압력이나 <b>손의 전류를 감지</b>하는 부품. 요즘은 전도체(손)가 닿으면 인식하는 <b>정전식</b>이 많이 쓰인다.</div>
+      <div class="lab"><svg viewBox="0 0 300 100"><rect id="pad" x="30" y="15" width="70" height="70" rx="10" fill="#1e3a8a" stroke="#93c5fd" stroke-width="2" style="cursor:pointer"/><circle cx="65" cy="50" r="20" fill="none" stroke="#93c5fd" stroke-width="2" pointer-events="none"/><circle cx="65" cy="50" r="5" fill="#93c5fd" pointer-events="none"/><text x="65" y="97" font-size="10" fill="#bfdbfe" text-anchor="middle">클릭 = 터치</text><line x1="100" y1="50" x2="180" y2="50" stroke="#fbbf24" stroke-width="3"/><circle id="tGlow" cx="220" cy="50" r="34" fill="#fde68a" opacity="0"/><circle id="tLed" cx="220" cy="50" r="15" fill="#334155" stroke="#e2e8f0" stroke-width="2"/><text x="220" y="90" font-size="10" fill="#cbd5e1" text-anchor="middle" id="tTxt">LED OFF</text></svg><div class="read" id="touchOut">센서를 클릭(터치)하면 LED가 켜지고 꺼집니다.</div></div>
+      <div class="ex">생활 속 예: 도어락, 스마트폰·태블릿 화면 (전기가 안 통하는 장갑은 반응 없음)</div></div>
+    <div class="part in"><h4>📡 ③ 초음파 센서</h4><div class="def">초음파를 쏘고 물체에 반사되어 <b>되돌아온 시간 차</b>로 거리를 계산한다. 3 cm~400 cm 측정.</div>
+      <div class="lab"><svg viewBox="0 0 300 100"><rect x="0" y="80" width="300" height="20" fill="#334155"/><rect x="10" y="20" width="60" height="60" rx="6" fill="#1e293b" stroke="#64748b"/><text x="40" y="54" font-size="10" fill="#cbd5e1" text-anchor="middle">트렁크</text><rect x="70" y="42" width="14" height="18" fill="#0e7490" stroke="#67e8f9"/><g id="waves" stroke="#67e8f9" fill="none"><path d="M90 40 q6 11 0 22"/><path d="M100 34 q10 17 0 34"/></g><text id="foot" x="160" y="74" font-size="22">🦶</text><text id="trunk" x="40" y="14" font-size="10" fill="#fde68a" text-anchor="middle">닫힘</text></svg>
+        <div class="ctl">발까지 거리 <span id="distV">120 cm</span></div><input type="range" id="dist" min="3" max="400" value="120"><div class="read" id="usOut"></div></div>
+      <div class="ex">생활 속 예: 발을 갖다 대면 열리는 자동차 트렁크, 로봇 청소기 장애물 감지</div></div>
+    <div class="part in"><h4>🧩 ④ 그 밖의 센서</h4><div class="def">모두 "<b>무언가를 느껴 전기 신호로 바꾼다</b>"는 점이 같다.</div>
+      <div class="etc"><span>📐 기울기 센서 — 기울면 회로가 연결됨</span><span>🚨 연기 감지 센서 — 소량의 연기에도 반응</span><span>🌡️ 온·습도 센서 — 스마트 홈</span><span>🎤 소리 센서 — 박수로 켜는 전등</span></div>
+      <div class="hook" style="margin-top:10px">🔑 센서는 "켜라/꺼라"를 말하지 않습니다. <b>저항·전압 값을 바꿀 뿐</b>이고, 판단은 마이크로컨트롤러가 합니다.</div></div>
+  </div></div>
+
+  <div class="step-title"><span class="step-num">3</span> 신호를 출력하는 부품 <span class="step-time">15분 · 🔬 실험</span></div>
+  <div class="panel"><div class="parts">
+    <div class="part out"><h4>💡 ① 발광 다이오드 (LED)</h4><div class="def">빛을 내는 <b>반도체 소자</b>. 전기가 직접 빛으로 바뀌어 <b>에너지 효율이 높다</b>. <b>긴 다리 +극, 짧은 다리 −극</b>이며 색마다 작동 전압이 다르다 (적 1.8~2.2 V · 녹 2.2~3.4 V · 청 3.0~3.4 V · 백 3.0~3.6 V).</div>
+      <div class="lab"><svg viewBox="0 0 300 120"><rect x="20" y="40" width="44" height="60" rx="5" fill="#1f2937" stroke="#94a3b8" stroke-width="2"/><text x="42" y="66" font-size="10" fill="#e2e8f0" text-anchor="middle">전원</text><text x="42" y="82" font-size="11" fill="#fde68a" text-anchor="middle" font-weight="bold" id="ledVt">3.0 V</text><path d="M42 40 V20 H180" stroke="#f87171" stroke-width="3" fill="none"/><path d="M42 100 V110 H210 V95" stroke="#60a5fa" stroke-width="3" fill="none"/><g id="resG" style="display:none"><rect x="100" y="13" width="36" height="14" rx="3" fill="#fde68a" stroke="#92400e"/><text x="118" y="10" font-size="9" fill="#fde68a" text-anchor="middle">저항</text></g><circle id="ledGlow" cx="195" cy="62" r="40" fill="#f87171" opacity="0"/><line x1="180" y1="20" x2="183" y2="80" stroke="#cbd5e1" stroke-width="3"/><path d="M178 80 V58 A17 17 0 0 1 212 58 V80 Z" id="ledBody" fill="#7f1d1d" stroke="#e2e8f0" stroke-width="2"/><text x="166" y="96" font-size="9" fill="#cbd5e1" id="legA">긴(+)</text><text x="214" y="104" font-size="9" fill="#cbd5e1" id="legB">짧은(−)</text></svg>
+        <div class="seg" id="ledColor"><button class="on" data-c="red">빨강</button><button data-c="green">초록</button><button data-c="blue">파랑</button><button data-c="white">흰색</button></div>
+        <div class="ctl">전압 <span id="ledVv">3.0 V</span></div><input type="range" id="ledV" min="0" max="50" value="20">
+        <div class="seg" id="ledPol"><button class="on" data-p="ok">바르게 (+→긴 다리)</button><button data-p="rev">거꾸로</button></div>
+        <label class="chk"><input type="checkbox" id="ledRes"> 저항 직렬 연결 (과전류 보호)</label><div class="read" id="ledOut"></div></div>
+      <div class="ex">생활 속 예: 신호등, 전광판, 스마트폰 플래시, 3색(RGB) LED 모듈</div></div>
+    <div class="part out"><h4>⚙️ ② 서보 모터</h4><div class="def"><b>0°~180° 회전</b>을 원하는 <b>각도와 속도</b>로 조절할 수 있는 전자 모터. 일반 모터는 빙글빙글 돌기만 하지만 서보는 지정한 각도에서 <b>정확히 멈춘다</b> → 로봇의 정밀 제어.</div>
+      <div class="lab"><svg viewBox="0 0 300 120"><rect x="120" y="70" width="60" height="36" rx="6" fill="#1e40af" stroke="#93c5fd" stroke-width="2"/><text x="150" y="92" font-size="9" fill="#bfdbfe" text-anchor="middle" font-weight="bold">SERVO</text><path d="M80 70 A70 70 0 0 1 220 70" fill="none" stroke="#334155" stroke-dasharray="4 4"/><text x="72" y="68" font-size="9" fill="#94a3b8">0°</text><text x="145" y="8" font-size="9" fill="#94a3b8">90°</text><text x="212" y="68" font-size="9" fill="#94a3b8">180°</text><g id="arm" transform="rotate(-90 150 70)"><rect x="146" y="8" width="8" height="64" rx="4" fill="#e2e8f0"/><circle cx="150" cy="8" r="6" fill="#fbbf24"/></g><circle cx="150" cy="70" r="8" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/><text x="150" y="118" font-size="10" fill="#94a3b8" text-anchor="middle" id="servoTxt">목표 90°</text></svg>
+        <div class="ctl">목표 각도 <span id="angV">90°</span></div><input type="range" id="ang" min="0" max="180" value="90"><div class="read" id="servoOut">슬라이더를 움직이면 팔이 <b>그 각도에서 멈춥니다</b>. 자동 물체 분류기는 색에 따라 30°/150°로 돌려 물체를 통에 넣어요(교과서 그림 Ⅳ-49).</div></div>
+      <div class="ex">생활 속 예: 로봇 팔, 자동 물체 분류기, RC카 조향 · 연결: 갈색 GND · 빨강 전원 · 주황 신호</div></div>
+    <div class="part out" style="grid-column:1/-1"><h4>🔊 ③ 스피커 (피에조 버저)</h4><div class="def"><b>전기 신호를 소리로</b> 바꾸는 부품. 신호의 세기와 빠르기에 따라 소리의 <b>세기와 높낮이</b>가 달라진다 — 신호가 빠를수록(Hz 큼) 높은 소리.</div>
+      <div class="seg" id="tones"><button data-f="262">도 262Hz</button><button data-f="330">미 330Hz</button><button data-f="392">솔 392Hz</button><button data-f="523">높은 도 523Hz</button></div>
+      <div class="ex">생활 속 예: 스마트폰·TV 소리, 경보기 ※ 소리가 안 나면 기기 음량 확인</div></div>
+  </div><div class="hook">🔑 <b>출력 부품 3총사</b> — 빛은 <b>LED</b>, 움직임은 <b>서보 모터</b>, 소리는 <b>스피커</b>. 받아들이는 부품(센서)은 사람의 감각 기관, 출력 부품은 사람의 표정·손·목소리입니다.</div></div>
+
+  <div class="step-title"><span class="step-num">4</span> 판별 게임 · 교과서 확인 · 퀴즈 <span class="step-time">10분 · 정리</span></div>
+  <div class="panel">
+    <div class="sort-card"><span class="e" id="sE"></span><div class="n" id="sN"></div></div>
+    <div class="sort-btns"><button class="sort-btn i" id="bIn">📥 받아들이는 부품</button><button class="sort-btn o" id="bOut">📤 출력하는 부품</button></div>
+    <div class="sort-fb" id="sFb"></div><div class="sort-prog" id="sProg"></div>
+    <div style="text-align:center;margin-top:8px"><button class="btn-sub" id="sReset">↺ 다시 하기</button></div>
+    <div class="tb"><h4>📘 교과서 「스스로 확인하기」 (225쪽)</h4>
+      ① 인간의 개입 없이 기계와 시스템이 스스로 작업하는 것을 ( <input type="text" id="tb1" placeholder="?"> )라고 한다.<br>
+      ② 신호를 출력하는 전기·전자 부품에는 밝기 센서, 초음파 센서, 터치 센서 등이 있다. <span class="ox"><button data-v="O">O</button><button data-v="X">X</button></span><br>
+      <button class="btn-main" id="tbBtn" style="margin-top:6px">정답 확인</button><div class="fb" id="tbFb"></div></div>
+    <div class="sum" style="margin-top:14px">
+      <div><b>자동화</b> = 인간 개입 없이 스스로 작동 · 입력(센서) → 처리(마이크로컨트롤러) → 출력</div>
+      <div><b>받아들이는 부품</b> = 밝기(빛→저항 변화) · 터치(손의 전류) · 초음파(되돌아온 시간 차) 센서</div>
+      <div><b>출력하는 부품</b> = LED(긴 다리 +, 색별 전압) · 서보 모터(0~180° 각도) · 스피커(전기→소리)</div>
+    </div>
+    <div class="qz" id="quiz"></div><div class="qscore" id="qscore"></div>
+  </div>
+  <div class="next-link"><a href="index.html">🏠 홈으로 — 2차시 압축본 완료!</a></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+/* CdS */
+$('lux').addEventListener('input',cds); function cds(){ const l=+$('lux').value; $('luxV').textContent=l+' %'; const R=Math.round(1000*Math.pow(200,(100-l)/100)); $('cdsR').textContent=R>=1000?Math.round(R/1000)+' kΩ':R+' Ω'; const dark=l<35; $('sky').setAttribute('fill','hsl(220 60% '+Math.round(10+l*.45)+'%)'); $('sun').setAttribute('opacity',l/100); $('lampGlow').setAttribute('opacity',dark?.45:0); $('lamp').setAttribute('fill',dark?'#fde68a':'#334155'); $('lampTxt').textContent=dark?'가로등 ON':'가로등 OFF'; $('cdsOut').innerHTML='밝기 '+l+'% → 저항 <b>'+$('cdsR').textContent+'</b> · '+(dark?'🌙 기준(35%)보다 어두움 → 마이크로비트 판단 → <b>가로등 ON</b>':'☀️ 밝음 → 가로등 OFF')+'<br><span style="color:#94a3b8">빛이 많을수록 저항이 작아집니다.</span>'; $('cdsOut').className='read '+(dark?'ok':''); } cds();
+/* touch */
+let tOn=false; $('pad').addEventListener('click',()=>{ tOn=!tOn; $('tLed').setAttribute('fill',tOn?'#fde68a':'#334155'); $('tGlow').setAttribute('opacity',tOn?.5:0); $('tTxt').textContent=tOn?'LED ON':'LED OFF'; $('touchOut').innerHTML=tOn?'👆 손의 전류 감지 → <b>LED ON</b>':'👆 다시 터치 → <b>LED OFF</b>'; });
+/* ultrasonic */
+$('dist').addEventListener('input',us); function us(){ const d=+$('dist').value; $('distV').textContent=d+' cm'; const t=(2*d/100)/340*1000; $('foot').setAttribute('x',95+Math.min(180,d*.45)); const open=d<=30; $('trunk').textContent=open?'🔓 열림!':'닫힘'; $('usOut').innerHTML='왕복 시간 <b>'+t.toFixed(2)+' ms</b> (소리 340 m/s) → 거리 <b>'+d+' cm</b> · '+(open?'✅ 30 cm 안 → 트렁크 열림':'🚗 30 cm 안으로 가져가 보세요'); $('usOut').className='read '+(open?'ok':''); } us();
+/* LED */
+const LEDS={red:{n:'빨강',min:1.8,max:2.2,c:'#f87171',b:'#7f1d1d'},green:{n:'초록',min:2.2,max:3.4,c:'#4ade80',b:'#14532d'},blue:{n:'파랑',min:3.0,max:3.4,c:'#60a5fa',b:'#1e3a8a'},white:{n:'흰색',min:3.0,max:3.6,c:'#f8fafc',b:'#475569'}};
+let lc='red',lp='ok';
+document.querySelectorAll('#ledColor button').forEach(b=>b.onclick=()=>{ lc=b.dataset.c; document.querySelectorAll('#ledColor button').forEach(x=>x.classList.toggle('on',x===b)); led(); });
+document.querySelectorAll('#ledPol button').forEach(b=>b.onclick=()=>{ lp=b.dataset.p; document.querySelectorAll('#ledPol button').forEach(x=>x.classList.toggle('on',x===b)); led(); });
+$('ledV').addEventListener('input',led); $('ledRes').addEventListener('change',led);
+function led(){ const v=$('ledV').value/10,L=LEDS[lc],res=$('ledRes').checked,rev=lp==='rev'; $('ledVv').textContent=v.toFixed(1)+' V'; $('ledVt').textContent=v.toFixed(1)+' V'; $('resG').style.display=res?'':'none'; $('legA').textContent=rev?'짧은(−)':'긴(+)'; $('legB').textContent=rev?'긴(+)':'짧은(−)';
+  let on=false,msg='',cls='';
+  if(rev){ msg='❌ <b>거꾸로 연결</b> — 다이오드는 한 방향으로만 전기를 흘립니다. +극은 <b>긴 다리</b>에!'; cls='warn'; }
+  else if(v<L.min){ msg='💤 안 켜짐 — '+L.n+' LED는 최소 <b>'+L.min+' V</b> 필요.'; }
+  else if(v<=L.max){ on=true; msg='✅ <b>켜짐!</b> '+L.n+' LED 작동 전압 '+L.min+'~'+L.max+' V 범위.'; cls='ok'; }
+  else if(res){ on=true; msg='✅ <b>켜짐 (저항이 보호)</b> — 남는 전압을 저항이 소비해 알맞은 전류만 흐릅니다.'; cls='ok'; }
+  else { msg='💥 <b>과전류 — 타 버렸어요!</b> '+L.max+' V 초과인데 저항이 없습니다. 저항을 체크해 보세요.'; cls='warn'; }
+  $('ledBody').setAttribute('fill',on?L.c:(cls==='warn'&&!rev?'#1c1917':L.b)); $('ledGlow').setAttribute('fill',L.c); $('ledGlow').setAttribute('opacity',on?.5:0); $('ledOut').innerHTML=msg; $('ledOut').className='read '+cls; } led();
+/* servo */
+let cur=90,tgt=90,tm=null; $('ang').addEventListener('input',()=>{ tgt=+$('ang').value; $('servoTxt').textContent='목표 '+tgt+'°'; if(tm) clearInterval(tm); tm=setInterval(()=>{ const d=tgt-cur; if(Math.abs(d)<1){ cur=tgt; clearInterval(tm); tm=null; } else cur+=Math.sign(d)*Math.min(Math.abs(d),3); $('arm').setAttribute('transform','rotate('+(cur-180)+' 150 70)'); $('angV').textContent=Math.round(cur)+'°'; },16); });
+/* tones */
+let actx=null; document.querySelectorAll('#tones button').forEach(b=>b.onclick=()=>{ try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); const o=actx.createOscillator(),g=actx.createGain(); o.type='square'; o.frequency.value=+b.dataset.f; g.gain.value=.08; o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime+.35);}catch(e){} document.querySelectorAll('#tones button').forEach(x=>x.classList.toggle('on',x===b)); });
+/* sort */
+const ITEMS=[{t:'밝기 센서',e:'🌞',io:'i'},{t:'발광 다이오드(LED)',e:'💡',io:'o'},{t:'초음파 센서',e:'📡',io:'i'},{t:'서보 모터',e:'⚙️',io:'o'},{t:'터치 센서',e:'👆',io:'i'},{t:'스피커(버저)',e:'🔊',io:'o'},{t:'온·습도 센서',e:'🌡️',io:'i'},{t:'3색(RGB) LED',e:'🌈',io:'o'}];
+let ord=[],si=0,sok=0; function sR(){ if(si>=ord.length){ $('sE').textContent='🎉'; $('sN').textContent='완료!'; $('bIn').disabled=true; $('bOut').disabled=true; $('sFb').innerHTML='<span style="color:#86efac">최종 '+sok+' / '+ord.length+(sok===ord.length?' — 완벽!':' — 센서는 입력, 빛·소리·움직임은 출력!')+'</span>'; $('sFb').className='sort-fb'; $('sProg').textContent='완료'; return; } const it=ord[si]; $('sE').textContent=it.e; $('sN').textContent=it.t; $('bIn').disabled=false; $('bOut').disabled=false; $('sProg').textContent='풀이 '+si+' / '+ord.length+' · 정답 '+sok; }
+function sA(p){ if(si>=ord.length) return; const it=ord[si]; const ok=p===it.io; if(ok) sok++; $('sFb').textContent=ok?'⭕ 정답!':'❌ '+(it.io==='i'?'받아들이는(입력)':'출력하는')+' 부품입니다.'; $('sFb').className='sort-fb '+(ok?'ok':'no'); si++; setTimeout(sR,100); }
+function sI(){ ord=[...ITEMS].sort(()=>Math.random()-.5); si=0; sok=0; $('sFb').textContent=''; sR(); } $('bIn').onclick=()=>sA('i'); $('bOut').onclick=()=>sA('o'); $('sReset').onclick=sI; sI();
+let ox=null; document.querySelectorAll('.tb .ox button').forEach(b=>b.onclick=()=>{ ox=b.dataset.v; document.querySelectorAll('.tb .ox button').forEach(x=>x.classList.toggle('on',x===b)); });
+$('tbBtn').onclick=()=>{ const a=$('tb1').value.trim()==='자동화', b=ox==='X'; $('tbFb').innerHTML=(a?'① ⭕ 자동화':'① ❌ 정답: 자동화')+' · '+(b?'② ⭕ X — 밝기·초음파·터치 센서는 <b>받아들이는(입력)</b> 부품':'② ❌ 정답: X (센서는 입력 부품)'); $('tbFb').className='fb '+(a&&b?'ok':'no'); };
+/* quiz */
+const QUIZ=[
+ {q:'인간의 개입 없이 기계·시스템이 스스로 작업하는 것은?',o:['수동화','자동화','디지털화','기계화','표준화'],a:1,e:'자동화(automation).'},
+ {q:'밝기 센서(CdS)에 대한 설명으로 옳은 것은?',o:['빛이 있으면 저항이 커진다','빛이 있으면 저항이 작아진다','긴 다리가 +극이다','소리를 감지한다','0~180° 회전한다'],a:1,e:'빛이 있으면 저항 ↓, 없으면 ↑. 극성 없음.'},
+ {q:'LED의 극성으로 옳은 것은?',o:['긴 다리 −, 짧은 다리 +','극성이 없다','긴 다리 +, 짧은 다리 −','다리 길이와 무관','둘 다 +'],a:2,e:'긴 다리 +극, 짧은 다리 −극. 거꾸로 꽂으면 안 켜집니다.'},
+ {q:'0~180° 범위에서 원하는 각도와 속도로 회전을 조절하는 출력 부품은?',o:['초음파 센서','스피커','LED','서보 모터','터치 센서'],a:3,e:'서보 모터 — 로봇 정밀 제어, 자동 물체 분류기.'},
+ {q:'신호를 출력하는 부품끼리 바르게 묶은 것은?',o:['밝기 센서, 터치 센서','초음파 센서, LED','LED, 서보 모터, 스피커','서보 모터, 밝기 센서','스피커, 초음파 센서'],a:2,e:'센서는 입력, LED·서보 모터·스피커는 출력.'} ];
+let qok=0,qd=0; QUIZ.forEach((q,i)=>{ const d=document.createElement('div'); d.className='qitem'; d.innerHTML='<div class="qq"><span>Q'+(i+1)+'.</span> '+q.q+'</div><div class="qopts">'+q.o.map((o,j)=>'<button data-j="'+j+'">'+(j+1)+'. '+o+'</button>').join('')+'</div><div class="qfb"></div>';
+  d.querySelectorAll('button').forEach(b=>b.onclick=()=>{ const j=+b.dataset.j,ok=j===q.a; d.querySelectorAll('button').forEach((x,k)=>{ x.disabled=true; if(k===q.a) x.classList.add('ok'); else if(k===j) x.classList.add('no'); }); const fb=d.querySelector('.qfb'); fb.textContent=(ok?'⭕ 정답! ':'❌ 정답은 '+(q.a+1)+'번. ')+q.e; fb.className='qfb '+(ok?'ok':'no'); qd++; if(ok) qok++; $('qscore').textContent='확인 퀴즈 '+qok+' / '+qd+(qd===QUIZ.length?(qok===QUIZ.length?' — 🏆 완벽!':' — 틀린 문제의 해설을 다시 읽어요'):''); }); $('quiz').appendChild(d); });
+</script>
+<a href="index.html" style="position:fixed;right:18px;bottom:18px;z-index:9999;background:#38bdf8;color:#0f172a;font-weight:800;font-size:.9rem;text-decoration:none;border-radius:999px;padding:10px 16px;box-shadow:0 6px 18px rgba(0,0,0,.35)">🏠 홈</a>
+</body>
+</html>

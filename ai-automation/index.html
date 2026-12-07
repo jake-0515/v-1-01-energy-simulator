@@ -3,183 +3,87 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🤖 인공지능 툴 제작과 자동화</title>
+<title>🤖 인공지능 툴 제작과 자동화 (2차시 압축본)</title>
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
 body { font-family:'Segoe UI','Malgun Gothic',sans-serif; background:linear-gradient(160deg,#0f172a 0%,#1e293b 50%,#334155 100%); color:#e2e8f0; min-height:100vh; }
-.container { max-width:1100px; margin:0 auto; padding:24px 20px 80px; }
+.container { max-width:1000px; margin:0 auto; padding:24px 20px 80px; }
 .top-nav { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:14px; font-size:.9rem; }
 .top-nav a { color:#7dd3fc; text-decoration:none; }
-.hero { text-align:center; padding:48px 20px 36px; background:linear-gradient(135deg,rgba(74,222,128,.14),rgba(56,189,248,.10)); border-radius:24px; border:1px solid rgba(74,222,128,.3); margin-bottom:32px; position:relative; overflow:hidden; }
-.hero::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 80% 20%,rgba(74,222,128,.18),transparent 55%); pointer-events:none; }
-.hero h1 { font-size:2.2rem; margin-bottom:12px; color:#86efac; }
-.hero p.sub { font-size:1.05rem; color:#cbd5e1; max-width:680px; margin:0 auto; line-height:1.7; }
-.hero .badge-row { margin-top:18px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+.hero { text-align:center; padding:40px 20px 30px; background:linear-gradient(135deg,rgba(74,222,128,.14),rgba(56,189,248,.10)); border-radius:24px; border:1px solid rgba(74,222,128,.3); margin-bottom:28px; }
+.hero h1 { font-size:2rem; margin-bottom:10px; color:#86efac; }
+.hero p.sub { font-size:1rem; color:#cbd5e1; max-width:640px; margin:0 auto; line-height:1.7; }
+.badge-row { margin-top:16px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
 .badge { background:rgba(74,222,128,.15); color:#86efac; padding:6px 14px; border-radius:999px; font-size:.85rem; border:1px solid rgba(74,222,128,.3); }
-.sec-title { font-size:1.4rem; color:#86efac; margin:36px 0 6px; display:flex; align-items:center; gap:10px; }
-.sec-desc { color:#94a3b8; margin-bottom:18px; font-size:.95rem; line-height:1.6; }
-.goal-box { background:rgba(74,222,128,.08); border-left:4px solid #4ade80; border-radius:0 12px 12px 0; padding:16px 20px; font-size:.95rem; line-height:1.8; }
+.sec-title { font-size:1.3rem; color:#86efac; margin:30px 0 10px; }
+.goal-box { background:rgba(74,222,128,.08); border-left:4px solid #4ade80; border-radius:0 12px 12px 0; padding:14px 18px; font-size:.93rem; line-height:1.8; }
 .goal-box b { color:#86efac; }
-.concept-box { background:rgba(30,41,59,.7); border:1px solid #475569; border-radius:18px; padding:26px; }
-.concept-flow { display:flex; align-items:stretch; justify-content:center; gap:12px; flex-wrap:wrap; }
-.cnode { background:linear-gradient(135deg,#1e3a5f,#164e63); border:2px solid #38bdf8; border-radius:14px; padding:14px 16px; text-align:center; min-width:150px; flex:1; max-width:230px; }
-.cnode.in { border-color:#fbbf24; background:linear-gradient(135deg,#452c03,#78350f); }
-.cnode.out { border-color:#4ade80; background:linear-gradient(135deg,#14532d,#166534); }
-.cnode h3 { font-size:1rem; margin-bottom:5px; color:#f8fafc; }
-.cnode p { font-size:.78rem; color:#cbd5e1; line-height:1.55; }
-.carrow { display:flex; align-items:center; font-size:1.4rem; color:#86efac; }
-.parts-row { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:18px; }
-.part { background:rgba(51,65,85,.6); border:1px solid #475569; border-radius:12px; padding:12px 14px; text-align:center; min-width:120px; flex:1; max-width:160px; }
-.part .pi { font-size:1.5rem; }
-.part b { display:block; margin:6px 0 3px; font-size:.9rem; }
-.part span { font-size:.74rem; color:#94a3b8; line-height:1.45; display:block; }
-.part.in b { color:#fde68a; } .part.proc b { color:#7dd3fc; } .part.out b { color:#86efac; }
-.lessons { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:18px; }
-.lesson-card { background:rgba(30,41,59,.85); border-radius:18px; overflow:hidden; border:1px solid #475569; transition:.3s; text-decoration:none; color:inherit; display:flex; flex-direction:column; }
+.lessons { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+@media(max-width:700px){ .lessons{grid-template-columns:1fr} .hero h1{font-size:1.5rem} }
+.lesson-card { background:rgba(30,41,59,.85); border-radius:18px; border:1px solid #475569; transition:.3s; text-decoration:none; color:inherit; display:flex; flex-direction:column; padding:20px; }
 .lesson-card:hover { transform:translateY(-6px); border-color:#4ade80; box-shadow:0 12px 32px rgba(0,0,0,.4); }
-.lc-head { padding:18px 20px 12px; }
-.lc-num { display:inline-block; background:#4ade80; color:#1e293b; font-weight:800; border-radius:8px; padding:3px 12px; font-size:.82rem; margin-bottom:10px; }
-.lc-num.q { background:#a78bfa; }
-.lesson-card h3 { font-size:1.12rem; color:#f8fafc; margin-bottom:6px; }
-.lesson-card .lc-desc { font-size:.85rem; color:#94a3b8; line-height:1.55; }
-.lc-visual { height:120px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
-.lc-foot { margin-top:auto; padding:12px 20px 16px; font-size:.83rem; color:#86efac; font-weight:600; }
-.lc-tags { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+.lc-num { display:inline-block; background:#4ade80; color:#1e293b; font-weight:800; border-radius:8px; padding:3px 12px; font-size:.82rem; margin-bottom:10px; align-self:flex-start; }
+.lesson-card h3 { font-size:1.15rem; color:#f8fafc; margin-bottom:8px; }
+.lesson-card ol { padding-left:20px; font-size:.86rem; color:#cbd5e1; line-height:1.7; margin-bottom:10px; }
+.lesson-card ol b { color:#fde68a; }
+.lc-tags { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
 .lc-tag { font-size:.72rem; background:rgba(74,222,128,.12); color:#86efac; padding:2px 9px; border-radius:999px; }
-.flow-steps { display:flex; gap:0; align-items:center; justify-content:center; flex-wrap:wrap; margin:10px 0 6px; }
-.fstep { background:rgba(51,65,85,.7); border:1px solid #64748b; padding:10px 18px; border-radius:12px; text-align:center; font-size:.88rem; }
-.fstep b { color:#86efac; display:block; font-size:.8rem; margin-bottom:2px; }
-.fsep { color:#86efac; font-size:1.3rem; padding:0 10px; }
-@keyframes pulse { 0%,100%{opacity:.5} 50%{opacity:1} }
-@keyframes blink { 0%,100%{opacity:.25} 50%{opacity:1} }
-@keyframes swing { 0%,100%{transform:rotate(-40deg)} 50%{transform:rotate(40deg)} }
-.pulse { animation:pulse 3s ease-in-out infinite; }
-.blink { animation:blink 1.6s ease-in-out infinite; }
-.swing { animation:swing 3s ease-in-out infinite; transform-origin:154px 40px; }
-footer { text-align:center; margin-top:48px; color:#64748b; font-size:.82rem; line-height:1.7; }
+.lc-foot { margin-top:auto; font-size:.85rem; color:#86efac; font-weight:700; }
+.key { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+.key div { background:rgba(30,41,59,.7); border:1px solid #475569; border-radius:12px; padding:12px 14px; font-size:.86rem; line-height:1.6; }
+.key b { color:#fde68a; display:block; margin-bottom:4px; }
+details { margin-top:30px; background:rgba(15,23,42,.5); border:1px dashed #475569; border-radius:14px; padding:12px 16px; }
+summary { cursor:pointer; color:#94a3b8; font-size:.9rem; font-weight:700; }
+.deep { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+.deep a { background:#1e293b; border:1px solid #475569; border-radius:999px; padding:6px 12px; font-size:.8rem; color:#cbd5e1; text-decoration:none; }
+.deep a:hover { border-color:#7dd3fc; color:#7dd3fc; }
+footer { text-align:center; margin-top:40px; color:#64748b; font-size:.82rem; line-height:1.7; }
 footer a { color:#7dd3fc; }
-@media(max-width:640px){ .hero h1{font-size:1.6rem} .carrow{transform:rotate(90deg)} }
 </style>
 </head>
 <body>
 <div class="container">
   <div class="top-nav"><a href="../ict/index.html">← 이전 소단원: 정보 통신 기술의 이해</a><a href="../index.html">🏠 전체 포털</a></div>
-
   <div class="hero">
     <h1>🤖 인공지능 툴 제작과 자동화</h1>
-    <p class="sub">프롬프트 엔지니어링으로 나만의 AI 툴을 만들고,<br>
-    <b style="color:#86efac">발광 다이오드 · 밝기 센서 · 서보 모터</b>를 직접 실험하며 생활 속 자동화 회로를 설계하는<br>중학교 기술 시뮬레이터</p>
-    <div class="badge-row">
-      <span class="badge">📚 03 인공지능 툴 제작하기 · 04 정보 통신과 자동화</span>
-      <span class="badge">🔬 부품 실험실 5종</span>
-      <span class="badge">🧠 메타인지 학습</span>
-      <span class="badge">✅ 형성평가 20문제</span>
-    </div>
+    <p class="sub"><b style="color:#86efac">프롬프트 엔지니어링</b>으로 AI에게 제대로 일을 시키고,<br><b style="color:#fde68a">신호를 받아들이는 부품</b>과 <b style="color:#86efac">출력하는 부품</b>을 직접 실험하는 2차시 핵심 수업</p>
+    <div class="badge-row"><span class="badge">📚 교과서 218~225쪽</span><span class="badge">⏱ 2차시 압축본</span><span class="badge">🔬 실험 6종</span><span class="badge">✅ 차시별 확인 퀴즈</span></div>
   </div>
 
-  <h2 class="sec-title">🎯 이 단원을 배우면</h2>
-  <div class="goal-box">
-    ① 인공지능 챗봇이 원하는 답을 내도록 <b>프롬프트를 설계·수정</b>하고, 나만의 <b>인공지능 툴</b>을 제작할 수 있다.<br>
-    ② 생활 속 <b>자동화</b> 사례를 입력 → 처리 → 출력으로 설명할 수 있다.<br>
-    ③ 신호를 받아들이는 부품(<b>밝기·터치·초음파 센서</b>)과 출력하는 부품(<b>LED·서보 모터·스피커</b>)의 원리를 실험으로 설명할 수 있다.<br>
-    ④ 학교 문제에 맞는 부품을 선택하여 <b>자동화 회로를 설계·검증</b>할 수 있다.
-    <div style="font-size:.82rem;color:#94a3b8;margin-top:8px">※ 교과서 218~225쪽 「03 인공지능 툴 제작하기」·「04 정보 통신과 자동화」. 앞선 「01 정보 통신 기술의 이해」는 <a href="../ict/index.html" style="color:#7dd3fc">정보 통신 기술 시뮬레이터</a>에서 학습합니다.</div>
-  </div>
+  <h2 class="sec-title">🎯 학습 목표</h2>
+  <div class="goal-box">① <b>프롬프트 엔지니어링</b>의 뜻과 좋은 프롬프트의 5요소를 알고, 프롬프트를 만들고 수정할 수 있다.<br>② 자동화를 <b>입력 → 처리 → 출력</b>으로 설명하고, 신호를 <b>받아들이는 부품</b>(밝기·터치·초음파 센서)과 <b>출력하는 부품</b>(LED·서보 모터·스피커)의 원리를 실험으로 설명할 수 있다.</div>
 
-  <h2 class="sec-title">🗺️ 한눈에 보는 자동화</h2>
-  <p class="sec-desc">전기·전자 회로는 스스로 동작하지 않습니다. <b>센서</b>가 바깥 세상을 느끼고(입력), <b>마이크로컨트롤러</b>가 판단하여(처리), <b>LED·모터·스피커</b>가 결과를 나타냅니다(출력). 사람의 눈 → 뇌 → 손과 같아요.</p>
-  <div class="concept-box">
-    <div class="concept-flow">
-      <div class="cnode in"><h3>📥 입력 — 센서</h3><p>빛·접촉·거리·온도·소리를<br>느껴 전기 신호로 바꾼다</p></div>
-      <div class="carrow">➜</div>
-      <div class="cnode"><h3>🧠 처리 — 마이크로컨트롤러</h3><p>마이크로비트·아두이노가<br>"만약 ~이면" 조건을 판단</p></div>
-      <div class="carrow">➜</div>
-      <div class="cnode out"><h3>📤 출력 — 작동 부품</h3><p>빛(LED)·움직임(서보 모터)<br>·소리(스피커)로 나타낸다</p></div>
-    </div>
-    <div class="parts-row">
-      <div class="part in"><div class="pi">🌞</div><b>밝기 센서</b><span>빛이 있으면 저항 ↓<br>없으면 저항 ↑</span></div>
-      <div class="part in"><div class="pi">👆</div><b>터치 센서</b><span>손의 전류를 감지<br>(정전식)</span></div>
-      <div class="part in"><div class="pi">📡</div><b>초음파 센서</b><span>되돌아온 시간 차로<br>거리 측정 3~400cm</span></div>
-      <div class="part proc"><div class="pi">🔲</div><b>마이크로비트</b><span>G→GND · V→3V<br>S→0~2번 핀</span></div>
-      <div class="part out"><div class="pi">💡</div><b>발광 다이오드</b><span>긴 다리 + · 짧은 다리 −<br>색마다 전압 다름</span></div>
-      <div class="part out"><div class="pi">⚙️</div><b>서보 모터</b><span>0°~180° 원하는<br>각도·속도로 회전</span></div>
-      <div class="part out"><div class="pi">🔊</div><b>스피커</b><span>전기 신호 → 소리<br>높낮이·세기 조절</span></div>
-    </div>
-  </div>
-
-  <h2 class="sec-title">🧭 학습 흐름</h2>
-  <p class="sec-desc">AI 툴 제작(1차시) → 자동화 개념(2차시) → 부품 실험(3차시) → 회로 설계(4차시) → 형성평가(5차시)로 이어집니다.</p>
-  <div class="flow-steps">
-    <div class="fstep"><b>1차시</b>프롬프트 엔지니어링</div><div class="fsep">→</div>
-    <div class="fstep"><b>2차시</b>생활 속 자동화</div><div class="fsep">→</div>
-    <div class="fstep"><b>3차시</b>부품 실험실</div><div class="fsep">→</div>
-    <div class="fstep"><b>4차시</b>회로 설계</div><div class="fsep">→</div>
-    <div class="fstep" style="border-color:#a78bfa"><b style="color:#c4b5fd">5차시</b>형성평가</div>
-  </div>
-
-  <h2 class="sec-title">🎮 차시별 학습 시뮬레이터</h2>
+  <h2 class="sec-title">🎮 차시별 학습</h2>
   <div class="lessons">
-
-    <a class="lesson-card" href="sim_prompt.html">
-      <div class="lc-head">
-        <span class="lc-num">1차시</span>
-        <h3>03 인공지능 툴 제작하기 — 프롬프트 엔지니어링</h3>
-        <div class="lc-desc">역할·목표·배경·출력 형식·예시 블록으로 프롬프트를 조립하고 점수를 확인해요. 겟GPT로 나만의 챗봇을 만드는 4단계와 수정(되먹임) 과정을 체험합니다.</div>
-        <div class="lc-tags"><span class="lc-tag">프롬프트 빌더</span><span class="lc-tag">모의 실행</span><span class="lc-tag">겟GPT 가이드</span><span class="lc-tag">평가표</span></div>
-      </div>
-      <div class="lc-visual"><svg viewBox="0 0 200 90" width="200" height="90"><rect x="18" y="18" width="110" height="54" rx="10" fill="#1e293b" stroke="#4ade80" stroke-width="2"/><text x="30" y="38" font-size="8" fill="#86efac">역할 ▸ 목표 ▸ 배경</text><text x="30" y="52" font-size="8" fill="#86efac">출력 형식 ▸ 예시</text><text x="30" y="65" font-size="7" fill="#94a3b8">점수 85 / 100</text><circle cx="160" cy="45" r="22" fill="#14532d" stroke="#4ade80" stroke-width="2"/><text x="160" y="51" font-size="18" text-anchor="middle">🤖</text></svg></div>
+    <a class="lesson-card" href="core1_prompt.html">
+      <span class="lc-num">1차시 · 45분</span>
+      <h3>03 인공지능 툴 제작하기 — 프롬프트 엔지니어링</h3>
+      <ol><li>같은 질문, 다른 답 (도입)</li><li><b>프롬프트 엔지니어링</b>과 좋은 프롬프트 5요소</li><li>프롬프트 빌더 실습 (점수·모의 답변)</li><li>나만의 AI 툴 4단계 · 수정 전후 비교</li><li>핵심 정리 · 확인 퀴즈 5문항</li></ol>
+      <div class="lc-tags"><span class="lc-tag">프롬프트 빌더</span><span class="lc-tag">겟GPT 4단계</span><span class="lc-tag">퀴즈</span></div>
       <div class="lc-foot">학습 시작 →</div>
     </a>
-
-    <a class="lesson-card" href="sim_automation.html">
-      <div class="lc-head">
-        <span class="lc-num">2차시</span>
-        <h3>04 정보 통신과 자동화 — 생활 속 자동화와 부품의 역할</h3>
-        <div class="lc-desc">자동문·엘리베이터·에어컨·가로등이 입력→처리→출력으로 움직이는 과정을 보고, 부품을 분류하고, 센서를 사람의 감각 기관과 짝지어요. 마이크로비트 핀 연결(G·V·S) 게임도!</div>
-        <div class="lc-tags"><span class="lc-tag">자동화 판별</span><span class="lc-tag">입력·처리·출력 분류</span><span class="lc-tag">감각 기관 매칭</span><span class="lc-tag">핀 연결 게임</span></div>
-      </div>
-      <div class="lc-visual"><svg viewBox="0 0 200 90" width="200" height="90"><g font-size="9" fill="#e2e8f0" text-anchor="middle" font-weight="bold"><rect x="8" y="30" width="48" height="28" rx="6" fill="#452c03" stroke="#fbbf24"/><text x="32" y="48">센서</text><rect x="76" y="30" width="48" height="28" rx="6" fill="#1e3a5f" stroke="#38bdf8"/><text x="100" y="48">판단</text><rect x="144" y="30" width="48" height="28" rx="6" fill="#14532d" stroke="#4ade80"/><text x="168" y="48">모터</text></g><polygon points="74,44 60,38 60,50" fill="#7dd3fc"/><polygon points="142,44 128,38 128,50" fill="#7dd3fc"/><text x="100" y="78" font-size="8" fill="#94a3b8" text-anchor="middle">입력 → 처리 → 출력</text></svg></div>
-      <div class="lc-foot">학습 시작 →</div>
-    </a>
-
-    <a class="lesson-card" href="sim_components.html" style="border-color:rgba(251,191,36,.5)">
-      <div class="lc-head">
-        <span class="lc-num" style="background:#fbbf24">3차시 ★</span>
-        <h3>전기·전자 부품 실험실 — LED·밝기 센서·서보 모터</h3>
-        <div class="lc-desc">부품 도감(입력·처리·출력)을 살펴본 뒤 ① LED 극성·색별 전압 ② CdS 밝기 센서 자동 가로등 ③ 서보 모터 0~180° 물체 분류기 ④ 초음파 거리 ⑤ 터치·버저, 5가지 실험을 직접 해 봐요.</div>
-        <div class="lc-tags"><span class="lc-tag">부품 도감 8종</span><span class="lc-tag">LED 실험</span><span class="lc-tag">밝기 센서 실험</span><span class="lc-tag">서보 분류기</span><span class="lc-tag">판별 게임</span></div>
-      </div>
-      <div class="lc-visual"><svg viewBox="0 0 200 90" width="200" height="90"><circle class="blink" cx="40" cy="38" r="22" fill="#f87171" opacity=".25"/><path d="M32 54 V36 A8 8 0 0 1 48 36 V54 Z" fill="#dc2626" stroke="#fecaca" stroke-width="2"/><line x1="35" y1="54" x2="35" y2="76" stroke="#cbd5e1" stroke-width="2.5"/><line x1="45" y1="54" x2="45" y2="70" stroke="#cbd5e1" stroke-width="2.5"/><rect x="82" y="30" width="34" height="22" rx="5" fill="#dc2626" stroke="#fca5a5"/><path d="M88 36 h22 M88 41 h22 M88 46 h22" stroke="#fde68a" stroke-width="2"/><rect x="140" y="40" width="44" height="26" rx="5" fill="#1e40af" stroke="#93c5fd" stroke-width="2"/><rect class="swing" x="152" y="18" width="4" height="22" rx="2" fill="#e2e8f0"/><circle cx="154" cy="40" r="6" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/></svg></div>
-      <div class="lc-foot" style="color:#fde68a">실험 시작 →</div>
-    </a>
-
-    <a class="lesson-card" href="sim_circuit.html">
-      <div class="lc-head">
-        <span class="lc-num">4차시</span>
-        <h3>자동화 회로 설계 시뮬레이터 — 학교 문제 해결</h3>
-        <div class="lc-desc">어두운 복도등·터치 사물함·계단 접근 경보 등 미션을 고르고, 입력·출력 부품과 "만약 ~이면" 조건을 설계하면 마이크로비트 프로그램이 만들어져요. 환경을 바꿔 검증하고 되먹임하세요.</div>
-        <div class="lc-tags"><span class="lc-tag">미션 6종</span><span class="lc-tag">부품·조건 설계</span><span class="lc-tag">시뮬레이션</span><span class="lc-tag">핀 배선 안내</span></div>
-      </div>
-      <div class="lc-visual"><svg viewBox="0 0 200 90" width="200" height="90"><rect x="70" y="24" width="60" height="42" rx="6" fill="#1f2937" stroke="#64748b" stroke-width="2"/><g fill="#f87171" class="pulse"><rect x="84" y="36" width="5" height="5"/><rect x="98" y="36" width="5" height="5"/><rect x="112" y="36" width="5" height="5"/><rect x="91" y="48" width="5" height="5"/><rect x="105" y="48" width="5" height="5"/></g><line x1="40" y1="45" x2="70" y2="45" stroke="#fbbf24" stroke-width="3"/><line x1="130" y1="45" x2="160" y2="45" stroke="#4ade80" stroke-width="3"/><text x="28" y="50" font-size="16" text-anchor="middle">🌞</text><text x="172" y="50" font-size="16" text-anchor="middle">💡</text><text x="100" y="82" font-size="8" fill="#c4b5fd" text-anchor="middle">만약 밝기 &lt; 30 이면 LED ON</text></svg></div>
-      <div class="lc-foot">설계 시작 →</div>
-    </a>
-
-    <a class="lesson-card" href="activity_quiz2.html">
-      <div class="lc-head">
-        <span class="lc-num q">5차시</span>
-        <h3>형성평가 — 인공지능 툴 제작·자동화</h3>
-        <div class="lc-desc">5지선다 20문제로 프롬프트 엔지니어링, 자동화·마이크로컨트롤러, LED·밝기 센서·서보 모터 등 전기·전자 부품을 점검해요. 확신도 분석과 오답 복습 링크 제공.</div>
-        <div class="lc-tags"><span class="lc-tag">20문제 · 5지선다</span><span class="lc-tag">확신도 체크</span><span class="lc-tag">영역별 분석</span></div>
-      </div>
-      <div class="lc-visual"><svg viewBox="0 0 200 90" width="200" height="90"><rect x="55" y="12" width="90" height="66" rx="8" fill="#312e81" stroke="#818cf8" stroke-width="2"/><text x="100" y="45" font-size="26" text-anchor="middle" fill="#c7d2fe">?</text><text x="100" y="68" font-size="11" text-anchor="middle" fill="#a5b4fc">QUIZ</text><circle class="pulse" cx="45" cy="30" r="6" fill="#4ade80"/><circle class="pulse" cx="158" cy="55" r="6" fill="#f87171" style="animation-delay:1.5s"/></svg></div>
-      <div class="lc-foot" style="color:#c4b5fd">평가 시작 →</div>
+    <a class="lesson-card" href="core2_parts.html">
+      <span class="lc-num">2차시 · 45분</span>
+      <h3>04 정보 통신과 자동화 — 전기·전자 부품</h3>
+      <ol><li>자동화란? 입력 → 처리 → 출력</li><li><b>신호를 받아들이는 부품</b> — 밝기·터치·초음파 센서 실험</li><li><b>신호를 출력하는 부품</b> — LED·서보 모터·스피커 실험</li><li>판별 게임 · 교과서 스스로 확인하기 · 퀴즈 5문항</li></ol>
+      <div class="lc-tags"><span class="lc-tag">밝기 센서 가로등</span><span class="lc-tag">LED 극성·전압</span><span class="lc-tag">서보 각도</span><span class="lc-tag">퀴즈</span></div>
+      <div class="lc-foot">실험 시작 →</div>
     </a>
   </div>
 
-  <footer>
-    중학교 기술·가정 ② — IV. 지속 가능한 기술과 융합 &gt; 2. 정보 통신 기술과 융합 · 03 인공지능 툴 제작하기 · 04 정보 통신과 자동화 (218~225쪽)<br>
-    개념 이해 → 실험 → 설계 → 형성평가 → 메타인지 성찰 · <a href="../ict/index.html">01 정보 통신 기술의 이해 시뮬레이터</a>
-  </footer>
+  <h2 class="sec-title">🔑 한 장 요약</h2>
+  <div class="key">
+    <div><b>프롬프트 엔지니어링</b>AI가 원하는 답을 내도록 지시문을 설계·다듬는 과정. 역할·목표·배경·형식·예시.</div>
+    <div><b>자동화</b>인간 개입 없이 스스로 작동. 센서(입력) → 마이크로컨트롤러(처리) → 출력 부품.</div>
+    <div><b>받아들이는 부품</b>밝기 센서(빛→저항 변화) · 터치 센서(손의 전류) · 초음파 센서(되돌아온 시간 차).</div>
+    <div><b>출력하는 부품</b>LED(긴 다리 +, 색별 전압) · 서보 모터(0~180° 각도) · 스피커(전기→소리).</div>
+  </div>
+
+  <details><summary>📂 심화 자료 (선택) — 5차시 상세 버전 열기</summary>
+    <div class="deep"><a href="sim_prompt.html">프롬프트 엔지니어링 상세</a><a href="sim_automation.html">생활 속 자동화·핀 연결 게임</a><a href="sim_components.html">부품 실험실 (도감·분류기)</a><a href="sim_circuit.html">자동화 회로 설계 시뮬레이터</a><a href="activity_quiz2.html">형성평가 20문제</a></div>
+  </details>
+
+  <footer>중학교 기술·가정 ② — IV. 지속 가능한 기술과 융합 &gt; 2. 정보 통신 기술과 융합 · 03 인공지능 툴 제작하기 · 04 정보 통신과 자동화 (218~225쪽)<br><a href="../ict/index.html">01 정보 통신 기술의 이해 시뮬레이터</a></footer>
 </div>
 </body>
 </html>
