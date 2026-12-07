@@ -89,6 +89,25 @@ input[type=range] { width:100%; accent-color:#4ade80; }
 .qopts button.ok { border-color:#4ade80; background:#14532d; } .qopts button.no { border-color:#f87171; background:#7f1d1d; } .qopts button:disabled { cursor:default; }
 .qfb { font-size:.82rem; margin-top:8px; line-height:1.6; min-height:1.2em; } .qfb.ok { color:#4ade80; } .qfb.no { color:#fca5a5; }
 .qscore { text-align:center; font-size:.95rem; color:#fde68a; font-weight:700; margin-top:8px; }
+.tb-ref { font-size:.7rem; color:#fde68a; background:rgba(251,191,36,.12); border-radius:999px; padding:3px 10px; }
+.cap { text-align:center; font-size:.72rem; color:#7dd3fc; margin-top:4px; }
+.ex-row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:center; }
+.exc { flex:1; min-width:130px; max-width:200px; background:#0f172a; border:2px solid #475569; border-radius:12px; padding:10px; text-align:center; font-size:.78rem; color:#94a3b8; line-height:1.45; }
+.exc b { display:block; color:#e2e8f0; font-size:.86rem; margin:3px 0 2px; }
+.think { margin-top:14px; background:rgba(56,189,248,.08); border:1px dashed rgba(56,189,248,.5); border-radius:12px; padding:12px 14px; }
+.think h4 { color:#7dd3fc; font-size:.9rem; margin-bottom:4px; } .think p { font-size:.82rem; color:#cbd5e1; margin-bottom:8px; }
+.th-row { display:flex; align-items:center; gap:8px; margin-bottom:6px; } .th-row b { width:64px; font-size:.84rem; color:#fde68a; flex-shrink:0; }
+.think input { flex:1; background:#0f172a; color:#e2e8f0; border:1px solid #64748b; border-radius:8px; padding:7px 10px; font-family:inherit; font-size:.84rem; }
+.iq-saved { font-size:.76rem; color:#7dd3fc; margin-left:8px; }
+.terms { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
+.term { background:#0f172a; border:1px solid #475569; border-radius:10px; padding:10px 12px; font-size:.82rem; line-height:1.6; }
+.term b { color:#fde68a; } .term > b:first-child { display:block; font-size:.9rem; margin-bottom:3px; }
+.cmp36 { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+.c36 { background:#1e293b; border:1px solid #475569; border-radius:10px; padding:10px 12px; font-size:.8rem; line-height:1.7; }
+.c36 h5 { color:#fde68a; font-size:.84rem; margin-bottom:2px; }
+@media(max-width:700px){ .terms,.cmp36{grid-template-columns:1fr} }
+.more { margin-top:10px; background:rgba(167,139,250,.08); border:1px solid rgba(167,139,250,.4); border-radius:10px; padding:10px 12px; font-size:.8rem; line-height:1.6; }
+.more h4 { color:#c4b5fd; font-size:.86rem; margin-bottom:4px; } .more b { color:#e9d5ff; }
 .next-link { display:block; text-align:center; margin-top:30px; }
 .next-link a { display:inline-block; background:linear-gradient(135deg,#38bdf8,#0284c7); color:#0f172a; font-weight:800; text-decoration:none; border-radius:12px; padding:13px 30px; font-size:1rem; }
 </style>
@@ -99,11 +118,24 @@ input[type=range] { width:100%; accent-color:#4ade80; }
   <span class="lesson-tag">2차시</span><span class="unit-tag">04 정보 통신과 자동화 · 교과서 221~225쪽</span>
   <h1>🔬 자동화와 전기·전자 부품 — 받아들이는 부품, 출력하는 부품</h1>
   <div class="goal-box"><b>학습 목표</b> ① <b>자동화</b>를 입력 → 처리 → 출력으로 설명할 수 있다. ② 신호를 <b>받아들이는 부품</b>(밝기·터치·초음파 센서)의 원리를 안다. ③ 신호를 <b>출력하는 부품</b>(LED·서보 모터·스피커)의 원리를 실험으로 설명할 수 있다.</div>
-  <div class="flow-bar"><span><b>1</b> 자동화란 7분</span><span><b>2</b> 받아들이는 부품 13분</span><span><b>3</b> 출력하는 부품 15분</span><span><b>4</b> 판별·정리·퀴즈 10분</span></div>
+  <div class="flow-bar"><span><b>1</b> 생활 속 자동화 6분</span><span><b>2</b> 자동화를 위한 부품 6분</span><span><b>3</b> 받아들이는 부품 12분</span><span><b>4</b> 출력하는 부품 13분</span><span><b>5</b> 판별·정리·퀴즈 8분</span></div>
 
-  <div class="step-title"><span class="step-num">1</span> 자동화란? — 입력 → 처리 → 출력 <span class="step-time">7분 · 개념</span></div>
-  <p class="step-desc"><b>자동화</b>는 인간의 개입 없이 기계와 시스템이 <b>스스로</b> 작업하는 것입니다. 자동문·가로등·엘리베이터가 모두 같은 구조로 움직여요. 전기·전자 회로는 스스로 동작하지 않으므로 반드시 외부 정보를 <b>받아들이는 부품</b>과 결과를 <b>출력하는 부품</b>이 필요합니다.</p>
+  <div class="step-title"><span class="step-num">1</span> 생활 속 자동화 <span class="step-time">6분 · 개념</span><span class="tb-ref">교과서 ① · 221쪽 · 그림 Ⅳ-34</span></div>
+  <p class="step-desc">자동화 기술의 발전은 일상생활에 큰 편리함을 줍니다. 자동화를 효과적으로 구현하려면 <b>전기·전자 부품과 회로</b>에 대한 이해가 필요하고, 이를 통해 생활 속 문제를 직접 해결할 수 있어요. <b>자동화</b>란 기계와 시스템의 작동이 <b>인간의 개입 없이</b> 자동으로 이루어지는 것입니다. 건물 입구의 자동문, 엘리베이터, 에어컨은 눈에 보이지 않는 수많은 전기·전자 부품으로 제 기능을 하고, 최근에는 인공지능의 발달로 제조·로봇·자율주행 등 다양한 분야에서 널리 활용됩니다.</p>
   <div class="panel">
+    <div class="ex-row"><div class="exc">🚪<b>자동문</b>사람이 다가오면 열림</div><div class="exc">🛗<b>엘리베이터</b>버튼을 누르면 층을 찾아감</div><div class="exc">❄️<b>에어컨</b>설정 온도에 맞춰 스스로 작동</div><div class="exc">🤖<b>제조·로봇·자율주행</b>인공지능과 결합</div></div>
+    <div class="think"><h4>💭 생각 키우기 — 생활 속 각 영역에서 자동화 사례 찾기</h4><p>일상생활에서 발생할 수 있는 자동화 사례를 찾고 친구들과 공유해 보세요.</p>
+      <div class="th-row"><b>🏠 가정</b><input id="th1" placeholder="예) 스마트폰 앱으로 조명·가전 제어, 로봇 청소기"></div>
+      <div class="th-row"><b>🏫 학교</b><input id="th2" placeholder="예) 자동 손 소독기, 자동 급수대, 복도 센서 등"></div>
+      <div class="th-row"><b>🏙️ 지역</b><input id="th3" placeholder="예) 스마트폰 결제 단말기, 자동 주차 정산, 버스 도착 안내"></div>
+      <button class="btn-sub" onclick="saveTh()">💾 저장</button><span class="iq-saved" id="th-saved"></span></div>
+  </div>
+
+  <div class="step-title"><span class="step-num">2</span> 자동화를 위한 전기·전자 부품 — 입력 → 처리 → 출력 <span class="step-time">6분</span><span class="tb-ref">교과서 ② · 222쪽 · 그림 Ⅳ-35·36</span></div>
+  <p class="step-desc"><b>전기·전자 부품</b>은 전기와 전자의 원리를 이용하여 작동하는 부품입니다. 자동화를 위해서는 부품으로 정보를 수집하고, 신호를 처리하여 움직임을 제어해야 해요. 부품은 종류별로 고유한 특징이 있어 이를 잘 파악해야 효율적인 회로를 구성할 수 있습니다. 정보 처리 과정처럼 <b>외부 신호를 받아들이는 부품 · 처리하는 부품 · 출력하는 부품</b>으로 구분합니다.</p>
+  <div class="panel">
+    <div class="ex-row" style="margin-bottom:12px"><div class="exc" style="border-color:#fbbf24">📱<b>입력</b>바코드 인식</div><div class="afarrow">➜</div><div class="exc" style="border-color:#38bdf8">🖥️<b>처리</b>결제</div><div class="afarrow">➜</div><div class="exc" style="border-color:#4ade80">🧾<b>출력</b>영수증 확인</div></div>
+    <div class="cap">▲ 그림 Ⅳ-35 매장에서 물건을 구매할 때의 정보 처리 과정</div>
     <div class="auto-flow">
       <div class="af in"><div class="body">👀</div><h4>📥 입력 — 센서</h4><p>바깥 세상을 느껴 전기 신호로 바꾼다</p><span class="ex">자동문: 사람이 다가옴을 감지</span></div>
       <div class="afarrow">➜</div>
@@ -112,28 +144,34 @@ input[type=range] { width:100%; accent-color:#4ade80; }
       <div class="af out"><div class="body">💪</div><h4>📤 출력 — 작동 부품</h4><p>빛·움직임·소리로 결과를 나타낸다</p><span class="ex">자동문: 모터가 문을 연다</span></div>
     </div>
     <div class="pins">센서 모듈 → 마이크로비트 연결 규칙: <span><b>G</b> → GND</span><span><b>V</b> → 3V</span><span><b>S</b>(신호) → 0~2번 핀</span></div>
-    <div class="hook">🔑 사람의 <b>눈·귀·피부(입력)</b> → <b>뇌(처리)</b> → <b>손·입(출력)</b>과 똑같은 구조입니다. 부품을 두 묶음으로 나누어 기억하세요: <b>받아들이는 부품</b>과 <b>출력하는 부품</b>.</div>
+    <div class="terms"><div class="term"><b>🔆 센서(Sensor)</b>물리적인 양을 측정하여 디지털 또는 아날로그 신호로 변환하는 장치. 온도를 재거나 빛을 측정하는 등 인간의 <b>감각 기관</b>에 해당.</div><div class="term"><b>💪 액추에이터(Actuator)</b>센서가 감지한 신호를 바탕으로 물리적인 작동을 발생시키는 장치. 모터를 작동하여 로봇팔을 움직이는 것처럼 인간의 <b>근육</b>과 같은 역할.</div></div>
+    <div class="cmp36"><div class="c36"><h5>사람</h5>☀️ 빛 → 👁️ 눈 → 시신경을 통한 생체 신호 전달 → 🧠 뇌/척수가 명령 → 💪 팔이 움직임</div><div class="c36"><h5>부품</h5>☀️ 빛 → 🔆 센서 → 도선을 통한 전기 신호 전달 → 🔲 아두이노가 명령 → ⚙️ 모터가 돌아감</div></div>
+    <div class="cap">▲ 그림 Ⅳ-36 센서의 원리 — 센서는 외부 환경의 정보를 전기 신호로 바꾸고, 그 신호는 액추에이터에 의해 물리적인 작동으로 이어진다</div>
+    <div class="hook">🔑 <b>센서와 액추에이터</b>는 자동화 시스템의 핵심 부품입니다. 센서 = 감각 기관, 액추에이터 = 운동 기관. 부품을 두 묶음으로 기억하세요: <b>받아들이는 부품</b>과 <b>출력하는 부품</b>.</div>
   </div>
 
-  <div class="step-title"><span class="step-num">2</span> 신호를 받아들이는 부품 — 센서 <span class="step-time">13분 · 🔬 실험</span></div>
+  <div class="step-title"><span class="step-num">3</span> (1) 신호를 받아들이는 전기·전자 부품 <span class="step-time">12분 · 🔬 실험</span><span class="tb-ref">교과서 223~224쪽</span></div>
+  <p class="step-desc">신호를 받아들이는 부품은 <b>사람의 눈이나 귀</b>와 같이 외부 환경을 인식하는 전자 부품입니다. 전기·전자 회로는 스스로 동작하지 않기 때문에 외부에서 정보를 입력받아야 해요.</p>
   <div class="panel"><div class="parts">
     <div class="part in"><h4>🌞 ① 밝기 센서 (CdS · 조도 센서)</h4><div class="def">빛의 감도에 따라 <b>전기 저항 값이 변하는</b> 부품. 빛이 있으면 저항이 <b>작아지고</b>, 없으면 <b>커진다</b>. 극성 구별이 없다.</div>
       <div class="lab"><svg viewBox="0 0 300 120"><rect id="sky" x="0" y="0" width="300" height="120" fill="#0c1a3a"/><circle id="sun" cx="50" cy="40" r="18" fill="#fbbf24"/><rect x="226" y="40" width="6" height="80" fill="#64748b"/><rect x="204" y="32" width="50" height="10" rx="3" fill="#475569"/><circle id="lampGlow" cx="229" cy="46" r="36" fill="#fde68a" opacity="0"/><ellipse id="lamp" cx="229" cy="44" rx="14" ry="6" fill="#334155" stroke="#94a3b8"/><g transform="translate(120,70)"><rect x="-20" y="-12" width="40" height="24" rx="5" fill="#dc2626" stroke="#fca5a5"/><path d="M-12 -5 h24 M-12 0 h24 M-12 5 h24" stroke="#fde68a" stroke-width="2"/></g><text x="120" y="104" font-size="10" fill="#e2e8f0" text-anchor="middle">저항 <tspan id="cdsR" fill="#fde68a" font-weight="bold">—</tspan></text><text x="229" y="112" font-size="10" fill="#94a3b8" text-anchor="middle" id="lampTxt">가로등 OFF</text></svg>
         <div class="ctl">주변 밝기 <span id="luxV">80 %</span></div><input type="range" id="lux" min="0" max="100" value="80"><div class="read" id="cdsOut"></div></div>
       <div class="ex">생활 속 예: 어두워지면 켜지는 가로등, 주변 밝기에 따라 변하는 스마트폰 화면</div></div>
-    <div class="part in"><h4>👆 ② 터치 센서 (정전식)</h4><div class="def">압력이나 <b>손의 전류를 감지</b>하는 부품. 요즘은 전도체(손)가 닿으면 인식하는 <b>정전식</b>이 많이 쓰인다.</div>
+    <div class="part in"><h4>👆 ② 터치 센서 (정전식)</h4><div class="def"><b>압력의 정도에 따라 저항 값이 변하는</b> 부품. 최근에는 <b>손의 전류를 감지</b>해 작동하는 <b>정전식</b>을 사용 — 액정 위에 사람의 신체 같은 전도체가 닿으면 인식. 피지컬 보드에 연결해 인체가 닿으면 불을 켜거나 끌 수 있다.</div>
       <div class="lab"><svg viewBox="0 0 300 100"><rect id="pad" x="30" y="15" width="70" height="70" rx="10" fill="#1e3a8a" stroke="#93c5fd" stroke-width="2" style="cursor:pointer"/><circle cx="65" cy="50" r="20" fill="none" stroke="#93c5fd" stroke-width="2" pointer-events="none"/><circle cx="65" cy="50" r="5" fill="#93c5fd" pointer-events="none"/><text x="65" y="97" font-size="10" fill="#bfdbfe" text-anchor="middle">클릭 = 터치</text><line x1="100" y1="50" x2="180" y2="50" stroke="#fbbf24" stroke-width="3"/><circle id="tGlow" cx="220" cy="50" r="34" fill="#fde68a" opacity="0"/><circle id="tLed" cx="220" cy="50" r="15" fill="#334155" stroke="#e2e8f0" stroke-width="2"/><text x="220" y="90" font-size="10" fill="#cbd5e1" text-anchor="middle" id="tTxt">LED OFF</text></svg><div class="read" id="touchOut">센서를 클릭(터치)하면 LED가 켜지고 꺼집니다.</div></div>
-      <div class="ex">생활 속 예: 도어락, 스마트폰·태블릿 화면 (전기가 안 통하는 장갑은 반응 없음)</div></div>
-    <div class="part in"><h4>📡 ③ 초음파 센서</h4><div class="def">초음파를 쏘고 물체에 반사되어 <b>되돌아온 시간 차</b>로 거리를 계산한다. 3 cm~400 cm 측정.</div>
+      <div class="ex">생활 속 예: 도어락, 스마트폰·태블릿 화면 — 손이나 특수 펜으로 조작</div>
+      <div class="think" style="margin-top:8px"><h4>💭 생각 키우기 — 터치 센서 활용 제품 찾아보기</h4><input id="th4" placeholder="예) 터치식 전등 스위치, 전기 포트, 자동차 디스플레이…" style="width:100%"><button class="btn-sub" onclick="saveTh()" style="margin-top:6px">💾 저장</button></div></div>
+    <div class="part in"><h4>📡 ③ 초음파 센서</h4><div class="def">거리를 측정하거나 <b>장애물의 유·무</b>를 판단하는 데 쓰이며 <b>3 cm~400 cm</b>를 측정한다. 송신부에서 일정한 시간 간격을 둔 초음파 파동을 방사하면, 물체에 부딪혀 <b>되돌아온 신호의 시간 차</b>로 거리를 산출한다.</div>
       <div class="lab"><svg viewBox="0 0 300 100"><rect x="0" y="80" width="300" height="20" fill="#334155"/><rect x="10" y="20" width="60" height="60" rx="6" fill="#1e293b" stroke="#64748b"/><text x="40" y="54" font-size="10" fill="#cbd5e1" text-anchor="middle">트렁크</text><rect x="70" y="42" width="14" height="18" fill="#0e7490" stroke="#67e8f9"/><g id="waves" stroke="#67e8f9" fill="none"><path d="M90 40 q6 11 0 22"/><path d="M100 34 q10 17 0 34"/></g><text id="foot" x="160" y="74" font-size="22">🦶</text><text id="trunk" x="40" y="14" font-size="10" fill="#fde68a" text-anchor="middle">닫힘</text></svg>
         <div class="ctl">발까지 거리 <span id="distV">120 cm</span></div><input type="range" id="dist" min="3" max="400" value="120"><div class="read" id="usOut"></div></div>
       <div class="ex">생활 속 예: 발을 갖다 대면 열리는 자동차 트렁크, 로봇 청소기 장애물 감지</div></div>
     <div class="part in"><h4>🧩 ④ 그 밖의 센서</h4><div class="def">모두 "<b>무언가를 느껴 전기 신호로 바꾼다</b>"는 점이 같다.</div>
       <div class="etc"><span>📐 기울기 센서 — 기울면 회로가 연결됨</span><span>🚨 연기 감지 센서 — 소량의 연기에도 반응</span><span>🌡️ 온·습도 센서 — 스마트 홈</span><span>🎤 소리 센서 — 박수로 켜는 전등</span></div>
-      <div class="hook" style="margin-top:10px">🔑 센서는 "켜라/꺼라"를 말하지 않습니다. <b>저항·전압 값을 바꿀 뿐</b>이고, 판단은 마이크로컨트롤러가 합니다.</div></div>
+      <div class="more"><h4>🔍 더 알아보기 — 마이크로컨트롤러 (신호를 처리하는 부품)</h4>프로그래밍이 가능한 <b>입·출력 장치가 있는 아주 작은 컴퓨터</b>. 여러 센서나 장치를 연결한 후 프로그래밍을 통해 효율적이고 독창적인 문제 해결 장치를 개발할 수 있다. 로봇·스마트팜·사물 인터넷을 구현하며 메이커 활동, 시제품 제작에 활용. <span style="color:#7dd3fc">종류: 마이크로비트, 아두이노 보드의 마이크로컨트롤러(ATMega2560)</span> — 그림 Ⅳ-45</div></div>
   </div></div>
 
-  <div class="step-title"><span class="step-num">3</span> 신호를 출력하는 부품 <span class="step-time">15분 · 🔬 실험</span></div>
+  <div class="step-title"><span class="step-num">4</span> (2) 신호를 출력하는 전기·전자 부품 <span class="step-time">13분 · 🔬 실험</span><span class="tb-ref">교과서 225쪽</span></div>
+  <p class="step-desc">신호를 출력하는 부품은 <b>사람의 말과 행동</b>처럼 외부 신호의 처리 결과를 표현합니다. <b>빛·소리·기계 에너지</b>를 활용해 정보를 전달하거나 제품의 작동을 제어하여 사용자와의 상호 작용을 가능하게 해요.</p>
   <div class="panel"><div class="parts">
     <div class="part out"><h4>💡 ① 발광 다이오드 (LED)</h4><div class="def">빛을 내는 <b>반도체 소자</b>. 전기가 직접 빛으로 바뀌어 <b>에너지 효율이 높다</b>. <b>긴 다리 +극, 짧은 다리 −극</b>이며 색마다 작동 전압이 다르다 (적 1.8~2.2 V · 녹 2.2~3.4 V · 청 3.0~3.4 V · 백 3.0~3.6 V).</div>
       <div class="lab"><svg viewBox="0 0 300 120"><rect x="20" y="40" width="44" height="60" rx="5" fill="#1f2937" stroke="#94a3b8" stroke-width="2"/><text x="42" y="66" font-size="10" fill="#e2e8f0" text-anchor="middle">전원</text><text x="42" y="82" font-size="11" fill="#fde68a" text-anchor="middle" font-weight="bold" id="ledVt">3.0 V</text><path d="M42 40 V20 H180" stroke="#f87171" stroke-width="3" fill="none"/><path d="M42 100 V110 H210 V95" stroke="#60a5fa" stroke-width="3" fill="none"/><g id="resG" style="display:none"><rect x="100" y="13" width="36" height="14" rx="3" fill="#fde68a" stroke="#92400e"/><text x="118" y="10" font-size="9" fill="#fde68a" text-anchor="middle">저항</text></g><circle id="ledGlow" cx="195" cy="62" r="40" fill="#f87171" opacity="0"/><line x1="180" y1="20" x2="183" y2="80" stroke="#cbd5e1" stroke-width="3"/><path d="M178 80 V58 A17 17 0 0 1 212 58 V80 Z" id="ledBody" fill="#7f1d1d" stroke="#e2e8f0" stroke-width="2"/><text x="166" y="96" font-size="9" fill="#cbd5e1" id="legA">긴(+)</text><text x="214" y="104" font-size="9" fill="#cbd5e1" id="legB">짧은(−)</text></svg>
@@ -141,17 +179,17 @@ input[type=range] { width:100%; accent-color:#4ade80; }
         <div class="ctl">전압 <span id="ledVv">3.0 V</span></div><input type="range" id="ledV" min="0" max="50" value="20">
         <div class="seg" id="ledPol"><button class="on" data-p="ok">바르게 (+→긴 다리)</button><button data-p="rev">거꾸로</button></div>
         <label class="chk"><input type="checkbox" id="ledRes"> 저항 직렬 연결 (과전류 보호)</label><div class="read" id="ledOut"></div></div>
-      <div class="ex">생활 속 예: 신호등, 전광판, 스마트폰 플래시, 3색(RGB) LED 모듈</div></div>
-    <div class="part out"><h4>⚙️ ② 서보 모터</h4><div class="def"><b>0°~180° 회전</b>을 원하는 <b>각도와 속도</b>로 조절할 수 있는 전자 모터. 일반 모터는 빙글빙글 돌기만 하지만 서보는 지정한 각도에서 <b>정확히 멈춘다</b> → 로봇의 정밀 제어.</div>
+      <div class="ex">생활 속 예: 신호등, 전광판, 스마트폰 플래시 · <b>3색(RGB) LED</b>(그림 Ⅳ-46): 빨강·초록·파랑 LED가 한 몸, <b>가장 긴 다리가 −극</b> · 아두이노 3색 LED 모듈(그림 Ⅳ-47)</div></div>
+    <div class="part out"><h4>⚙️ ② 서보 모터</h4><div class="def"><b>0°~180° 회전</b>을 원하는 <b>각도와 속도</b>로 조절할 수 있는 전자 모터. 일반 모터는 빙글빙글 돌기만 하지만 서보는 지정한 각도에서 <b>정확히 멈춘다</b> → 로봇의 움직임을 정밀하게 제어하기 위해 <b>산업 현장에서 가장 많이 쓰이는 모터</b> 중 하나.</div>
       <div class="lab"><svg viewBox="0 0 300 120"><rect x="120" y="70" width="60" height="36" rx="6" fill="#1e40af" stroke="#93c5fd" stroke-width="2"/><text x="150" y="92" font-size="9" fill="#bfdbfe" text-anchor="middle" font-weight="bold">SERVO</text><path d="M80 70 A70 70 0 0 1 220 70" fill="none" stroke="#334155" stroke-dasharray="4 4"/><text x="72" y="68" font-size="9" fill="#94a3b8">0°</text><text x="145" y="8" font-size="9" fill="#94a3b8">90°</text><text x="212" y="68" font-size="9" fill="#94a3b8">180°</text><g id="arm" transform="rotate(-90 150 70)"><rect x="146" y="8" width="8" height="64" rx="4" fill="#e2e8f0"/><circle cx="150" cy="8" r="6" fill="#fbbf24"/></g><circle cx="150" cy="70" r="8" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/><text x="150" y="118" font-size="10" fill="#94a3b8" text-anchor="middle" id="servoTxt">목표 90°</text></svg>
         <div class="ctl">목표 각도 <span id="angV">90°</span></div><input type="range" id="ang" min="0" max="180" value="90"><div class="read" id="servoOut">슬라이더를 움직이면 팔이 <b>그 각도에서 멈춥니다</b>. 자동 물체 분류기는 색에 따라 30°/150°로 돌려 물체를 통에 넣어요(교과서 그림 Ⅳ-49).</div></div>
       <div class="ex">생활 속 예: 로봇 팔, 자동 물체 분류기, RC카 조향 · 연결: 갈색 GND · 빨강 전원 · 주황 신호</div></div>
-    <div class="part out" style="grid-column:1/-1"><h4>🔊 ③ 스피커 (피에조 버저)</h4><div class="def"><b>전기 신호를 소리로</b> 바꾸는 부품. 신호의 세기와 빠르기에 따라 소리의 <b>세기와 높낮이</b>가 달라진다 — 신호가 빠를수록(Hz 큼) 높은 소리.</div>
+    <div class="part out" style="grid-column:1/-1"><h4>🔊 ③ 스피커 (피에조 버저)</h4><div class="def"><b>전기 신호를 소리로</b> 바꾸어 출력하는 부품. 전기 신호의 세기에 따라 소리의 <b>높낮이와 세기</b>를 조절한다(신호가 빠를수록 높은 소리). 음악·영화·게임 등 다양한 콘텐츠의 소리를 출력하는 필수 역할.</div>
       <div class="seg" id="tones"><button data-f="262">도 262Hz</button><button data-f="330">미 330Hz</button><button data-f="392">솔 392Hz</button><button data-f="523">높은 도 523Hz</button></div>
-      <div class="ex">생활 속 예: 스마트폰·TV 소리, 경보기 ※ 소리가 안 나면 기기 음량 확인</div></div>
+      <div class="ex">생활 속 예: 스마트폰, TV를 비롯한 다양한 기기 · 피에조 버저(그림 Ⅳ-50) ※ 소리가 안 나면 기기 음량 확인</div></div>
   </div><div class="hook">🔑 <b>출력 부품 3총사</b> — 빛은 <b>LED</b>, 움직임은 <b>서보 모터</b>, 소리는 <b>스피커</b>. 받아들이는 부품(센서)은 사람의 감각 기관, 출력 부품은 사람의 표정·손·목소리입니다.</div></div>
 
-  <div class="step-title"><span class="step-num">4</span> 판별 게임 · 교과서 확인 · 퀴즈 <span class="step-time">10분 · 정리</span></div>
+  <div class="step-title"><span class="step-num">5</span> 판별 게임 · 교과서 확인 · 퀴즈 <span class="step-time">8분 · 정리</span></div>
   <div class="panel">
     <div class="sort-card"><span class="e" id="sE"></span><div class="n" id="sN"></div></div>
     <div class="sort-btns"><button class="sort-btn i" id="bIn">📥 받아들이는 부품</button><button class="sort-btn o" id="bOut">📤 출력하는 부품</button></div>
@@ -172,6 +210,8 @@ input[type=range] { width:100%; accent-color:#4ade80; }
 </div>
 <script>
 const $=id=>document.getElementById(id);
+function saveTh(){ ['th1','th2','th3','th4'].forEach(id=>{ try{ localStorage.setItem('aiauto-'+id,$(id).value);}catch(e){} }); $('th-saved').textContent='✔ 저장됨 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}); }
+['th1','th2','th3','th4'].forEach(id=>{ try{ const v=localStorage.getItem('aiauto-'+id); if(v) $(id).value=v; }catch(e){} });
 /* CdS */
 $('lux').addEventListener('input',cds); function cds(){ const l=+$('lux').value; $('luxV').textContent=l+' %'; const R=Math.round(1000*Math.pow(200,(100-l)/100)); $('cdsR').textContent=R>=1000?Math.round(R/1000)+' kΩ':R+' Ω'; const dark=l<35; $('sky').setAttribute('fill','hsl(220 60% '+Math.round(10+l*.45)+'%)'); $('sun').setAttribute('opacity',l/100); $('lampGlow').setAttribute('opacity',dark?.45:0); $('lamp').setAttribute('fill',dark?'#fde68a':'#334155'); $('lampTxt').textContent=dark?'가로등 ON':'가로등 OFF'; $('cdsOut').innerHTML='밝기 '+l+'% → 저항 <b>'+$('cdsR').textContent+'</b> · '+(dark?'🌙 기준(35%)보다 어두움 → 마이크로비트 판단 → <b>가로등 ON</b>':'☀️ 밝음 → 가로등 OFF')+'<br><span style="color:#94a3b8">빛이 많을수록 저항이 작아집니다.</span>'; $('cdsOut').className='read '+(dark?'ok':''); } cds();
 /* touch */
