@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1차시 — 인공지능 툴 제작하기 (프롬프트 엔지니어링)</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI','Malgun Gothic',sans-serif; background:linear-gradient(160deg,#0f172a,#1e293b); color:#e2e8f0; min-height:100vh; }
+.container { max-width:1050px; margin:0 auto; padding:20px 18px 80px; }
+.top-nav { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:8px; }
+.top-nav a { color:#7dd3fc; text-decoration:none; font-size:.9rem; }
+h1 { color:#c4b5fd; font-size:1.6rem; margin-bottom:6px; }
+.lesson-tag { display:inline-block; background:#a78bfa; color:#1e293b; font-weight:800; border-radius:8px; padding:3px 12px; font-size:.8rem; margin-bottom:10px; }
+.unit-tag { display:inline-block; background:#334155; color:#94a3b8; border-radius:8px; padding:3px 10px; font-size:.75rem; margin-left:6px; }
+.goal-box { background:rgba(167,139,250,.08); border-left:4px solid #a78bfa; border-radius:0 12px 12px 0; padding:14px 18px; margin:14px 0 18px; font-size:.92rem; line-height:1.7; }
+.goal-box b { color:#c4b5fd; }
+.flow-bar { display:flex; gap:6px; flex-wrap:wrap; background:rgba(15,23,42,.6); border:1px solid #334155; border-radius:12px; padding:12px 14px; margin-bottom:30px; font-size:.76rem; color:#94a3b8; }
+.flow-bar span { background:#1e293b; border:1px solid #475569; border-radius:999px; padding:4px 11px; white-space:nowrap; }
+.flow-bar span b { color:#c4b5fd; }
+.step-title { font-size:1.25rem; color:#c4b5fd; margin:44px 0 6px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.step-num { background:#a78bfa; color:#0f172a; width:30px; height:30px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:.95rem; flex-shrink:0; }
+.step-time { font-size:.7rem; background:#334155; color:#94a3b8; border-radius:999px; padding:3px 10px; font-weight:600; }
+.step-desc { color:#94a3b8; font-size:.9rem; margin-bottom:16px; line-height:1.6; }
+.panel { background:rgba(30,41,59,.7); border:1px solid #475569; border-radius:16px; padding:22px; }
+.hook { margin-top:16px; background:rgba(167,139,250,.08); border-left:4px solid #a78bfa; border-radius:0 12px 12px 0; padding:14px 16px; font-size:.9rem; line-height:1.75; }
+.hook b { color:#c4b5fd; }
+.btn-main { background:linear-gradient(135deg,#a78bfa,#7c3aed); color:#f8fafc; font-weight:800; border:none; border-radius:10px; padding:11px 26px; font-size:.95rem; cursor:pointer; font-family:inherit; transition:.2s; }
+.btn-main:hover:not(:disabled) { transform:translateY(-2px); box-shadow:0 6px 16px rgba(167,139,250,.35); }
+.btn-main:disabled { opacity:.45; cursor:default; }
+.btn-sub { background:#334155; color:#cbd5e1; border:1px solid #64748b; border-radius:10px; padding:10px 18px; font-size:.88rem; cursor:pointer; font-family:inherit; text-decoration:none; display:inline-block; }
+.kwl { background:rgba(167,139,250,.08); border:1px solid rgba(167,139,250,.35); border-radius:14px; padding:20px; }
+.kwl h3 { color:#c4b5fd; font-size:1rem; margin-bottom:10px; }
+.kwl-row { display:flex; flex-direction:column; gap:10px; }
+.kwl-item { display:flex; align-items:center; gap:10px; font-size:.9rem; flex-wrap:wrap; }
+.kwl-item span { flex:1; min-width:220px; }
+.kwl-item select { background:#1e293b; color:#e2e8f0; border:1px solid #64748b; border-radius:8px; padding:5px 10px; font-size:.85rem; cursor:pointer; }
+.kwl-note { font-size:.78rem; color:#a78bfa; margin-top:10px; }
+.formula { display:flex; align-items:stretch; gap:10px; flex-wrap:wrap; justify-content:center; }
+.fbox { flex:1; min-width:180px; border-radius:14px; padding:16px; text-align:center; border:2px solid; cursor:pointer; transition:.2s; }
+.fbox.a { background:rgba(244,114,182,.1); border-color:#f472b6; } .fbox.b { background:rgba(56,189,248,.1); border-color:#38bdf8; } .fbox.c { background:rgba(167,139,250,.12); border-color:#a78bfa; }
+.fbox h4 { font-size:1.1rem; margin-bottom:6px; } .fbox.a h4 { color:#f9a8d4; } .fbox.b h4 { color:#7dd3fc; } .fbox.c h4 { color:#c4b5fd; }
+.fbox p { font-size:.84rem; color:#cbd5e1; line-height:1.55; min-height:2.4em; }
+.fbox .hid { opacity:0; transition:.3s; } .fbox.on .hid { opacity:1; }
+.fop { display:flex; align-items:center; font-size:1.6rem; color:#94a3b8; font-weight:800; }
+.prob-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; }
+.prob { background:#1e293b; border:2px solid #475569; border-radius:12px; padding:12px; cursor:pointer; text-align:center; transition:.15s; font-size:.84rem; line-height:1.5; }
+.prob:hover { border-color:#94a3b8; } .prob.on { border-color:#a78bfa; background:rgba(167,139,250,.12); }
+.prob .pe { font-size:1.8rem; display:block; margin-bottom:4px; } .prob b { display:block; color:#e2e8f0; }
+.prob small { color:#94a3b8; font-size:.74rem; }
+.value-check { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+.value-check label { background:#1e293b; border:1px solid #475569; border-radius:10px; padding:8px 12px; font-size:.84rem; cursor:pointer; display:flex; align-items:center; gap:6px; }
+.value-check input { accent-color:#a78bfa; }
+.builder { display:grid; grid-template-columns:1fr 1.1fr; gap:16px; }
+@media(max-width:760px){ .builder{grid-template-columns:1fr} }
+.blocks { display:flex; flex-direction:column; gap:8px; }
+.blk { background:#1e293b; border:2px solid #475569; border-radius:10px; padding:10px 12px; transition:.15s; }
+.blk .bh { display:flex; justify-content:space-between; align-items:center; font-size:.9rem; font-weight:800; cursor:pointer; }
+.blk:hover { border-color:#94a3b8; } .blk.on { border-color:#a78bfa; background:rgba(167,139,250,.12); }
+.blk .bh span.tag { font-size:.68rem; padding:2px 8px; border-radius:999px; background:#334155; color:#cbd5e1; font-weight:600; }
+.blk .bh span.tag.must { background:rgba(244,114,182,.2); color:#f9a8d4; }
+.blk textarea { width:100%; margin-top:6px; background:#0f172a; color:#e2e8f0; border:1px solid #64748b; border-radius:7px; padding:7px 9px; font-family:inherit; font-size:.83rem; display:none; min-height:48px; resize:vertical; }
+.blk.on textarea { display:block; }
+.prompt-out { background:#0f172a; border:2px solid #334155; border-radius:14px; padding:16px; min-height:220px; font-size:.9rem; line-height:1.8; white-space:pre-wrap; }
+.prompt-out .ph { color:#64748b; font-style:italic; }
+.prompt-out .r { color:#f9a8d4; } .prompt-out .g { color:#7dd3fc; } .prompt-out .b { color:#fde68a; } .prompt-out .f { color:#86efac; } .prompt-out .e { color:#c4b5fd; }
+.score { margin-top:12px; }
+.score .row { display:flex; justify-content:space-between; font-size:.84rem; margin-bottom:4px; }
+.score .bar { height:14px; background:#0f172a; border-radius:999px; overflow:hidden; border:1px solid #475569; }
+.score .bar i { display:block; height:100%; background:linear-gradient(90deg,#f472b6,#a78bfa,#38bdf8); width:0; transition:width .5s; }
+.score .tips { margin-top:8px; font-size:.82rem; color:#cbd5e1; line-height:1.6; }
+.score .tips b { color:#fde68a; }
+.run-steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }
+.rs { background:#1e293b; border:1px solid #475569; border-radius:12px; padding:12px; font-size:.83rem; line-height:1.55; }
+.rs b { display:block; color:#c4b5fd; margin-bottom:4px; font-size:.9rem; }
+.chat { background:#0f172a; border:2px solid #334155; border-radius:14px; padding:14px; margin-top:14px; }
+.chat .u { background:#334155; border-radius:12px 12px 2px 12px; padding:9px 12px; font-size:.86rem; margin-left:20%; margin-bottom:10px; }
+.chat .ai { background:rgba(167,139,250,.14); border:1px solid rgba(167,139,250,.4); border-radius:12px 12px 12px 2px; padding:10px 12px; font-size:.86rem; margin-right:15%; line-height:1.7; white-space:pre-wrap; }
+.chat .ai.bad { border-color:#f87171; background:rgba(248,113,113,.08); }
+.chat-in { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+.chat-in input { flex:1; min-width:160px; background:#1e293b; color:#e2e8f0; border:1px solid #64748b; border-radius:8px; padding:9px 11px; font-family:inherit; font-size:.88rem; }
+.cmp3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }
+.c3 { background:#1e293b; border:2px solid #475569; border-radius:12px; padding:12px; cursor:pointer; transition:.15s; font-size:.84rem; line-height:1.5; }
+.c3.on { border-color:#38bdf8; background:rgba(56,189,248,.1); }
+.c3 .ce { font-size:1.6rem; display:block; } .c3 b { display:block; color:#7dd3fc; margin:4px 0; }
+.before-after { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
+@media(max-width:700px){ .before-after{grid-template-columns:1fr} }
+.ba { border-radius:12px; padding:12px; font-size:.84rem; line-height:1.7; border:1px solid; white-space:pre-wrap; }
+.ba.bef { background:rgba(248,113,113,.06); border-color:rgba(248,113,113,.4); } .ba.aft { background:rgba(74,222,128,.06); border-color:rgba(74,222,128,.4); }
+.ba h5 { font-size:.9rem; margin-bottom:6px; } .ba.bef h5 { color:#fca5a5; } .ba.aft h5 { color:#86efac; }
+.rubric { width:100%; border-collapse:collapse; font-size:.85rem; }
+.rubric th, .rubric td { border:1px solid #475569; padding:9px 10px; text-align:left; vertical-align:middle; line-height:1.5; }
+.rubric th { background:rgba(167,139,250,.12); color:#c4b5fd; }
+.rubric td.cat { font-weight:800; white-space:nowrap; text-align:center; }
+.rubric .sc { display:flex; gap:5px; }
+.rubric .sc button { padding:5px 10px; border-radius:7px; border:1px solid #64748b; background:#1e293b; color:#cbd5e1; cursor:pointer; font-family:inherit; font-size:.78rem; }
+.rubric .sc button.on { background:#a78bfa; color:#0f172a; border-color:#a78bfa; font-weight:800; }
+.inquiry { margin-top:16px; background:rgba(56,189,248,.08); border:1px dashed rgba(56,189,248,.5); border-radius:12px; padding:14px 16px; }
+.inquiry h4 { color:#7dd3fc; font-size:.95rem; margin-bottom:8px; } .inquiry p { font-size:.85rem; color:#cbd5e1; line-height:1.6; margin-bottom:8px; }
+.inquiry textarea { width:100%; min-height:60px; background:#0f172a; color:#e2e8f0; border:1px solid #64748b; border-radius:8px; padding:9px 11px; font-family:inherit; font-size:.86rem; resize:vertical; }
+.inquiry .iq-row { display:flex; gap:8px; align-items:center; margin-top:8px; flex-wrap:wrap; } .iq-saved { font-size:.78rem; color:#7dd3fc; }
+.self-check { background:rgba(74,222,128,.07); border:1px solid rgba(74,222,128,.35); border-radius:14px; padding:20px; }
+.self-check h3 { color:#86efac; font-size:1rem; margin-bottom:12px; }
+.sc-item { display:flex; align-items:flex-start; gap:10px; margin-bottom:10px; font-size:.9rem; line-height:1.55; }
+.sc-item input { margin-top:3px; width:16px; height:16px; accent-color:#4ade80; cursor:pointer; flex-shrink:0; }
+.sc-progress { margin-top:12px; font-size:.85rem; color:#86efac; }
+.next-link { display:block; text-align:center; margin-top:34px; }
+.next-link a { display:inline-block; background:linear-gradient(135deg,#38bdf8,#0284c7); color:#0f172a; font-weight:800; text-decoration:none; border-radius:12px; padding:14px 34px; font-size:1rem; transition:.2s; }
+.next-link a:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(56,189,248,.35); }
+@media print { .top-nav,.next-link,.btn-main,.btn-sub,.flow-bar { display:none !important; } body { background:#fff; color:#000; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top-nav"><a href="../ict/index.html">← 이전 소단원: 정보 통신 기술의 이해</a><a href="index.html">🏠 홈</a><a href="sim_automation.html">2차시: 생활 속 자동화 →</a></div>
+  <span class="lesson-tag">1차시</span><span class="unit-tag">03 인공지능 툴 제작하기 · 교과서 218~220쪽 · 창의적 사람</span>
+  <h1>🤖 인공지능 툴 제작하기 — 프롬프트 엔지니어링</h1>
+  <div class="goal-box"><b>학습 목표</b><br>
+    ① <b>프롬프트 엔지니어링</b>의 뜻을 "프롬프트 + 엔지니어링"으로 설명할 수 있다.<br>
+    ② 일상의 문제를 정의하고, <b>역할 부여하기·예시 답안 보여주기</b>로 프롬프트를 만들 수 있다.<br>
+    ③ 프롬프트 수정 조건 3가지(역할·목적·배경 보충 / 분량·형식 / 잘된 사례)를 적용해 더 좋은 결과를 얻을 수 있다.<br>
+    ④ 만든 인공지능 툴을 평가표로 평가하고 개선점을 말할 수 있다.</div>
+  <div class="flow-bar"><span><b>0</b> 자기점검 2분</span><span><b>1</b> 개념 5분</span><span><b>2</b> 문제 정의 5분</span><span><b>3</b> 프롬프트 생성 12분</span><span><b>4</b> 실행 8분</span><span><b>5</b> 수정 6분</span><span><b>6</b> 평가·성찰 7분</span></div>
+
+  <div class="step-title"><span class="step-num">0</span> 학습 전 자기점검 <span class="step-time">2분 · 🧠 메타인지</span></div>
+  <div class="kwl"><h3>📋 나는 지금 얼마나 알고 있을까?</h3><div class="kwl-row">
+    <div class="kwl-item"><span>"프롬프트"가 무엇인지 안다</span><select><option value="">선택</option><option>전혀 모름</option><option>들어봤음</option><option>설명 가능</option></select></div>
+    <div class="kwl-item"><span>인공지능에게 역할을 주면 답이 달라진다는 것을 안다</span><select><option value="">선택</option><option>전혀 모름</option><option>들어봤음</option><option>설명 가능</option></select></div>
+    <div class="kwl-item"><span>인공지능의 답을 그대로 믿지 않고 평가해 본 적이 있다</span><select><option value="">선택</option><option>전혀 모름</option><option>들어봤음</option><option>설명 가능</option></select></div>
+  </div><div class="kwl-note">💡 "모른다"고 체크해도 괜찮아요. 자신의 상태를 아는 것이 메타인지의 시작입니다!</div></div>
+
+  <div class="step-title"><span class="step-num">1</span> 프롬프트 엔지니어링이란? <span class="step-time">5분 · 개념</span></div>
+  <p class="step-desc">인공지능을 활용하려면 <b>인공지능 툴(Tool)을 직접 만들어 보는 경험</b>이 중요합니다. 직접 만들어 보면 인공지능이 어떻게 작동하는지 더 깊게 이해하고, 더 명확한 지시로 더 좋은 결과물을 얻을 수 있습니다. 세 상자를 <b>클릭</b>해 보세요. (교과서 그림 Ⅳ-31)</p>
+  <div class="panel">
+    <div class="formula">
+      <div class="fbox a" onclick="this.classList.toggle('on')"><h4>프롬프트</h4><p class="hid">인공지능에게 <b>지시하는 문장</b></p><small style="color:#94a3b8">클릭</small></div>
+      <div class="fop">＋</div>
+      <div class="fbox b" onclick="this.classList.toggle('on')"><h4>엔지니어링</h4><p class="hid">기술의 원리를 이해하고 <b>실제 문제 해결에 적용</b>하는 과정</p><small style="color:#94a3b8">클릭</small></div>
+      <div class="fop">➜</div>
+      <div class="fbox c" onclick="this.classList.toggle('on')"><h4>프롬프트 엔지니어링</h4><p class="hid">인공지능을 활용하여 <b>일상생활의 문제를 해결</b>하기 위한 프롬프트 설계</p><small style="color:#94a3b8">클릭</small></div>
+    </div>
+    <div class="hook">🔑 <b>프롬프트 엔지니어링(Prompt Engineering)</b> — 인공지능에게 명령을 내려 <u>더 좋은 결과를 얻게 하는 과정</u>. 핵심은 "<b>어떻게 말해야 인공지능이 내가 원하는 것을 정확히 이해할까?</b>"입니다. 「정보 통신 기술의 이해」 2차시의 <b>투입 → 과정 → 산출 → 되먹임</b>이 여기서도 그대로 반복됩니다.</div>
+  </div>
+
+  <div class="step-title"><span class="step-num">2</span> 문제 정의하기 <span class="step-time">5분 · 선택</span></div>
+  <p class="step-desc">일상생활에서 느끼는 문제 상황을 하나 고르거나 직접 적어 보세요. 고른 문제가 아래 프롬프트 빌더에 자동으로 들어갑니다.</p>
+  <div class="panel">
+    <div class="prob-grid" id="probGrid"></div>
+    <div style="margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span style="font-size:.86rem;color:#94a3b8">✏️ 직접 쓰기:</span><input id="probCustom" placeholder="예) 급식 잔반을 줄이는 방법" style="flex:1;min-width:220px;background:#0f172a;color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px 10px;font-family:inherit;font-size:.86rem"></div>
+    <div class="value-check">
+      <label><input type="checkbox" class="vc"> 실제로 발생할 수 있는 문제인가?</label>
+      <label><input type="checkbox" class="vc"> 해결할 가치가 있는가?</label>
+      <label><input type="checkbox" class="vc"> 인공지능이 도울 수 있는 문제인가?</label>
+    </div>
+    <div class="hook" id="probHint">👆 문제를 하나 선택하세요. 평가표의 첫 항목 — "실제 발생할 수 있는 문제이며, 해결할 가치가 있는가?" — 를 지금 점검하는 것입니다.</div>
+  </div>
+
+  <div class="step-title"><span class="step-num">3</span> 프롬프트 생성하기 — 프롬프트 빌더 <span class="step-time">12분 · 🎮 시뮬레이터</span></div>
+  <p class="step-desc">프롬프트를 만드는 두 가지 방법은 <b>역할 부여하기</b>와 <b>예시 답안 보여주기</b>입니다. (교과서 그림 Ⅳ-32) 왼쪽 블록 제목을 <b>클릭해 켜고 내용을 채우면</b> 오른쪽에 프롬프트가 조립되고 <b>품질 점수</b>가 올라갑니다.</p>
+  <div class="panel">
+    <div class="builder">
+      <div class="blocks" id="blocks"></div>
+      <div>
+        <div class="prompt-out" id="promptOut"></div>
+        <div class="score"><div class="row"><span>🧪 프롬프트 품질</span><b id="scoreVal" style="color:#c4b5fd">0점</b></div><div class="bar"><i id="scoreBar"></i></div><div class="tips" id="scoreTips"></div></div>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn-main" id="copyBtn">📋 프롬프트 복사</button><button class="btn-sub" id="saveBtn">💾 저장</button><span class="iq-saved" id="saveMsg"></span></div>
+      </div>
+    </div>
+    <div class="hook">📘 <b>교과서 예시</b><br><span style="color:#f9a8d4">역할 부여하기</span> — "지금부터 <b>학교 에너지 관리자</b>처럼 행동해 주세요. 당신은 에너지 사용량을 줄이기 위한 방법을 제안하는 역할을 수행할 것입니다."<br><span style="color:#86efac">예시 답안 보여주기</span> — "기술실에서 에너지를 줄일 수 있는 행동으로 <b>에너지 절약형 조명 사용과 냉난방기 온도 조절, 대기 전력 차단</b>이 있습니다. 그리고 에너지 절약 교육과 캠페인을 진행하고, 에너지 절약 우수 사례를 발굴합니다."</div>
+  </div>
+
+  <div class="step-title"><span class="step-num">4</span> 프롬프트 실행하기 <span class="step-time">8분 · 겟GPT + 모의 실행</span></div>
+  <p class="step-desc">교과서는 <b>겟GPT</b>(getgpt.app/creator/projects)로 인공지능 툴을 만듭니다. 절차를 확인한 뒤, 아래 <b>모의 실행</b>으로 "프롬프트가 구체적일 때와 아닐 때" 답이 어떻게 달라지는지 체험해 보세요.</p>
+  <div class="panel">
+    <div class="run-steps">
+      <div class="rs"><b>① 기본 정보</b>제목 — 해결하고 싶은 주제를 간결·명확하게<br>설명 — 인공지능 모델이 어떤 역할을 하는지</div>
+      <div class="rs"><b>② 프롬프트 (명령어)</b>사용자 입력 값 — 사용자가 입력해야 할 내용<br>프롬프트 — 입력 값에 이어 인공지능에게 내릴 명령문</div>
+      <div class="rs"><b>③ 내보내기</b>「다음」 → 「내보내기」를 눌러 모델 완성</div>
+      <div class="rs"><b>④ 생성·확인·수정</b>빈칸에 답변을 넣고 「생성하기」 → 결과 확인 → 수정</div>
+    </div>
+    <div style="margin-top:12px"><a class="btn-sub" href="https://getgpt.app/creator/projects" target="_blank" rel="noopener">🔗 겟GPT 열기 (새 탭 · 학교 계정 로그인 필요)</a></div>
+    <div class="chat">
+      <div style="font-size:.84rem;color:#94a3b8;margin-bottom:8px">🧪 모의 실행 — 3단계에서 만든 프롬프트 + 사용자 입력 값으로 인공지능이 어떤 답을 낼지 <b>미리 보기</b>합니다. (실제 인공지능이 아니라 품질 점수에 따라 달라지는 예시 답변입니다)</div>
+      <div class="chat-in"><input id="userVal" placeholder="사용자 입력 값 — 예) 기술실"><button class="btn-main" id="runBtn">▶ 생성하기</button></div>
+      <div id="chatLog" style="margin-top:12px"></div>
+    </div>
+  </div>
+
+  <div class="step-title"><span class="step-num">5</span> 프롬프트 수정하기 — 3가지 조건 <span class="step-time">6분 · 비교</span></div>
+  <p class="step-desc">프롬프트에 <b>구체적인 요구 사항</b>을 적어 줄수록 답변이 좋아집니다. (교과서 그림 Ⅳ-33) 조건을 <b>클릭</b>해 전·후를 비교하세요.</p>
+  <div class="panel">
+    <div class="cmp3" id="cmp3"></div>
+    <div class="before-after"><div class="ba bef"><h5>❌ 수정 전</h5><div id="bef"></div></div><div class="ba aft"><h5>✅ 수정 후</h5><div id="aft"></div></div></div>
+    <div class="hook">🔑 세 조건은 모두 "<b>인공지능이 추측해야 할 것을 줄여 주는</b>" 일입니다. 추측이 줄수록 결과가 정확해집니다. 3단계 빌더로 돌아가 빠진 블록을 켜 보세요.</div>
+  </div>
+
+  <div class="step-title"><span class="step-num">6</span> 평가하기 · 수업 성찰 <span class="step-time">7분 · 교과서 220쪽</span></div>
+  <p class="step-desc">작성한 인공지능 툴을 친구들과 공유해 보고 좋은 점과 개선해야 할 점을 제시해 봅니다.</p>
+  <div class="panel">
+    <table class="rubric"><thead><tr><th style="width:60px">항목</th><th>평가 내용</th><th style="width:190px">평가 결과</th></tr></thead><tbody>
+      <tr><td class="cat" rowspan="3">과정</td><td>일상생활에서 실제 발생할 수 있는 문제이며, 해결할 가치가 있는가?</td><td><div class="sc" data-k="p1"></div></td></tr>
+      <tr><td>작성된 프롬프트가 구체적이고 명확한가?</td><td><div class="sc" data-k="p2"></div></td></tr>
+      <tr><td>개발된 인공지능 툴의 성능을 올바르게 평가하여 수정하였는가?</td><td><div class="sc" data-k="p3"></div></td></tr>
+      <tr><td class="cat" rowspan="3">결과</td><td>제공하는 결과의 정확성이 높은가?</td><td><div class="sc" data-k="r1"></div></td></tr>
+      <tr><td>실제 문제를 해결할 수 있는가?</td><td><div class="sc" data-k="r2"></div></td></tr>
+      <tr><td>윤리적인 방식으로 사용 가능한가?</td><td><div class="sc" data-k="r3"></div></td></tr>
+    </tbody></table>
+    <div class="inquiry"><h4>✍️ 활동 후 느낀 점</h4><textarea id="iqFeel" placeholder="좋은 점 / 개선할 점"></textarea><div class="iq-row"><button class="btn-sub" onclick="saveIq('iqFeel')">💾 저장</button><span class="iq-saved" id="iqFeel-saved"></span></div></div>
+    <div class="inquiry"><h4>🪞 수업 성찰하기</h4>
+      <p>1. 인공지능 툴을 직접 만들어서 활용해 보아야 하는 이유는 무엇일까?</p><textarea id="iqRef1" placeholder="예) 직접 만들어 보면 인공지능이 어떻게 작동하는지 알게 되어, 더 정확한 지시를 내릴 수 있다."></textarea>
+      <p style="margin-top:10px">2. 프롬프트를 구체적이고 정확하게 제시했을 때의 장점은 무엇일까?</p><textarea id="iqRef2" placeholder="예) 인공지능이 추측할 부분이 줄어 원하는 형식·분량의 정확한 답을 얻을 수 있다."></textarea>
+      <div class="iq-row"><button class="btn-sub" onclick="saveIq('iqRef1');saveIq('iqRef2')">💾 저장</button><span class="iq-saved" id="iqRef1-saved"></span></div></div>
+  </div>
+
+  <div class="step-title"><span class="step-num">✓</span> 스스로 확인하기 <span class="step-time">🧠 메타인지</span></div>
+  <div class="self-check"><h3>✅ 나는 이제 …</h3>
+    <label class="sc-item"><input type="checkbox" class="sc"><span><b>프롬프트 엔지니어링</b>을 "프롬프트 + 엔지니어링"으로 설명할 수 있다</span></label>
+    <label class="sc-item"><input type="checkbox" class="sc"><span><b>역할 부여하기</b>와 <b>예시 답안 보여주기</b>로 프롬프트를 쓸 수 있다</span></label>
+    <label class="sc-item"><input type="checkbox" class="sc"><span>프롬프트 수정 조건 <b>3가지</b>를 말할 수 있다</span></label>
+    <label class="sc-item"><input type="checkbox" class="sc"><span>인공지능의 답을 <b>정확성·실제 해결·윤리</b> 기준으로 평가할 수 있다</span></label>
+    <div class="sc-progress" id="scProgress">체크: 0 / 4</div></div>
+  <div class="next-link"><a href="sim_automation.html">다음 → 2차시: 생활 속 자동화</a></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+function saveIq(id){ try{ localStorage.setItem('ict-'+id, $(id).value);}catch(e){} const s=$(id+'-saved'); if(s) s.textContent='✔ 저장됨 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}); }
+['iqFeel','iqRef1','iqRef2'].forEach(id=>{ try{ const v=localStorage.getItem('ict-'+id); if(v) $(id).value=v; }catch(e){} });
+
+const PROBS=[ {e:'💡',n:'학교 에너지 절약',s:'교과서 예시',role:'학교 에너지 관리자',ex:'에너지 절약형 조명 사용, 냉난방기 온도 조절, 대기 전력 차단'},
+  {e:'🍚',n:'급식 잔반 줄이기',s:'매일 남는 음식',role:'학교 영양사',ex:'선호 메뉴 조사, 소량 배식 후 추가, 잔반 없는 날 캠페인'},
+  {e:'🚸',n:'등하굣길 안전',s:'교문 앞 혼잡',role:'교통 안전 전문가',ex:'등교 시간 분산, 안전 지킴이 배치, 횡단보도 안전 표시'},
+  {e:'📚',n:'시험 공부 계획',s:'무엇부터 할지 막막',role:'학습 코치',ex:'과목별 우선순위, 하루 90분 계획, 복습 주기'},
+  {e:'♻️',n:'교실 분리수거',s:'헷갈리는 분류',role:'환경 교육 강사',ex:'우유팩은 씻어 펼치기, 과자 봉지는 일반 쓰레기, 분리수거 안내판'},
+  {e:'🔇',n:'쉬는 시간 소음',s:'옆 반까지 시끄러움',role:'학급 회의 진행자',ex:'소음 측정 앱 활용, 조용한 구역 정하기, 소음 신호등'} ];
+let prob=null;
+PROBS.forEach((p,i)=>{ const d=document.createElement('div'); d.className='prob'; d.innerHTML='<span class="pe">'+p.e+'</span><b>'+p.n+'</b><small>'+p.s+'</small>'; d.onclick=()=>{ prob=p; $('probCustom').value=''; document.querySelectorAll('.prob').forEach((x,j)=>x.classList.toggle('on',j===i)); $('probHint').innerHTML='✅ 선택한 문제: <b>'+p.n+'</b> — 3단계 빌더에 역할·예시 힌트가 채워졌어요. 세 가지 가치 점검도 체크해 보세요.'; fillHints(); }; $('probGrid').appendChild(d); });
+$('probCustom').addEventListener('input',()=>{ if($('probCustom').value.trim()){ prob={n:$('probCustom').value.trim(),role:'',ex:''}; document.querySelectorAll('.prob').forEach(x=>x.classList.remove('on')); $('probHint').innerHTML='✅ 직접 쓴 문제: <b>'+prob.n+'</b>'; fillHints(); } });
+
+const BLOCKS=[
+  {k:'role', t:'역할 부여하기', tag:'필수', cls:'r', ph:'지금부터 ___처럼 행동해 주세요. 당신은 ___ 역할을 수행합니다.', w:25},
+  {k:'goal', t:'목적 말하기', tag:'권장', cls:'g', ph:'나는 ___ 문제를 해결하고 싶습니다.', w:20},
+  {k:'bg', t:'배경 설명하기', tag:'권장', cls:'g', ph:'대상은 중학교 2학년 학생이고, 장소는 ___입니다.', w:15},
+  {k:'fmt', t:'분량과 형식 정하기', tag:'수정 조건', cls:'b', ph:'5가지를 번호 목록으로, 각 2문장 이내로 써 주세요.', w:15},
+  {k:'ex', t:'예시 답안 보여주기', tag:'필수', cls:'f', ph:'예를 들어 ___ 같은 방법이 있습니다.', w:20},
+  {k:'good', t:'잘된 사례 제시하기', tag:'수정 조건', cls:'e', ph:'참고할 만한 좋은 사례: ___', w:5},
+];
+const state={};
+BLOCKS.forEach(b=>{ const d=document.createElement('div'); d.className='blk'; d.id='blk-'+b.k;
+  d.innerHTML='<div class="bh"><span>'+b.t+'</span><span class="tag'+(b.tag==='필수'?' must':'')+'">'+b.tag+'</span></div><textarea placeholder="'+b.ph+'"></textarea>';
+  d.querySelector('.bh').onclick=()=>{ d.classList.toggle('on'); build(); };
+  d.querySelector('textarea').addEventListener('input',build); $('blocks').appendChild(d); });
+function fillHints(){ if(!prob) return; const r=$('blk-role').querySelector('textarea'), e=$('blk-ex').querySelector('textarea'), g=$('blk-goal').querySelector('textarea');
+  if(prob.role&&!r.value) r.value='지금부터 '+prob.role+'처럼 행동해 주세요. 당신은 '+prob.n+' 방법을 제안하는 역할을 수행할 것입니다.';
+  if(prob.ex&&!e.value) e.value='예를 들어 '+prob.ex+' 같은 방법이 있습니다.';
+  if(!g.value) g.value='나는 "'+prob.n+'" 문제를 해결하고 싶습니다.';
+  ['role','ex','goal'].forEach(k=>$('blk-'+k).classList.add('on')); build(); }
+function build(){ let txt='', score=0, tips=[];
+  BLOCKS.forEach(b=>{ const d=$('blk-'+b.k); const v=d.querySelector('textarea').value.trim(); if(d.classList.contains('on')&&v){ txt+='<span class="'+b.cls+'">'+v.replace(/</g,'&lt;')+'</span>\n'; score+=b.w; } else if(b.tag==='필수') tips.push('<b>'+b.t+'</b>가 빠졌어요 — 교과서가 제시한 두 가지 기본 방법입니다.'); else tips.push(b.t+'를 더하면 +'+b.w+'점'); });
+  $('promptOut').innerHTML= txt || '<span class="ph">왼쪽 블록을 켜고 내용을 채우면 여기에 프롬프트가 조립됩니다.</span>';
+  $('scoreVal').textContent=score+'점'; $('scoreBar').style.width=score+'%';
+  $('scoreTips').innerHTML= score>=85 ? '🎉 <b>구체적이고 명확한 프롬프트</b>입니다. 4단계에서 실행해 보세요.' : (tips.slice(0,3).map(t=>'• '+t).join('<br>'));
+  state.score=score; state.text=$('promptOut').innerText; }
+$('copyBtn').onclick=()=>{ try{ navigator.clipboard.writeText(state.text||''); $('saveMsg').textContent='📋 복사됨 — 겟GPT 프롬프트 칸에 붙여 넣으세요'; }catch(e){ $('saveMsg').textContent='복사 실패 — 직접 드래그해 복사하세요'; } };
+$('saveBtn').onclick=()=>{ const o={}; BLOCKS.forEach(b=>{ const d=$('blk-'+b.k); o[b.k]={on:d.classList.contains('on'),v:d.querySelector('textarea').value}; }); try{ localStorage.setItem('ict-prompt',JSON.stringify(o)); }catch(e){} $('saveMsg').textContent='✔ 저장됨'; };
+try{ const o=JSON.parse(localStorage.getItem('ict-prompt')||'null'); if(o){ BLOCKS.forEach(b=>{ if(o[b.k]){ const d=$('blk-'+b.k); d.classList.toggle('on',o[b.k].on); d.querySelector('textarea').value=o[b.k].v; } }); } }catch(e){}
+build();
+
+$('runBtn').onclick=()=>{ const v=$('userVal').value.trim()||'(입력 없음)'; const s=state.score||0; const name=prob?prob.n:'문제'; const exs=(prob&&prob.ex)?prob.ex.split(',').map(x=>x.trim()):['핵심 행동 1','핵심 행동 2','핵심 행동 3'];
+  let ai, bad=false;
+  if(s<40){ bad=true; ai='음… "'+v+'"에 대해 무엇을 원하시는지 잘 모르겠어요. 일반적으로 좋은 방법은 많이 있습니다. 노력하면 됩니다.\n\n⚠️ 역할도 목적도 없어서 인공지능이 추측만 했어요. (품질 '+s+'점)'; }
+  else if(s<85){ ai='['+name+'] "'+v+'"에서 할 수 있는 방법입니다.\n1. 관련 규칙을 정합니다.\n2. 안내문을 붙입니다.\n3. 친구들과 함께 실천합니다.\n\n⚠️ 역할은 있지만 분량·형식·예시가 부족해 답이 뭉뚱그려졌어요. (품질 '+s+'점)'; }
+  else { ai='['+name+' 제안서 — '+v+']\n1. '+(exs[0]||'핵심 행동 1')+' — 가장 효과가 크고 바로 시작할 수 있습니다.\n2. '+(exs[1]||'핵심 행동 2')+' — 점검표를 만들어 매주 확인합니다.\n3. '+(exs[2]||'핵심 행동 3')+' — 학급 캠페인으로 확산합니다.\n4. 실천 결과를 그래프로 게시해 되먹임합니다.\n5. 우수 사례를 발굴해 상을 줍니다.\n\n✅ 역할·목적·형식·예시가 모두 있어 구체적인 답이 나왔어요. (품질 '+s+'점)'; }
+  $('chatLog').innerHTML='<div class="u">👤 '+v.replace(/</g,'&lt;')+'</div><div class="ai'+(bad?' bad':'')+'">🤖 '+ai.replace(/</g,'&lt;')+'</div>'; };
+
+const COND=[ {e:'🧑‍💼',t:'역할·목적·배경 보충 설명하기',bef:'에너지 절약 방법 알려 줘.',aft:'지금부터 학교 에너지 관리자처럼 행동해 주세요. 목적은 우리 학교 기술실의 전기 사용량을 줄이는 것이고, 대상은 중학교 2학년 학생입니다.'},
+  {e:'📏',t:'결과물의 분량과 형식 정해 주기',bef:'방법을 알려 줘.',aft:'방법 5가지를 번호 목록으로, 각각 2문장 이내로 써 주세요. 마지막에 가장 쉬운 것 하나를 추천해 주세요.'},
+  {e:'⭐',t:'잘된 사례 제시하기',bef:'좋은 방법이면 돼.',aft:'참고 사례: "기술실 대기 전력 차단으로 월 전기 요금 12% 절감" — 이처럼 수치가 있는 구체적인 사례를 들어 주세요.'} ];
+COND.forEach((c,i)=>{ const d=document.createElement('div'); d.className='c3'+(i===0?' on':''); d.innerHTML='<span class="ce">'+c.e+'</span><b>'+c.t+'</b>'; d.onclick=()=>{ document.querySelectorAll('.c3').forEach((x,j)=>x.classList.toggle('on',j===i)); $('bef').textContent=c.bef; $('aft').textContent=c.aft; }; $('cmp3').appendChild(d); });
+$('bef').textContent=COND[0].bef; $('aft').textContent=COND[0].aft;
+
+document.querySelectorAll('.rubric .sc').forEach(sc=>['잘함','보통','미흡'].forEach(l=>{ const b=document.createElement('button'); b.textContent=l; b.onclick=()=>sc.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); sc.appendChild(b); }));
+const SC=document.querySelectorAll('.sc').length;
+document.querySelectorAll('.sc').forEach(c=>c.addEventListener('change',()=>{ const n=document.querySelectorAll('.sc:checked').length; const p=$('scProgress'); p.textContent='체크: '+n+' / '+SC; if(n===SC) p.textContent+=' — 🌟 완벽! 2차시로 출발!'; }));
+</script>
+<a href="index.html" title="처음 화면으로" style="position:fixed;right:18px;bottom:18px;z-index:9999;display:inline-flex;align-items:center;gap:6px;background:#38bdf8;color:#0f172a;font-weight:800;font-size:.9rem;text-decoration:none;border-radius:999px;padding:10px 16px;box-shadow:0 6px 18px rgba(0,0,0,.35);font-family:'Segoe UI','Malgun Gothic',sans-serif">🏠 홈</a>
+</body>
+</html>

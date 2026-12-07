@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4차시 — 자동화 회로 설계 시뮬레이터</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI','Malgun Gothic',sans-serif; background:linear-gradient(160deg,#0f172a,#1e293b); color:#e2e8f0; min-height:100vh; }
+.container { max-width:1050px; margin:0 auto; padding:20px 18px 80px; }
+.top-nav { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:8px; }
+.top-nav a { color:#7dd3fc; text-decoration:none; font-size:.9rem; }
+h1 { color:#86efac; font-size:1.6rem; margin-bottom:6px; }
+.lesson-tag { display:inline-block; background:#4ade80; color:#1e293b; font-weight:800; border-radius:8px; padding:3px 12px; font-size:.8rem; margin-bottom:10px; }
+.unit-tag { display:inline-block; background:#334155; color:#94a3b8; border-radius:8px; padding:3px 10px; font-size:.75rem; margin-left:6px; }
+.goal-box { background:rgba(74,222,128,.08); border-left:4px solid #4ade80; border-radius:0 12px 12px 0; padding:14px 18px; margin:14px 0 18px; font-size:.92rem; line-height:1.7; }
+.goal-box b { color:#86efac; }
+.flow-bar { display:flex; gap:6px; flex-wrap:wrap; background:rgba(15,23,42,.6); border:1px solid #334155; border-radius:12px; padding:12px 14px; margin-bottom:30px; font-size:.76rem; color:#94a3b8; }
+.flow-bar span { background:#1e293b; border:1px solid #475569; border-radius:999px; padding:4px 11px; white-space:nowrap; }
+.flow-bar span b { color:#86efac; }
+.step-title { font-size:1.25rem; color:#86efac; margin:44px 0 6px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.step-num { background:#22c55e; color:#0f172a; width:30px; height:30px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:.95rem; flex-shrink:0; }
+.step-time { font-size:.7rem; background:#334155; color:#94a3b8; border-radius:999px; padding:3px 10px; font-weight:600; }
+.step-desc { color:#94a3b8; font-size:.9rem; margin-bottom:16px; line-height:1.6; }
+.panel { background:rgba(30,41,59,.7); border:1px solid #475569; border-radius:16px; padding:22px; }
+.hook { margin-top:16px; background:rgba(74,222,128,.08); border-left:4px solid #4ade80; border-radius:0 12px 12px 0; padding:14px 16px; font-size:.9rem; line-height:1.75; }
+.hook b { color:#86efac; }
+.btn-main { background:linear-gradient(135deg,#4ade80,#16a34a); color:#0f172a; font-weight:800; border:none; border-radius:10px; padding:11px 26px; font-size:.95rem; cursor:pointer; font-family:inherit; transition:.2s; }
+.btn-main:hover:not(:disabled) { transform:translateY(-2px); box-shadow:0 6px 16px rgba(74,222,128,.35); }
+.btn-main:disabled { opacity:.45; cursor:default; }
+.btn-sub { background:#334155; color:#cbd5e1; border:1px solid #64748b; border-radius:10px; padding:10px 18px; font-size:.88rem; cursor:pointer; font-family:inherit; }
+.kwl { background:rgba(167,139,250,.08); border:1px solid rgba(167,139,250,.35); border-radius:14px; padding:20px; }
+.kwl h3 { color:#c4b5fd; font-size:1rem; margin-bottom:10px; }
+.kwl-row { display:flex; flex-direction:column; gap:10px; }
+.kwl-item { display:flex; align-items:center; gap:10px; font-size:.9rem; flex-wrap:wrap; }
+.kwl-item span { flex:1; min-width:220px; }
+.kwl-item select { background:#1e293b; color:#e2e8f0; border:1px solid #64748b; border-radius:8px; padding:5px 10px; font-size:.85rem; cursor:pointer; }
+.kwl-note { font-size:.78rem; color:#a78bfa; margin-top:10px; }
+/* 미션 */
+.mission-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }
+.mission { background:#1e293b; border:2px solid #475569; border-radius:12px; padding:12px; cursor:pointer; transition:.15s; font-size:.84rem; line-height:1.5; }
+.mission:hover { border-color:#94a3b8; } .mission.on { border-color:#4ade80; background:rgba(74,222,128,.1); }
+.mission .me { font-size:1.8rem; display:block; margin-bottom:4px; } .mission b { display:block; color:#e2e8f0; font-size:.92rem; }
+.mission small { color:#94a3b8; }
+/* 설계 */
+.design { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; }
+@media(max-width:760px){ .design{grid-template-columns:1fr} }
+.dcol { background:rgba(15,23,42,.6); border:2px solid #475569; border-radius:12px; padding:12px; }
+.dcol h4 { font-size:.95rem; margin-bottom:8px; text-align:center; }
+.dcol.in h4 { color:#fde68a; } .dcol.proc h4 { color:#7dd3fc; } .dcol.out h4 { color:#86efac; }
+.opt { background:#1e293b; border:2px solid #475569; border-radius:9px; padding:8px 10px; margin-bottom:6px; cursor:pointer; font-size:.84rem; display:flex; align-items:center; gap:8px; transition:.15s; }
+.opt:hover { border-color:#94a3b8; } .opt.on { border-color:#4ade80; background:rgba(74,222,128,.12); }
+.opt .oe { font-size:1.2rem; }
+.cond { margin-top:10px; display:flex; flex-direction:column; gap:8px; font-size:.86rem; }
+.cond select, .cond input { background:#0f172a; color:#e2e8f0; border:1px solid #64748b; border-radius:7px; padding:6px 8px; font-family:inherit; font-size:.84rem; }
+.code { margin-top:14px; background:#0f172a; border:2px solid #334155; border-radius:12px; padding:14px; font-family:Consolas,'Courier New',monospace; font-size:.9rem; line-height:1.9; }
+.code .kw { color:#c4b5fd; } .code .sn { color:#fde68a; } .code .ac { color:#86efac; } .code .cm { color:#64748b; }
+/* 시뮬 */
+.sim { display:grid; grid-template-columns:1.1fr 1fr; gap:16px; }
+@media(max-width:760px){ .sim{grid-template-columns:1fr} }
+.stage { background:#0f172a; border:2px solid #334155; border-radius:14px; padding:10px; }
+.stage svg { width:100%; height:auto; display:block; }
+.env label { font-size:.86rem; font-weight:700; display:flex; justify-content:space-between; }
+.env label span.v { color:#fde68a; }
+.env input[type=range] { width:100%; accent-color:#4ade80; }
+.env .tbtn { background:#1e293b; border:2px solid #475569; border-radius:9px; padding:9px; cursor:pointer; font-family:inherit; color:#e2e8f0; font-weight:700; width:100%; }
+.env .tbtn.on { border-color:#4ade80; color:#86efac; }
+.log { margin-top:10px; background:rgba(15,23,42,.7); border:1px solid #475569; border-radius:12px; padding:12px; font-size:.84rem; line-height:1.7; min-height:90px; }
+.log b { color:#fde68a; }
+.verdict { margin-top:10px; border-radius:12px; padding:12px 14px; font-size:.88rem; line-height:1.65; border:1px solid #475569; }
+.verdict.ok { border-color:#4ade80; background:rgba(74,222,128,.1); } .verdict.no { border-color:#f87171; background:rgba(248,113,113,.08); }
+/* 평가 */
+.rubric { width:100%; border-collapse:collapse; font-size:.85rem; }
+.rubric th, .rubric td { border:1px solid #475569; padding:9px 10px; text-align:left; vertical-align:middle; line-height:1.5; }
+.rubric th { background:rgba(74,222,128,.12); color:#86efac; }
+.rubric td.cat { font-weight:800; white-space:nowrap; text-align:center; }
+.rubric .sc { display:flex; gap:5px; }
+.rubric .sc button { padding:5px 10px; border-radius:7px; border:1px solid #64748b; background:#1e293b; color:#cbd5e1; cursor:pointer; font-family:inherit; font-size:.78rem; }
+.rubric .sc button.on { background:#4ade80; color:#0f172a; border-color:#4ade80; font-weight:800; }
+.inquiry { margin-top:16px; background:rgba(56,189,248,.08); border:1px dashed rgba(56,189,248,.5); border-radius:12px; padding:14px 16px; }
+.inquiry h4 { color:#7dd3fc; font-size:.95rem; margin-bottom:8px; } .inquiry p { font-size:.85rem; color:#cbd5e1; line-height:1.6; margin-bottom:8px; }
+.inquiry textarea { width:100%; min-height:60px; background:#0f172a; color:#e2e8f0; border:1px solid #64748b; border-radius:8px; padding:9px 11px; font-family:inherit; font-size:.86rem; resize:vertical; }
+.inquiry .iq-row { display:flex; gap:8px; align-items:center; margin-top:8px; flex-wrap:wrap; } .iq-saved { font-size:.78rem; color:#7dd3fc; }
+.self-check { background:rgba(74,222,128,.07); border:1px solid rgba(74,222,128,.35); border-radius:14px; padding:20px; }
+.self-check h3 { color:#86efac; font-size:1rem; margin-bottom:12px; }
+.sc-item { display:flex; align-items:flex-start; gap:10px; margin-bottom:10px; font-size:.9rem; line-height:1.55; }
+.sc-item input { margin-top:3px; width:16px; height:16px; accent-color:#4ade80; cursor:pointer; flex-shrink:0; }
+.sc-progress { margin-top:12px; font-size:.85rem; color:#86efac; }
+.next-link { display:block; text-align:center; margin-top:34px; }
+.next-link a { display:inline-block; background:linear-gradient(135deg,#a78bfa,#7c3aed); color:#f8fafc; font-weight:800; text-decoration:none; border-radius:12px; padding:14px 34px; font-size:1rem; transition:.2s; }
+.next-link a:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(167,139,250,.35); }
+@media print { .top-nav,.next-link,.btn-main,.btn-sub,.flow-bar { display:none !important; } body { background:#fff; color:#000; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top-nav"><a href="sim_components.html">← 3차시: 부품 실험실</a><a href="index.html">🏠 홈</a><a href="activity_quiz2.html">5차시: 형성평가 →</a></div>
+  <span class="lesson-tag">4차시</span><span class="unit-tag">04 정보 통신과 자동화 · 문제 해결 활동</span>
+  <h1>🛠️ 자동화 회로 설계 시뮬레이터 — 학교 문제를 부품으로 해결하기</h1>
+  <div class="goal-box"><b>학습 목표</b><br>
+    ① 학교 안에서 발생하는 문제를 정하고, 문제에 맞는 <b>입력·처리·출력 부품</b>을 선택할 수 있다.<br>
+    ② "<b>만약 ~이면 ~한다</b>" 조건으로 자동화 규칙을 설계할 수 있다.<br>
+    ③ 설계한 회로를 시뮬레이션으로 검증하고 <b>되먹임</b>하여 개선할 수 있다.</div>
+  <div class="flow-bar"><span><b>0</b> 자기점검 2분</span><span><b>1</b> 미션 선택 5분</span><span><b>2</b> 부품·조건 설계 12분</span><span><b>3</b> 시뮬레이션 12분</span><span><b>4</b> 핀 연결 4분</span><span><b>5</b> 평가·성찰 8분</span></div>
+
+  <div class="step-title"><span class="step-num">0</span> 학습 전 자기점검 <span class="step-time">2분 · 🧠 메타인지</span></div>
+  <div class="kwl"><h3>📋 나는 지금 얼마나 알고 있을까?</h3><div class="kwl-row">
+    <div class="kwl-item"><span>어떤 문제에 어떤 센서를 써야 할지 고를 수 있다</span><select><option value="">선택</option><option>전혀 모름</option><option>들어봤음</option><option>설명 가능</option></select></div>
+    <div class="kwl-item"><span>"만약 ~이면 ~한다"는 조건문의 뜻을 안다</span><select><option value="">선택</option><option>전혀 모름</option><option>들어봤음</option><option>설명 가능</option></select></div>
+  </div><div class="kwl-note">💡 교과서 208쪽 도입 질문 — "전기·전자 부품을 이용하면 학교 안에서 발생하는 어떤 문제를 해결할 수 있을까?"</div></div>
+
+  <!-- STEP 1 -->
+  <div class="step-title"><span class="step-num">1</span> 미션 선택 — 학교의 어떤 문제를 해결할까? <span class="step-time">5분</span></div>
+  <div class="panel">
+    <div class="mission-grid" id="missionGrid"></div>
+    <div class="hook" id="missionHint">👆 미션을 하나 고르세요. 각 미션은 "어떤 변화를 감지해서(입력) → 어떻게 판단해서(처리) → 무엇을 하게 할까(출력)"로 풀립니다.</div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step-title"><span class="step-num">2</span> 부품 고르고 조건 정하기 <span class="step-time">12분 · 🎮 설계</span></div>
+  <p class="step-desc">입력 부품 하나, 출력 부품 하나를 고르고 조건을 정하면 <b>마이크로비트 프로그램</b>이 자동으로 만들어집니다. 3차시 도감을 떠올리며 "이 문제를 느끼려면 어떤 센서가 필요하지?"를 생각하세요.</p>
+  <div class="panel">
+    <div class="design">
+      <div class="dcol in"><h4>📥 입력 — 무엇을 느낄까?</h4><div id="inOpts"></div></div>
+      <div class="dcol proc"><h4>🧠 처리 — 마이크로비트</h4>
+        <div style="text-align:center;font-size:2.2rem">🔲</div>
+        <div class="cond">
+          <div>만약 <b id="condSensor" style="color:#fde68a">(센서 값)</b></div>
+          <div style="display:flex;gap:6px;align-items:center"><select id="condOp"><option value="lt">보다 작으면 (&lt;)</option><option value="gt">보다 크면 (&gt;)</option><option value="eq">이면 (=)</option></select><input id="condVal" type="number" value="30" style="width:80px"> <span id="condUnit"></span></div>
+          <div>그러면 <b id="condAct" style="color:#86efac">(출력)</b></div>
+        </div></div>
+      <div class="dcol out"><h4>📤 출력 — 무엇을 하게 할까?</h4><div id="outOpts"></div></div>
+    </div>
+    <div class="code" id="code"></div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="step-title"><span class="step-num">3</span> 시뮬레이션 — 환경을 바꿔 보며 검증하기 <span class="step-time">12분 · 🎮</span></div>
+  <p class="step-desc">오른쪽 환경 슬라이더를 움직이면 센서 값이 바뀌고, 마이크로비트가 조건을 판단해 출력 부품을 작동시킵니다. 미션이 뜻한 대로 움직이는지 확인하고, 아니면 2단계로 돌아가 <b>되먹임</b>하세요.</p>
+  <div class="panel">
+    <div class="sim">
+      <div>
+        <div class="stage"><svg viewBox="0 0 320 220" id="simSvg">
+          <rect x="110" y="70" width="100" height="70" rx="8" fill="#1f2937" stroke="#64748b" stroke-width="2"/><text x="160" y="92" font-size="11" fill="#e2e8f0" text-anchor="middle" font-weight="bold">micro:bit</text>
+          <g id="mbLeds" fill="#374151"><rect x="140" y="100" width="6" height="6"/><rect x="150" y="100" width="6" height="6"/><rect x="160" y="100" width="6" height="6"/><rect x="170" y="100" width="6" height="6"/><rect x="140" y="110" width="6" height="6"/><rect x="150" y="110" width="6" height="6"/><rect x="160" y="110" width="6" height="6"/><rect x="170" y="110" width="6" height="6"/><rect x="140" y="120" width="6" height="6"/><rect x="150" y="120" width="6" height="6"/><rect x="160" y="120" width="6" height="6"/><rect x="170" y="120" width="6" height="6"/></g>
+          <line x1="80" y1="105" x2="110" y2="105" stroke="#fbbf24" stroke-width="3"/><line x1="210" y1="105" x2="240" y2="105" stroke="#4ade80" stroke-width="3"/>
+          <g id="inIcon"><rect x="20" y="80" width="60" height="50" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/><text id="inEmoji" x="50" y="112" font-size="26" text-anchor="middle">🌞</text></g>
+          <text id="inVal" x="50" y="150" font-size="11" fill="#fde68a" text-anchor="middle" font-weight="bold">—</text>
+          <g id="outIcon"><rect x="240" y="80" width="60" height="50" rx="8" fill="#1e293b" stroke="#4ade80" stroke-width="2"/><circle id="outGlow" cx="270" cy="105" r="36" fill="#fde68a" opacity="0"/><text id="outEmoji" x="270" y="112" font-size="26" text-anchor="middle">💡</text></g>
+          <text id="outState" x="270" y="150" font-size="11" fill="#86efac" text-anchor="middle" font-weight="bold">OFF</text>
+          <text x="160" y="40" font-size="12" fill="#94a3b8" text-anchor="middle" id="simTitle">미션을 선택하세요</text>
+          <text x="160" y="200" font-size="11" fill="#cbd5e1" text-anchor="middle" id="simCond"></text>
+        </svg></div>
+      </div>
+      <div class="env" id="env"></div>
+    </div>
+    <div class="log" id="simLog">설계가 끝나면 여기에 마이크로비트의 판단 과정이 표시됩니다.</div>
+    <div class="verdict" id="verdict"></div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="step-title"><span class="step-num">4</span> 실제 연결 — 핀 배선 확인 <span class="step-time">4분</span></div>
+  <div class="panel">
+    <div style="font-size:.9rem;line-height:1.8" id="pinGuide">설계한 부품의 실제 배선 안내가 여기에 표시됩니다.</div>
+    <div class="hook">🔑 2차시 규칙 — 센서 <b>G → GND</b>, <b>V → 3V</b>, <b>S → 0~2번 핀</b>. LED는 긴 다리를 핀에, 짧은 다리를 GND에(저항 포함). 서보 모터는 갈색 GND · 빨강 전원 · 주황 신호. 연결 전에 <b>전원을 끄고</b>, 연결 후 <b>G·V를 먼저 확인</b>합니다.</div>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="step-title"><span class="step-num">5</span> 평가하기 · 되먹임 <span class="step-time">8분</span></div>
+  <div class="panel">
+    <table class="rubric"><thead><tr><th style="width:60px">항목</th><th>평가 내용</th><th style="width:190px">평가 결과</th></tr></thead><tbody>
+      <tr><td class="cat" rowspan="3">과정</td><td>학교에서 실제 발생할 수 있는 문제이며, 자동화로 해결할 가치가 있는가?</td><td><div class="sc"></div></td></tr>
+      <tr><td>문제에 맞는 입력(센서)·출력 부품을 근거를 들어 선택했는가?</td><td><div class="sc"></div></td></tr>
+      <tr><td>시뮬레이션 결과를 보고 조건 값을 수정(되먹임)했는가?</td><td><div class="sc"></div></td></tr>
+      <tr><td class="cat" rowspan="2">결과</td><td>설계한 회로가 의도한 대로 작동하는가?</td><td><div class="sc"></div></td></tr>
+      <tr><td>핀 연결(G·V·S)을 바르게 설명할 수 있는가?</td><td><div class="sc"></div></td></tr>
+    </tbody></table>
+    <div class="inquiry"><h4>✍️ 설계 설명서 — 발표 준비</h4><p>"우리 회로는 <b>___ 문제</b>를 해결하기 위해 <b>___ 센서</b>가 ___을 감지하면, 마이크로비트가 <b>___ 조건</b>을 판단하여 <b>___</b>이 작동합니다."</p><textarea id="iqDesign" placeholder="예) 우리 회로는 어두운 복도 문제를 해결하기 위해 밝기 센서가 빛의 양을 감지하면, 마이크로비트가 '밝기 < 30'을 판단하여 LED가 켜집니다."></textarea><div class="iq-row"><button class="btn-sub" onclick="saveIq('iqDesign')">💾 저장</button><button class="btn-sub" onclick="window.print()">🖨️ 인쇄</button><span class="iq-saved" id="iqDesign-saved"></span></div></div>
+  </div>
+
+  <div class="step-title"><span class="step-num">✓</span> 스스로 확인하기 <span class="step-time">🧠 메타인지</span></div>
+  <div class="self-check"><h3>✅ 나는 이제 …</h3>
+    <label class="sc-item"><input type="checkbox" class="sc"><span>문제에 맞는 <b>센서(입력)</b>와 <b>출력 부품</b>을 근거를 들어 고를 수 있다</span></label>
+    <label class="sc-item"><input type="checkbox" class="sc"><span>"만약 (센서 값) (조건) 이면 (출력)" 형식으로 <b>자동화 규칙</b>을 쓸 수 있다</span></label>
+    <label class="sc-item"><input type="checkbox" class="sc"><span>시뮬레이션 결과를 보고 <b>조건 값을 고치는 되먹임</b>을 할 수 있다</span></label>
+    <label class="sc-item"><input type="checkbox" class="sc"><span>설계한 회로의 <b>핀 연결</b>을 설명할 수 있다</span></label>
+    <div class="sc-progress" id="scProgress">체크: 0 / 4</div></div>
+  <div class="next-link"><a href="activity_quiz2.html">다음 → 5차시: 형성평가 (인공지능 툴·자동화)</a></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+function saveIq(id){ try{ localStorage.setItem('ict-'+id, $(id).value);}catch(e){} const s=$(id+'-saved'); if(s) s.textContent='✔ 저장됨 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}); }
+try{ const v=localStorage.getItem('ict-iqDesign'); if(v) $('iqDesign').value=v; }catch(e){}
+
+const SENSORS=[ {k:'cds',e:'🌞',n:'밝기 센서',unit:'(밝기 0~100)',env:'주변 밝기',min:0,max:100,def:80,type:'range'},
+  {k:'us',e:'📡',n:'초음파 센서',unit:'cm',env:'물체까지 거리',min:3,max:400,def:150,type:'range'},
+  {k:'temp',e:'🌡️',n:'온도 센서',unit:'℃',env:'실내 온도',min:10,max:40,def:22,type:'range'},
+  {k:'sound',e:'🎤',n:'소리 센서',unit:'(소리 0~100)',env:'소음 크기',min:0,max:100,def:20,type:'range'},
+  {k:'touch',e:'👆',n:'터치 센서',unit:'(0=안 닿음, 1=닿음)',env:'터치',type:'toggle'},
+  {k:'tilt',e:'📐',n:'기울기 센서',unit:'(0=바름, 1=기울어짐)',env:'기울기',type:'toggle'} ];
+const OUTS=[ {k:'led',e:'💡',n:'LED 켜기',on:'LED ON 💡',off:'LED OFF'},{k:'servo',e:'⚙️',n:'서보 모터 돌리기 (90°)',on:'서보 90° 회전 ⚙️',off:'서보 0°'},{k:'buzz',e:'🔊',n:'버저 울리기',on:'버저 울림 🔊',off:'조용함'} ];
+const MISSIONS=[ {e:'🌙',n:'어두운 복도등',s:'해가 지면 복도가 캄캄해요',want:{s:'cds',o:'led',op:'lt'},hint:'빛의 양을 느껴야 하니 밝기 센서, 불을 켜야 하니 LED'},
+  {e:'🔐',n:'터치 사물함',s:'손만 대면 열리는 사물함',want:{s:'touch',o:'servo',op:'eq'},hint:'닿음을 느끼는 터치 센서, 잠금 고리를 돌리는 서보 모터'},
+  {e:'🚸',n:'계단 접근 경보',s:'계단에 너무 가까이 오면 알림',want:{s:'us',o:'buzz',op:'lt'},hint:'거리를 재는 초음파 센서, 소리로 알리는 버저'},
+  {e:'🥵',n:'더우면 환기 알림',s:'교실이 더워지면 창문 열기 알림',want:{s:'temp',o:'buzz',op:'gt'},hint:'온도 센서가 기준보다 높으면 버저'},
+  {e:'🔇',n:'소음 신호등',s:'쉬는 시간 너무 시끄러우면 경고등',want:{s:'sound',o:'led',op:'gt'},hint:'소리 센서가 기준보다 크면 LED'},
+  {e:'🎒',n:'넘어짐 알림 가방',s:'가방이 쓰러지면 알려 주기',want:{s:'tilt',o:'buzz',op:'eq'},hint:'기울기 센서가 기울어짐(1)이면 버저'} ];
+let mission=null, sel={s:null,o:null}, envVal={};
+MISSIONS.forEach((m,i)=>{ const d=document.createElement('div'); d.className='mission'; d.innerHTML='<span class="me">'+m.e+'</span><b>'+m.n+'</b><small>'+m.s+'</small>'; d.onclick=()=>{ mission=m; document.querySelectorAll('.mission').forEach((x,j)=>x.classList.toggle('on',j===i)); $('missionHint').innerHTML='✅ 미션: <b>'+m.n+'</b> — '+m.s+'. 힌트: '+m.hint+'. 2단계에서 부품을 고르세요.'; $('simTitle').textContent='미션: '+m.n; render(); }; $('missionGrid').appendChild(d); });
+SENSORS.forEach(s=>{ const d=document.createElement('div'); d.className='opt'; d.innerHTML='<span class="oe">'+s.e+'</span><span>'+s.n+'</span>'; d.onclick=()=>{ sel.s=s; document.querySelectorAll('#inOpts .opt').forEach(x=>x.classList.toggle('on',x===d)); envVal={}; render(); }; $('inOpts').appendChild(d); });
+OUTS.forEach(o=>{ const d=document.createElement('div'); d.className='opt'; d.innerHTML='<span class="oe">'+o.e+'</span><span>'+o.n+'</span>'; d.onclick=()=>{ sel.o=o; document.querySelectorAll('#outOpts .opt').forEach(x=>x.classList.toggle('on',x===d)); render(); }; $('outOpts').appendChild(d); });
+['condOp','condVal'].forEach(id=>$(id).addEventListener('input',render));
+
+function sensorValue(){ const s=sel.s; if(!s) return null; if(s.type==='toggle') return envVal.t?1:0; return envVal.v!==undefined?envVal.v:s.def; }
+function condMet(v){ const op=$('condOp').value, c=+$('condVal').value; return op==='lt'?v<c:op==='gt'?v>c:v===c; }
+function render(){
+  const s=sel.s, o=sel.o; $('condSensor').textContent=s?s.n+' 값':'(센서 값)'; $('condUnit').textContent=s?s.unit:''; $('condAct').textContent=o?o.n:'(출력)';
+  if(s&&s.type==='toggle'){ $('condOp').value='eq'; $('condVal').value=1; }
+  const op={lt:'<',gt:'>',eq:'='}[$('condOp').value];
+  $('code').innerHTML= (s&&o) ? '<span class="cm">// 마이크로비트 프로그램 (무한 반복)</span><br><span class="kw">무한반복 실행</span><br>&nbsp;&nbsp;<span class="kw">만약</span> <span class="sn">'+s.n+' 값</span> '+op+' <span class="sn">'+$('condVal').value+'</span> <span class="kw">이면</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="ac">'+o.on+'</span><br>&nbsp;&nbsp;<span class="kw">아니면</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="ac">'+o.off+'</span>' : '<span class="cm">// 입력 부품과 출력 부품을 고르면 프로그램이 만들어집니다</span>';
+  // env controls
+  const env=$('env'); env.innerHTML='';
+  if(s){ if(s.type==='range'){ const v=sensorValue(); env.innerHTML='<label>'+s.env+' <span class="v" id="envV">'+v+' '+s.unit+'</span></label><input type="range" id="envR" min="'+s.min+'" max="'+s.max+'" value="'+v+'">'; $('envR').addEventListener('input',()=>{ envVal.v=+$('envR').value; simulate(); }); }
+    else { env.innerHTML='<button class="tbtn'+(envVal.t?' on':'')+'" id="envT">'+s.e+' '+s.env+' '+(envVal.t?'ON (1)':'OFF (0)')+' — 클릭해 바꾸기</button>'; $('envT').onclick=()=>{ envVal.t=!envVal.t; render(); }; } }
+  else env.innerHTML='<div style="font-size:.86rem;color:#94a3b8">입력 부품을 고르면 환경 조절 슬라이더가 나타납니다.</div>';
+  $('inEmoji').textContent=s?s.e:'❔'; $('outEmoji').textContent=o?o.e:'❔';
+  // pin guide
+  $('pinGuide').innerHTML= (s&&o) ? '<b style="color:#fde68a">'+s.n+'</b> → G는 <b>GND</b>, V는 <b>3V</b>, S는 <b>0번 핀</b><br><b style="color:#86efac">'+o.n.split(' ')[0]+'</b> → '+({led:'긴 다리(+)를 <b>1번 핀</b>, 짧은 다리(−)를 <b>GND</b>에 (저항 220Ω 직렬)',servo:'갈색 <b>GND</b> · 빨강 <b>3V</b> · 주황(신호) <b>1번 핀</b>',buzz:'+를 <b>1번 핀</b>, −를 <b>GND</b>에'})[o.k] : '설계한 부품의 실제 배선 안내가 여기에 표시됩니다.';
+  simulate();
+}
+function simulate(){ const s=sel.s, o=sel.o; if(!s||!o){ $('simLog').textContent='입력·출력 부품을 모두 고르세요.'; $('verdict').textContent=''; $('verdict').className='verdict'; $('outState').textContent='OFF'; $('outGlow').setAttribute('opacity',0); $('inVal').textContent='—'; $('simCond').textContent=''; return; }
+  const v=sensorValue(); const met=condMet(v); const op={lt:'<',gt:'>',eq:'='}[$('condOp').value]; const c=$('condVal').value;
+  if($('envV')) $('envV').textContent=v+' '+s.unit; $('inVal').textContent=s.n+' = '+v; $('simCond').textContent='만약 '+v+' '+op+' '+c+' → '+(met?'참 ✅':'거짓 ❌');
+  $('outState').textContent=met?o.on:o.off; $('outGlow').setAttribute('opacity',met?.45:0); $('outGlow').setAttribute('fill',o.k==='led'?'#fde68a':o.k==='buzz'?'#4ade80':'#60a5fa');
+  document.querySelectorAll('#mbLeds rect').forEach((r,i)=>r.setAttribute('fill',met&&i%2===0?'#f87171':'#374151'));
+  $('simLog').innerHTML='📥 <b>'+s.n+'</b>이(가) '+s.env+'를 측정 → 값 <b>'+v+'</b><br>🧠 마이크로비트: "'+v+' '+op+' '+c+'?" → <b>'+(met?'참':'거짓')+'</b><br>📤 '+(met?'<b>'+o.on+'</b>':o.off);
+  // verdict vs mission
+  const vd=$('verdict'); if(!mission){ vd.textContent='미션을 선택하면 설계가 미션에 맞는지 판정합니다.'; vd.className='verdict'; return; }
+  const w=mission.want; const okS=s.k===w.s, okO=o.k===w.o, okOp=$('condOp').value===w.op;
+  if(okS&&okO&&okOp) vd.innerHTML='🎉 <b>미션 해결!</b> '+mission.n+' — '+s.n+'로 감지하고 '+o.n.split(' ')[0]+'로 알리는 설계가 미션에 딱 맞습니다. 슬라이더를 움직여 기준 값('+c+')이 적절한지도 확인하세요. 너무 민감하거나 둔하면 값을 고치는 것이 <b>되먹임</b>입니다.';
+  else { let m=[]; if(!okS) m.push('이 문제를 느끼려면 <b>'+SENSORS.find(x=>x.k===w.s).n+'</b>가 필요해요 ('+mission.hint.split(',')[0]+')'); if(!okO) m.push('결과를 나타내려면 <b>'+OUTS.find(x=>x.k===w.o).n.split(' ')[0]+'</b>가 어울려요'); if(okS&&okO&&!okOp) m.push('조건의 방향을 다시 생각해 보세요 — '+(w.op==='lt'?'기준보다 <b>작을 때</b>':w.op==='gt'?'기준보다 <b>클 때</b>':'값이 <b>1(감지)일 때</b>')+' 작동해야 합니다'); vd.innerHTML='🔧 <b>되먹임 필요</b> — '+m.join(' · '); }
+  vd.className='verdict '+(okS&&okO&&okOp?'ok':'no'); }
+render();
+document.querySelectorAll('.rubric .sc').forEach(sc=>['잘함','보통','미흡'].forEach(l=>{ const b=document.createElement('button'); b.textContent=l; b.onclick=()=>sc.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); sc.appendChild(b); }));
+const SC=document.querySelectorAll('.sc-item .sc').length;
+document.querySelectorAll('.sc-item .sc').forEach(c=>c.addEventListener('change',()=>{ const n=document.querySelectorAll('.sc-item .sc:checked').length; const p=$('scProgress'); p.textContent='체크: '+n+' / '+SC; if(n===SC) p.textContent+=' — 🌟 완벽! 형성평가 도전!'; }));
+</script>
+<a href="index.html" title="처음 화면으로" style="position:fixed;right:18px;bottom:18px;z-index:9999;display:inline-flex;align-items:center;gap:6px;background:#38bdf8;color:#0f172a;font-weight:800;font-size:.9rem;text-decoration:none;border-radius:999px;padding:10px 16px;box-shadow:0 6px 18px rgba(0,0,0,.35);font-family:'Segoe UI','Malgun Gothic',sans-serif">🏠 홈</a>
+</body>
+</html>

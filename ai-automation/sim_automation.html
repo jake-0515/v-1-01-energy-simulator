@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2차시 — 생활 속 자동화와 전기·전자 부품의 역할</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI','Malgun Gothic',sans-serif; background:linear-gradient(160deg,#0f172a,#1e293b); color:#e2e8f0; min-height:100vh; }
+.container { max-width:1050px; margin:0 auto; padding:20px 18px 80px; }
+.top-nav { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:8px; }
+.top-nav a { color:#7dd3fc; text-decoration:none; font-size:.9rem; }
+h1 { color:#fde68a; font-size:1.6rem; margin-bottom:6px; }
+.lesson-tag { display:inline-block; background:#fbbf24; color:#1e293b; font-weight:800; border-radius:8px; padding:3px 12px; font-size:.8rem; margin-bottom:10px; }
+.unit-tag { display:inline-block; background:#334155; color:#94a3b8; border-radius:8px; padding:3px 10px; font-size:.75rem; margin-left:6px; }
+.goal-box { background:rgba(251,191,36,.08); border-left:4px solid #fbbf24; border-radius:0 12px 12px 0; padding:14px 18px; margin:14px 0 18px; font-size:.92rem; line-height:1.7; }
+.goal-box b { color:#fde68a; }
+.flow-bar { display:flex; gap:6px; flex-wrap:wrap; background:rgba(15,23,42,.6); border:1px solid #334155; border-radius:12px; padding:12px 14px; margin-bottom:30px; font-size:.76rem; color:#94a3b8; }
+.flow-bar span { background:#1e293b; border:1px solid #475569; border-radius:999px; padding:4px 11px; white-space:nowrap; }
+.flow-bar span b { color:#fde68a; }
+.step-title { font-size:1.25rem; color:#fde68a; margin:44px 0 6px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.step-num { background:#f59e0b; color:#0f172a; width:30px; height:30px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:.95rem; flex-shrink:0; }
+.step-time { font-size:.7rem; background:#334155; color:#94a3b8; border-radius:999px; padding:3px 10px; font-weight:600; }
+.step-desc { color:#94a3b8; font-size:.9rem; margin-bottom:16px; line-height:1.6; }
+.panel { background:rgba(30,41,59,.7); border:1px solid #475569; border-radius:16px; padding:22px; }
+.hook { margin-top:16px; background:rgba(251,191,36,.08); border-left:4px solid #fbbf24; border-radius:0 12px 12px 0; padding:14px 16px; font-size:.9rem; line-height:1.75; }
+.hook b { color:#fde68a; }
+.btn-main { background:linear-gradient(135deg,#f59e0b,#d97706); color:#0f172a; font-weight:800; border:none; border-radius:10px; padding:11px 26px; font-size:.95rem; cursor:pointer; font-family:inherit; transition:.2s; }
+.btn-main:hover:not(:disabled) { transform:translateY(-2px); box-shadow:0 6px 16px rgba(245,158,11,.35); }
+.btn-sub { background:#334155; color:#cbd5e1; border:1px solid #64748b; border-radius:10px; padding:10px 18px; font-size:.88rem; cursor:pointer; font-family:inherit; }
+.kwl { background:rgba(167,139,250,.08); border:1px solid rgba(167,139,250,.35); border-radius:14px; padding:20px; }
+.kwl h3 { color:#c4b5fd; font-size:1rem; margin-bottom:10px; }
+.kwl-row { display:flex; flex-direction:column; gap:10px; }
+.kwl-item { display:flex; align-items:center; gap:10px; font-size:.9rem; flex-wrap:wrap; }
+.kwl-item span { flex:1; min-width:220px; }
+.kwl-item select { background:#1e293b; color:#e2e8f0; border:1px solid #64748b; border-radius:8px; padding:5px 10px; font-size:.85rem; cursor:pointer; }
+.kwl-note { font-size:.78rem; color:#a78bfa; margin-top:10px; }
+.auto-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+.auto { background:#1e293b; border:2px solid #475569; border-radius:14px; padding:14px; cursor:pointer; text-align:center; transition:.15s; }
+.auto:hover { border-color:#94a3b8; } .auto.on { border-color:#fbbf24; background:rgba(251,191,36,.1); }
+.auto .ae { font-size:2.4rem; display:block; } .auto b { display:block; font-size:.98rem; color:#e2e8f0; margin-top:4px; }
+.ipo { display:flex; align-items:stretch; gap:8px; margin-top:14px; flex-wrap:wrap; }
+.ipo .n { flex:1; min-width:150px; border-radius:12px; padding:12px; text-align:center; border:2px solid; opacity:.35; transition:.4s; }
+.ipo .n.lit { opacity:1; transform:translateY(-3px); }
+.ipo .n.i { background:rgba(251,191,36,.1); border-color:#fbbf24; } .ipo .n.p { background:rgba(56,189,248,.1); border-color:#38bdf8; } .ipo .n.o { background:rgba(74,222,128,.1); border-color:#4ade80; }
+.ipo .n b { display:block; font-size:.92rem; margin-bottom:4px; } .ipo .n.i b { color:#fde68a; } .ipo .n.p b { color:#7dd3fc; } .ipo .n.o b { color:#86efac; }
+.ipo .n span { font-size:.82rem; color:#cbd5e1; line-height:1.5; }
+.ipo .ar { display:flex; align-items:center; color:#64748b; font-size:1.4rem; }
+.sort-card { background:linear-gradient(135deg,#1e293b,#0f172a); border:2px solid #64748b; border-radius:14px; padding:22px 18px; text-align:center; margin-bottom:16px; }
+.sort-card .sc-emoji { font-size:2.6rem; display:block; margin-bottom:8px; }
+.sort-card .sc-name { font-size:1.08rem; font-weight:700; color:#e2e8f0; line-height:1.5; }
+.sort-btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+.sort-btn { border-radius:12px; padding:13px 30px; font-size:1rem; font-weight:800; cursor:pointer; font-family:inherit; border:2px solid; transition:.18s; }
+.sort-btn.y { background:rgba(251,191,36,.12); border-color:#fbbf24; color:#fde68a; } .sort-btn.n { background:rgba(148,163,184,.12); border-color:#94a3b8; color:#cbd5e1; }
+.sort-btn:hover:not(:disabled) { transform:translateY(-3px); } .sort-btn:disabled { opacity:.5; cursor:default; }
+.sort-fb { text-align:center; margin-top:14px; font-size:.9rem; min-height:2.6em; line-height:1.6; } .sort-fb.ok { color:#4ade80; } .sort-fb.no { color:#f87171; }
+.sort-prog { text-align:center; font-size:.82rem; color:#94a3b8; margin-top:10px; }
+.think-tbl { width:100%; border-collapse:collapse; font-size:.86rem; }
+.think-tbl th, .think-tbl td { border:1px solid #475569; padding:8px 10px; vertical-align:top; }
+.think-tbl th { background:rgba(251,191,36,.12); color:#fde68a; width:90px; text-align:center; }
+.think-tbl input { width:100%; background:#0f172a; color:#e2e8f0; border:1px solid #64748b; border-radius:6px; padding:7px 9px; font-family:inherit; font-size:.85rem; }
+.iq-saved { font-size:.78rem; color:#a78bfa; }
+.dnd-pool { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; min-height:60px; padding:12px; background:rgba(15,23,42,.6); border-radius:12px; margin-bottom:16px; }
+.dnd-chip { background:linear-gradient(135deg,#475569,#334155); border:2px solid #94a3b8; border-radius:10px; padding:8px 13px; font-size:.82rem; cursor:grab; user-select:none; transition:.2s; }
+.dnd-chip.dragging { opacity:.4; } .dnd-chip.ok { border-color:#4ade80; background:linear-gradient(135deg,#14532d,#166534); } .dnd-chip.bad { border-color:#f87171; background:linear-gradient(135deg,#7f1d1d,#991b1b); }
+.dnd-zones { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+.dnd-zone { border-radius:14px; border:2px dashed #64748b; padding:12px; min-height:150px; transition:.25s; }
+.dnd-zone.dragover { border-color:#fbbf24; background:rgba(251,191,36,.08); }
+.dnd-zone h4 { text-align:center; font-size:1rem; margin-bottom:4px; } .dnd-zone .zone-hint { text-align:center; font-size:.72rem; color:#94a3b8; margin-bottom:10px; line-height:1.5; }
+.dnd-zone .dropzone { display:flex; flex-direction:column; gap:6px; min-height:70px; }
+.dnd-controls { text-align:center; margin-top:14px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+.dnd-result { text-align:center; margin-top:12px; font-size:1rem; min-height:1.4em; font-weight:600; }
+.match { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+@media(max-width:620px){ .match{grid-template-columns:1fr} }
+.mcol h4 { text-align:center; font-size:.95rem; margin-bottom:8px; }
+.mitem { background:#1e293b; border:2px solid #475569; border-radius:10px; padding:10px 12px; margin-bottom:8px; cursor:pointer; font-size:.88rem; transition:.15s; display:flex; align-items:center; gap:8px; }
+.mitem:hover { border-color:#94a3b8; } .mitem.sel { border-color:#fbbf24; background:rgba(251,191,36,.12); }
+.mitem.done { border-color:#4ade80; background:rgba(74,222,128,.12); cursor:default; }
+.match-fb { margin-top:10px; font-size:.86rem; min-height:1.4em; text-align:center; } .match-fb.ok { color:#4ade80; } .match-fb.no { color:#f87171; }
+.pin-wrap { display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:center; }
+@media(max-width:700px){ .pin-wrap{grid-template-columns:1fr} }
+.pin-wrap svg { width:100%; height:auto; background:#0f172a; border-radius:12px; }
+.pin-btns { display:flex; flex-direction:column; gap:8px; }
+.pin-row { display:flex; align-items:center; gap:8px; font-size:.88rem; }
+.pin-row .lab { width:150px; font-weight:700; }
+.pin-row select { background:#1e293b; color:#e2e8f0; border:1px solid #64748b; border-radius:8px; padding:6px 10px; font-family:inherit; }
+.pin-fb { margin-top:10px; font-size:.86rem; line-height:1.6; }
+.mq-item { margin-bottom:18px; } .mq-q { font-size:.95rem; margin-bottom:10px; line-height:1.6; } .mq-q .qnum { color:#fde68a; font-weight:700; }
+.mq-opts { display:flex; gap:8px; flex-wrap:wrap; }
+.mq-btn { background:#334155; color:#e2e8f0; border:1px solid #64748b; border-radius:999px; padding:7px 16px; font-size:.85rem; cursor:pointer; transition:.2s; font-family:inherit; }
+.mq-btn:hover:not(:disabled) { border-color:#fbbf24; color:#fde68a; } .mq-btn.correct { background:#14532d; border-color:#4ade80; color:#bbf7d0; } .mq-btn.wrong { background:#7f1d1d; border-color:#f87171; color:#fecaca; } .mq-btn:disabled { cursor:default; opacity:.85; }
+.mq-fb { font-size:.82rem; margin-top:8px; min-height:1.2em; line-height:1.6; } .mq-fb.ok { color:#4ade80; } .mq-fb.no { color:#f87171; }
+.self-check { background:rgba(74,222,128,.07); border:1px solid rgba(74,222,128,.35); border-radius:14px; padding:20px; }
+.self-check h3 { color:#86efac; font-size:1rem; margin-bottom:12px; }
+.sc-item { display:flex; align-items:flex-start; gap:10px; margin-bottom:10px; font-size:.9rem; line-height:1.55; }
+.sc-item input { margin-top:3px; width:16px; height:16px; accent-color:#4ade80; cursor:pointer; flex-shrink:0; }
+.sc-progress { margin-top:12px; font-size:.85rem; color:#86efac; }
+.next-link { display:block; text-align:center; margin-top:34px; }
+.next-link a { display:inline-block; background:linear-gradient(135deg,#38bdf8,#0284c7); color:#0f172a; font-weight:800; text-decoration:none; border-radius:12px; padding:14px 34px; font-size:1rem; transition:.2s; }
+.next-link a:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(56,189,248,.35); }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top-nav"><a href="sim_prompt.html">← 1차시: 인공지능 툴</a><a href="index.html">🏠 홈</a><a href="sim_components.html">3차시: 부품 실험실 →</a></div>
+  <span class="lesson-tag">2차시</span><span class="unit-tag">04 정보 통신과 자동화 · 교과서 221~222쪽</span>
+  <h1>⚙️ 생활 속 자동화와 전기·전자 부품의 역할</h1>
+  <div class="goal-box"><b>학습 목표</b><br>
+    ① <b>자동화</b>의 뜻을 말하고 생활 속 사례를 가정·학교·지역에서 찾을 수 있다.<br>
+    ② 자동화 제품을 <b>입력 → 처리 → 출력</b>으로 나누어 설명할 수 있다.<br>
+    ③ <b>센서</b>(감각 기관)와 <b>액추에이터</b>(근육)의 역할을 사람의 몸에 빗대어 설명할 수 있다.<br>
+    ④ <b>마이크로컨트롤러</b>가 무엇인지 알고 센서를 마이크로비트에 연결하는 규칙(G·V·S)을 말할 수 있다.</div>
+  <div class="flow-bar"><span><b>0</b> 자기점검 2분</span><span><b>1</b> 생활 속 자동화 7분</span><span><b>2</b> 자동화 판별 6분</span><span><b>3</b> 생각 키우기 5분</span><span><b>4</b> 입력·처리·출력 8분</span><span><b>5</b> 센서 vs 액추에이터 7분</span><span><b>6</b> 마이크로컨트롤러 6분</span><span><b>7</b> 퀴즈·정리 4분</span></div>
+
+  <div class="step-title"><span class="step-num">0</span> 학습 전 자기점검 <span class="step-time">2분 · 🧠 메타인지</span></div>
+  <div class="kwl"><h3>📋 나는 지금 얼마나 알고 있을까?</h3><div class="kwl-row">
+    <div class="kwl-item"><span>"자동화"가 무엇인지 설명할 수 있다</span><select><option value="">선택</option><option>전혀 모름</option><option>들어봤음</option><option>설명 가능</option></select></div>
+    <div class="kwl-item"><span>자동문이 어떻게 사람을 알아보고 열리는지 안다</span><select><option value="">선택</option><option>전혀 모름</option><option>들어봤음</option><option>설명 가능</option></select></div>
+    <div class="kwl-item"><span>"센서"와 "액추에이터"라는 말을 들어 봤다</span><select><option value="">선택</option><option>전혀 모름</option><option>들어봤음</option><option>설명 가능</option></select></div>
+  </div><div class="kwl-note">💡 "모른다"고 체크해도 괜찮아요. 자신의 상태를 아는 것이 메타인지의 시작입니다!</div></div>
+
+  <div class="step-title"><span class="step-num">1</span> 생활 속 자동화 — 어떻게 "저절로" 될까? <span class="step-time">7분 · 개념</span></div>
+  <p class="step-desc"><b>자동화</b>란 기계와 시스템의 작동이 <b>인간의 개입 없이 자동으로</b> 이루어지는 것입니다. 건물 입구의 자동문, 엘리베이터, 에어컨 속에는 눈에 보이지 않는 수많은 전기·전자 부품이 숨어 있습니다. 카드를 <b>클릭</b>하면 그 안을 들여다볼 수 있어요. (교과서 그림 Ⅳ-34)</p>
+  <div class="panel">
+    <div class="auto-grid" id="autoGrid"></div>
+    <div class="ipo"><div class="n i" id="ipoI"><b>📥 입력</b><span>…</span></div><div class="ar">▶</div><div class="n p" id="ipoP"><b>⚙️ 처리</b><span>…</span></div><div class="ar">▶</div><div class="n o" id="ipoO"><b>📤 출력</b><span>…</span></div></div>
+    <div class="hook">🔑 모든 자동화 제품은 「정보 통신 기술의 이해」 2차시에서 배운 <b>투입 → 과정 → 산출</b>과 똑같은 구조입니다. 전기·전자 부품도 <b>신호를 받아들이는 부품(입력) / 처리하는 부품 / 출력하는 부품</b>으로 나뉩니다. 최근에는 인공지능의 발달로 제조·로봇·자율주행 등 다양한 분야로 자동화가 넓어지고 있습니다.</div>
+  </div>
+
+  <div class="step-title"><span class="step-num">2</span> 자동화일까, 아닐까? — 판별 게임 <span class="step-time">6분 · 🎮</span></div>
+  <p class="step-desc">기준은 하나 — "<b>사람이 개입하지 않아도 스스로 작동하는가?</b>" 10문제입니다.</p>
+  <div class="panel">
+    <div class="sort-card"><span class="sc-emoji" id="sortEmoji"></span><div class="sc-name" id="sortName"></div></div>
+    <div class="sort-btns"><button class="sort-btn y" id="btnY">⚙️ 자동화</button><button class="sort-btn n" id="btnN">🙋 사람이 함</button></div>
+    <div class="sort-fb" id="sortFb"></div><div class="sort-prog" id="sortProg"></div>
+    <div style="text-align:center;margin-top:12px"><button class="btn-sub" id="sortReset">↺ 다시 하기</button></div>
+  </div>
+
+  <div class="step-title"><span class="step-num">3</span> 생각 키우기 — 생활 속 각 영역에서 자동화 사례 찾기 <span class="step-time">5분 · 교과서 221쪽</span></div>
+  <p class="step-desc">일상생활에서 발생할 수 있는 자동화 사례를 찾고, 친구들과 공유해 보자. (힌트: 가정 — 스마트폰으로 집 제어 / 학교 — 자동 손 소독기 / 지역 — 카드 결제 단말기)</p>
+  <div class="panel">
+    <table class="think-tbl"><tr><th>상황</th><th style="width:auto;text-align:left">사례</th></tr>
+      <tr><th>가정</th><td><input id="th-home" placeholder="예) 로봇 청소기가 정해진 시간에 스스로 청소한다"></td></tr>
+      <tr><th>학교</th><td><input id="th-school" placeholder="예) 손을 대면 소독액이 자동으로 나온다"></td></tr>
+      <tr><th>지역</th><td><input id="th-town" placeholder="예) 어두워지면 가로등이 켜진다 / 카드를 대면 결제된다"></td></tr></table>
+    <div style="margin-top:10px;display:flex;gap:8px;align-items:center"><button class="btn-sub" id="thSave">💾 저장</button><span class="iq-saved" id="thSaved"></span></div>
+  </div>
+
+  <div class="step-title"><span class="step-num">4</span> 자동화를 위한 전기·전자 부품 — 입력·처리·출력 <span class="step-time">8분 · 🎮 분류</span></div>
+  <p class="step-desc"><b>전기·전자 부품</b>은 전기와 전자의 원리를 이용하여 작동하는 부품입니다. 부품마다 고유한 특징이 있어 이를 잘 파악해야 효율적인 회로를 만들 수 있습니다. 교과서 그림 Ⅳ-35(매장에서 물건 살 때: 바코드 인식 → 결제 → 영수증)처럼, 부품을 <b>입력·처리·출력</b>으로 드래그해 분류하세요.</p>
+  <div class="panel" id="dndGame">
+    <div class="dnd-pool"></div>
+    <div class="dnd-zones">
+      <div class="dnd-zone" data-cat="in"><h4 style="color:#fde68a">📥 입력 — 신호를 받아들임</h4><div class="zone-hint">사람의 눈·귀·피부처럼<br>바깥 세상을 느끼는 부품</div><div class="dropzone"></div></div>
+      <div class="dnd-zone" data-cat="proc"><h4 style="color:#7dd3fc">⚙️ 처리 — 신호를 판단함</h4><div class="zone-hint">사람의 뇌처럼<br>프로그램대로 결정하는 부품</div><div class="dropzone"></div></div>
+      <div class="dnd-zone" data-cat="out"><h4 style="color:#86efac">📤 출력 — 결과를 표현함</h4><div class="zone-hint">사람의 입·팔처럼<br>빛·소리·움직임으로 나타내는 부품</div><div class="dropzone"></div></div>
+    </div>
+    <div class="dnd-controls"><button class="btn-main check-btn">정답 확인 (Enter)</button><button class="btn-sub reset-btn">다시 하기</button></div>
+    <div class="dnd-result"></div>
+  </div>
+
+  <div class="step-title"><span class="step-num">5</span> 센서와 액추에이터 — 사람의 몸에 빗대어 보기 <span class="step-time">7분 · 🎮 매칭</span></div>
+  <p class="step-desc">자동화 시스템의 핵심 부품은 <b>센서</b>와 <b>액추에이터</b>입니다. 센서는 외부 환경의 정보를 <b>전기 신호로 변환</b>하고, 그 신호는 액추에이터에 의해 <b>물리적인 작동</b>으로 이어집니다. 즉 센서는 인간의 <b>감각 기관</b>, 액추에이터는 <b>운동 기관</b>! (교과서 그림 Ⅳ-36) 왼쪽 몸 → 오른쪽 부품을 차례로 클릭해 짝을 지으세요.</p>
+  <div class="panel">
+    <div class="match"><div class="mcol"><h4 style="color:#fde68a">🧍 사람</h4><div id="mLeft"></div></div><div class="mcol"><h4 style="color:#7dd3fc">🔧 부품</h4><div id="mRight"></div></div></div>
+    <div class="match-fb" id="matchFb">왼쪽에서 하나, 오른쪽에서 하나를 고르세요.</div>
+    <div class="hook">🔑 그림 Ⅳ-36 — <b>사람</b>: 햇빛 → 눈 → 시신경 → 뇌·척수가 명령 → 팔이 움직임. <b>부품</b>: 햇빛 → <b>밝기 센서</b> → 도선 → <b>아두이노</b>가 명령 → <b>모터</b>가 돌아감. 구조가 똑같죠?</div>
+  </div>
+
+  <div class="step-title"><span class="step-num">6</span> 더 알아보기 — 마이크로컨트롤러와 센서 연결 <span class="step-time">6분 · 🎮 연결</span></div>
+  <p class="step-desc"><b>마이크로컨트롤러(Microcontroller)</b>는 프로그래밍이 가능한 입·출력 장치가 있는 <b>아주 작은 컴퓨터</b>입니다. 여러 센서와 장치를 연결하고 프로그래밍해 로봇·스마트팜·사물 인터넷을 만들 수 있어요. (교과서 그림 Ⅳ-45: 마이크로비트, 아두이노) 센서의 세 핀을 마이크로비트에 <b>바르게 연결</b>해 보세요.</p>
+  <div class="panel">
+    <div class="pin-wrap">
+      <svg viewBox="0 0 320 230" id="pinSvg">
+        <rect x="70" y="20" width="180" height="120" rx="10" fill="#1f2937" stroke="#64748b" stroke-width="2"/>
+        <text x="160" y="46" font-size="12" fill="#e2e8f0" text-anchor="middle" font-weight="bold">micro:bit</text>
+        <g fill="#f59e0b"><rect x="118" y="60" width="6" height="6"/><rect x="130" y="60" width="6" height="6"/><rect x="142" y="60" width="6" height="6"/><rect x="154" y="60" width="6" height="6"/><rect x="166" y="60" width="6" height="6"/><rect x="118" y="72" width="6" height="6"/><rect x="142" y="72" width="6" height="6"/><rect x="166" y="72" width="6" height="6"/><rect x="118" y="84" width="6" height="6"/><rect x="130" y="84" width="6" height="6"/><rect x="142" y="84" width="6" height="6"/><rect x="154" y="84" width="6" height="6"/><rect x="166" y="84" width="6" height="6"/></g>
+        <rect x="70" y="140" width="180" height="22" fill="#b45309"/>
+        <g font-size="10" fill="#fff" text-anchor="middle" font-weight="bold"><text x="90" y="155">0</text><text x="125" y="155">1</text><text x="160" y="155">2</text><text x="195" y="155">3V</text><text x="230" y="155">GND</text></g>
+        <g id="wires" stroke-width="3" fill="none"></g>
+        <rect x="120" y="190" width="80" height="34" rx="6" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2"/>
+        <text x="160" y="205" font-size="10" fill="#bae6fd" text-anchor="middle">센서 모듈</text>
+        <g font-size="10" fill="#fde68a" text-anchor="middle" font-weight="bold"><text x="132" y="220">G</text><text x="160" y="220">V</text><text x="188" y="220">S</text></g>
+      </svg>
+      <div class="pin-btns">
+        <div class="pin-row"><span class="lab">G (접지)</span><span>→</span><select id="pinG"><option value="">선택</option><option>0번 핀</option><option>1번 핀</option><option>2번 핀</option><option>3V</option><option>GND</option></select></div>
+        <div class="pin-row"><span class="lab">V (전원)</span><span>→</span><select id="pinV"><option value="">선택</option><option>0번 핀</option><option>1번 핀</option><option>2번 핀</option><option>3V</option><option>GND</option></select></div>
+        <div class="pin-row"><span class="lab">S (신호 출력)</span><span>→</span><select id="pinS"><option value="">선택</option><option>0번 핀</option><option>1번 핀</option><option>2번 핀</option><option>3V</option><option>GND</option></select></div>
+        <div><button class="btn-main" id="pinCheck">연결 확인</button></div>
+        <div class="pin-fb" id="pinFb"></div>
+      </div>
+    </div>
+    <div class="hook">📘 <b>마이크로비트에 센서 연결하기</b> (교과서 223쪽) — ① 센서의 접지(<b>G</b>)는 마이크로비트의 <b>GND</b>와 연결 ② 센서의 전원(<b>V</b>)은 <b>3V</b>와 연결 ③ 센서의 신호 출력(<b>S</b>)은 <b>0~2번 핀</b>과 연결. 전원이 잘못 들어가면 부품이 망가질 수 있어 <b>G와 V를 먼저</b> 확인하는 습관이 중요합니다.</div>
+  </div>
+
+  <div class="step-title"><span class="step-num">7</span> 적용 퀴즈 <span class="step-time">4분</span></div>
+  <div class="panel" id="mq">
+    <div class="mq-item" data-answer="자동화" data-opts="자동화|정보화|기계화|디지털화" data-why="인간의 개입 없이 기계와 시스템이 스스로 작동하는 것을 자동화라고 합니다. (교과서 스스로 확인하기 ①)"><div class="mq-q"><span class="qnum">Q1.</span> 인간의 개입 없이 기계와 시스템이 스스로 작업하는 것을 무엇이라 하는가?</div><div class="mq-opts"></div><div class="mq-fb"></div></div>
+    <div class="mq-item" data-answer="센서" data-opts="센서|액추에이터|마이크로컨트롤러|스피커" data-why="센서 — 물리적인 양을 측정해 전기 신호로 바꾸는, 인간의 감각 기관에 해당하는 부품입니다."><div class="mq-q"><span class="qnum">Q2.</span> 온도·빛 같은 물리적인 양을 측정하여 전기 신호로 변환하는, 인간의 감각 기관에 해당하는 부품은?</div><div class="mq-opts"></div><div class="mq-fb"></div></div>
+    <div class="mq-item" data-answer="액추에이터" data-opts="센서|액추에이터|도선|배터리" data-why="액추에이터 — 센서 신호를 바탕으로 물리적인 작동(모터 회전 등)을 일으키는, 인간의 근육에 해당하는 부품입니다."><div class="mq-q"><span class="qnum">Q3.</span> 센서가 감지한 신호를 바탕으로 모터를 돌려 로봇 팔을 움직이는 것처럼, 인간의 근육 역할을 하는 부품은?</div><div class="mq-opts"></div><div class="mq-fb"></div></div>
+    <div class="mq-item" data-answer="0~2번 핀" data-opts="GND|3V|0~2번 핀|USB" data-why="센서의 신호 출력(S)은 마이크로비트의 0~2번 핀에 연결합니다. G는 GND, V는 3V."><div class="mq-q"><span class="qnum">Q4.</span> 센서의 신호 출력(S) 단자는 마이크로비트의 어디에 연결하는가?</div><div class="mq-opts"></div><div class="mq-fb"></div></div>
+    <div style="text-align:center;margin-top:6px;font-size:.9rem" id="mqScore"></div>
+  </div>
+
+  <div class="step-title"><span class="step-num">✓</span> 스스로 확인하기 <span class="step-time">🧠 메타인지</span></div>
+  <div class="self-check"><h3>✅ 나는 이제 …</h3>
+    <label class="sc-item"><input type="checkbox" class="sc"><span><b>자동화</b>의 뜻을 "사람의 개입 없이 스스로"로 말할 수 있다</span></label>
+    <label class="sc-item"><input type="checkbox" class="sc"><span>자동문·엘리베이터·에어컨을 <b>입력·처리·출력</b>으로 나눌 수 있다</span></label>
+    <label class="sc-item"><input type="checkbox" class="sc"><span><b>센서 = 감각 기관, 액추에이터 = 근육</b>으로 설명할 수 있다</span></label>
+    <label class="sc-item"><input type="checkbox" class="sc"><span>센서의 <b>G·V·S</b>를 마이크로비트 어디에 연결하는지 안다</span></label>
+    <div class="sc-progress" id="scProgress">체크: 0 / 4</div></div>
+  <div class="next-link"><a href="sim_components.html">다음 → 3차시: 전기·전자 부품 실험실</a></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const AUTOS=[ {e:'🚪',n:'자동문',i:'적외선·초음파 센서가 사람의 접근을 감지',p:'제어기가 "사람이 왔다"고 판단',o:'모터가 문을 열고, 잠시 뒤 닫음'},
+  {e:'🛗',n:'엘리베이터',i:'버튼(터치)·무게 센서·층 감지 센서',p:'제어 컴퓨터가 어느 층에 멈출지 결정',o:'모터로 이동, 문 열림, 층 표시등·안내음'},
+  {e:'❄️',n:'에어컨',i:'온도 센서가 실내 온도를 측정(설정 25℃)',p:'설정 온도와 비교해 켤지 끌지 판단',o:'압축기·송풍기 가동, 표시등·소리'},
+  {e:'💡',n:'가로등',i:'밝기 센서가 주변 빛의 양을 측정',p:'어두워지면 켜라는 조건 판단',o:'램프(LED) 점등'} ];
+AUTOS.forEach((a,i)=>{ const d=document.createElement('div'); d.className='auto'+(i===0?' on':''); d.innerHTML='<span class="ae">'+a.e+'</span><b>'+a.n+'</b>'; d.onclick=()=>{ document.querySelectorAll('.auto').forEach((x,j)=>x.classList.toggle('on',j===i)); showAuto(i); }; $('autoGrid').appendChild(d); });
+function showAuto(i){ const a=AUTOS[i]; ['ipoI','ipoP','ipoO'].forEach(k=>$(k).classList.remove('lit'));
+  $('ipoI').querySelector('span').textContent=a.i; $('ipoP').querySelector('span').textContent=a.p; $('ipoO').querySelector('span').textContent=a.o;
+  setTimeout(()=>$('ipoI').classList.add('lit'),100); setTimeout(()=>$('ipoP').classList.add('lit'),600); setTimeout(()=>$('ipoO').classList.add('lit'),1100); }
+showAuto(0);
+
+const ITEMS=[ {t:'어두워지면 가로등이 저절로 켜진다',e:'💡',y:true,why:'밝기 센서가 감지해 사람 없이 켜지므로 자동화입니다.'},
+  {t:'형이 리모컨으로 TV를 켠다',e:'📺',y:false,why:'사람이 직접 버튼을 눌러 작동시키는 것이므로 자동화가 아닙니다.'},
+  {t:'손을 대면 소독액이 나온다',e:'🧴',y:true,why:'센서가 손을 감지해 스스로 작동하므로 자동화입니다.'},
+  {t:'로봇 청소기가 정해진 시간에 청소를 시작한다',e:'🤖',y:true,why:'예약된 조건에 따라 스스로 움직이므로 자동화입니다.'},
+  {t:'엄마가 빨래를 널어 말린다',e:'👕',y:false,why:'사람의 손으로 하는 일입니다.'},
+  {t:'차가 가까이 오면 주차장 차단기가 열린다',e:'🚧',y:true,why:'센서가 차를 감지해 작동하므로 자동화입니다.'},
+  {t:'친구가 손으로 교실 문을 민다',e:'🚪',y:false,why:'사람이 직접 힘을 주는 것이므로 자동화가 아닙니다.'},
+  {t:'설정 온도보다 더워지면 에어컨이 켜진다',e:'❄️',y:true,why:'온도 센서와 제어기가 판단해 작동하므로 자동화입니다.'},
+  {t:'수동 펌프를 눌러 물을 퍼 올린다',e:'🪣',y:false,why:'사람이 계속 힘을 줘야 하므로 자동화가 아닙니다.'},
+  {t:'스마트폰이 어두운 곳에서 화면을 스스로 어둡게 한다',e:'📱',y:true,why:'밝기 센서로 주변을 감지해 스스로 조절하므로 자동화입니다.'} ];
+let order=[], sIdx=0, sOk=0;
+function sRender(){ if(sIdx>=order.length){ $('sortEmoji').textContent='🎉'; $('sortName').textContent='완료!'; $('btnY').disabled=true; $('btnN').disabled=true; $('sortFb').innerHTML='<span style="color:#fde68a">최종 '+sOk+' / '+order.length+' — '+(sOk===order.length?'완벽! 자동화의 기준을 정확히 이해했어요.':sOk>=8?'잘했어요!':'"사람 개입 없이 스스로"를 다시 떠올려 보세요.')+'</span>'; $('sortFb').className='sort-fb'; $('sortProg').textContent='풀이 완료 '+order.length+' / '+order.length+' · 정답 '+sOk+'개'; return; }
+  const it=order[sIdx]; $('sortEmoji').textContent=it.e; $('sortName').textContent=it.t; $('btnY').disabled=false; $('btnN').disabled=false; $('sortProg').textContent='풀이 '+sIdx+' / '+order.length+' · 정답 '+sOk+'개'; }
+function sAnswer(y){ if(sIdx>=order.length) return; const it=order[sIdx]; const fb=$('sortFb'); if(y===it.y){ sOk++; fb.innerHTML='⭕ 정답! '+it.why; fb.className='sort-fb ok'; } else { fb.innerHTML='❌ '+(it.y?'자동화입니다. ':'자동화가 아닙니다. ')+it.why; fb.className='sort-fb no'; } sIdx++; setTimeout(sRender,100); }
+function sInit(){ order=[...ITEMS].sort(()=>Math.random()-.5); sIdx=0; sOk=0; $('sortFb').textContent=''; $('sortFb').className='sort-fb'; sRender(); }
+$('btnY').onclick=()=>sAnswer(true); $('btnN').onclick=()=>sAnswer(false); $('sortReset').onclick=sInit; sInit();
+
+['th-home','th-school','th-town'].forEach(id=>{ try{ const v=localStorage.getItem('ict-'+id); if(v) $(id).value=v; }catch(e){} });
+$('thSave').onclick=()=>{ ['th-home','th-school','th-town'].forEach(id=>{ try{ localStorage.setItem('ict-'+id,$(id).value);}catch(e){} }); $('thSaved').textContent='✔ 저장됨 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}); };
+
+(function(){
+  const items=[ {name:'바코드 스캐너',emoji:'📷',cat:'in'},{name:'밝기 센서',emoji:'🌞',cat:'in'},{name:'터치 센서',emoji:'👆',cat:'in'},{name:'초음파 센서',emoji:'📡',cat:'in'},{name:'온·습도 센서',emoji:'🌡️',cat:'in'},
+    {name:'결제 컴퓨터',emoji:'💻',cat:'proc'},{name:'마이크로비트',emoji:'🔲',cat:'proc'},{name:'아두이노',emoji:'🔷',cat:'proc'},
+    {name:'영수증 프린터',emoji:'🧾',cat:'out'},{name:'발광 다이오드(LED)',emoji:'💡',cat:'out'},{name:'서보 모터',emoji:'⚙️',cat:'out'},{name:'스피커(버저)',emoji:'🔊',cat:'out'} ];
+  const game=$('dndGame'), pool=game.querySelector('.dnd-pool'), result=game.querySelector('.dnd-result'); let dragEl=null;
+  function chip(it){ const c=document.createElement('div'); c.className='dnd-chip'; c.draggable=true; c.dataset.cat=it.cat; c.textContent=it.emoji+' '+it.name; c.addEventListener('dragstart',()=>{dragEl=c;c.classList.add('dragging');}); c.addEventListener('dragend',()=>c.classList.remove('dragging')); return c; }
+  function init(){ pool.innerHTML=''; game.querySelectorAll('.dropzone').forEach(z=>z.innerHTML=''); result.textContent=''; [...items].sort(()=>Math.random()-.5).forEach(it=>pool.appendChild(chip(it))); }
+  [...game.querySelectorAll('.dnd-zone'),pool].forEach(zone=>{ zone.addEventListener('dragover',e=>{e.preventDefault();zone.classList.add('dragover');}); zone.addEventListener('dragleave',()=>zone.classList.remove('dragover')); zone.addEventListener('drop',e=>{ e.preventDefault(); zone.classList.remove('dragover'); if(!dragEl) return; dragEl.classList.remove('ok','bad'); if(zone===pool) pool.appendChild(dragEl); else zone.querySelector('.dropzone').appendChild(dragEl); dragEl=null; }); });
+  function check(){ const rem=pool.querySelectorAll('.dnd-chip').length; if(rem){ result.innerHTML='<span style="color:#fbbf24">⚠️ 아직 '+rem+'개 카드가 남았어요.</span>'; return; }
+    let ok=0; game.querySelectorAll('.dnd-zone').forEach(z=>z.querySelectorAll('.dnd-chip').forEach(c=>{ if(c.dataset.cat===z.dataset.cat){c.classList.add('ok');c.classList.remove('bad');ok++;} else {c.classList.add('bad');c.classList.remove('ok');} }));
+    result.innerHTML= ok===items.length ? '<span style="color:#4ade80">🎉 '+ok+'/'+items.length+' 전부 정답! 입력·처리·출력을 정확히 구분했어요.</span>' : '<span style="color:#f87171">🔍 '+ok+'/'+items.length+' 정답. 힌트: 센서는 입력, 컴퓨터·보드는 처리, 빛·소리·움직임은 출력!</span>'; }
+  game.querySelector('.check-btn').onclick=check; game.querySelector('.reset-btn').onclick=init; init();
+  document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!['TEXTAREA','INPUT','SELECT'].includes(e.target.tagName)){ e.preventDefault(); check(); } });
+})();
+
+const PAIRS=[ {l:'👁️ 눈 — 빛을 봄',r:'🌞 밝기 센서',k:'eye'},{l:'👂 귀 — 소리를 들음',r:'🎤 소리 센서',k:'ear'},{l:'✋ 피부 — 닿음을 느낌',r:'👆 터치 센서',k:'skin'},{l:'🧠 뇌 — 판단하고 명령',r:'🔲 마이크로컨트롤러',k:'brain'},{l:'💪 팔 — 움직임',r:'⚙️ 서보 모터',k:'arm'},{l:'👄 입 — 소리를 냄',r:'🔊 스피커',k:'mouth'} ];
+let selL=null, mOk=0;
+PAIRS.forEach(p=>{ const d=document.createElement('div'); d.className='mitem'; d.dataset.k=p.k; d.innerHTML='<span>'+p.l+'</span>'; d.onclick=()=>{ if(d.classList.contains('done')) return; selL=p.k; document.querySelectorAll('#mLeft .mitem').forEach(x=>x.classList.toggle('sel',x===d)); $('matchFb').textContent='이제 오른쪽에서 짝을 고르세요.'; $('matchFb').className='match-fb'; }; $('mLeft').appendChild(d); });
+[...PAIRS].sort(()=>Math.random()-.5).forEach(p=>{ const d=document.createElement('div'); d.className='mitem'; d.dataset.k=p.k; d.innerHTML='<span>'+p.r+'</span>'; d.onclick=()=>{ if(d.classList.contains('done')) return; if(!selL){ $('matchFb').textContent='먼저 왼쪽(사람)을 고르세요.'; return; }
+  const fb=$('matchFb'); if(selL===p.k){ mOk++; document.querySelectorAll('.mitem[data-k="'+p.k+'"]').forEach(x=>{x.classList.add('done');x.classList.remove('sel');}); fb.textContent='⭕ 짝이 맞아요! ('+mOk+'/'+PAIRS.length+')'+(mOk===PAIRS.length?' 🎉 센서는 감각 기관, 액추에이터는 운동 기관!':''); fb.className='match-fb ok'; selL=null; }
+  else { fb.textContent='❌ 짝이 아니에요. 그 부품은 사람 몸의 어느 기관과 같은 일을 할까요?'; fb.className='match-fb no'; } }; $('mRight').appendChild(d); });
+
+const PIN_X={'0번 핀':90,'1번 핀':125,'2번 핀':160,'3V':195,'GND':230};
+const PIN_COL={pinG:'#94a3b8',pinV:'#dc2626',pinS:'#eab308'}, PIN_X0={pinG:132,pinV:160,pinS:188};
+function drawWires(){ const w=$('wires'); w.innerHTML=''; ['pinG','pinV','pinS'].forEach(id=>{ const v=$(id).value; if(!v) return; const x0=PIN_X0[id], x1=PIN_X[v]; const p=document.createElementNS('http://www.w3.org/2000/svg','path'); p.setAttribute('d','M'+x0+' 212 C '+x0+' 185, '+x1+' 185, '+x1+' 162'); p.setAttribute('stroke',PIN_COL[id]); w.appendChild(p); }); }
+['pinG','pinV','pinS'].forEach(id=>$(id).addEventListener('change',drawWires));
+$('pinCheck').onclick=()=>{ const g=$('pinG').value, v=$('pinV').value, s=$('pinS').value; const okG=g==='GND', okV=v==='3V', okS=['0번 핀','1번 핀','2번 핀'].includes(s); const fb=$('pinFb');
+  if(okG&&okV&&okS){ fb.innerHTML='<span style="color:#4ade80">🎉 올바른 연결! G→GND, V→3V, S→'+s+'. 이제 프로그램을 올리면 센서 값이 들어옵니다.</span>'; }
+  else { let m=[]; if(!okG) m.push('G(접지)는 <b>GND</b>에'); if(!okV) m.push('V(전원)는 <b>3V</b>에'); if(!okS) m.push('S(신호)는 <b>0~2번 핀</b>에'); fb.innerHTML='<span style="color:#f87171">❌ 다시 확인 — '+m.join(', ')+' 연결해야 해요.'+((v==='GND'||g==='3V')?' <b>전원과 접지가 바뀌면 부품이 탈 수 있어요!</b>':'')+'</span>'; } };
+
+const items=document.querySelectorAll('#mq .mq-item'); let done=0, ok=0;
+items.forEach(it=>{ const ans=it.dataset.answer, why=it.dataset.why, opts=it.querySelector('.mq-opts'), fb=it.querySelector('.mq-fb');
+  it.dataset.opts.split('|').forEach(o=>{ const b=document.createElement('button'); b.className='mq-btn'; b.textContent=o; b.onclick=()=>{ if(it.dataset.done) return; it.dataset.done='1'; done++; opts.querySelectorAll('.mq-btn').forEach(x=>x.disabled=true);
+    if(o===ans){ b.classList.add('correct'); ok++; fb.innerHTML='⭕ 정답! '+why; fb.className='mq-fb ok'; } else { b.classList.add('wrong'); opts.querySelectorAll('.mq-btn').forEach(x=>{ if(x.textContent===ans) x.classList.add('correct'); }); fb.innerHTML='❌ 정답은 「<b>'+ans+'</b>」. '+why; fb.className='mq-fb no'; }
+    if(done===items.length) $('mqScore').innerHTML='🎯 결과: <b style="color:#fde68a">'+ok+' / '+items.length+'</b>'+(ok>=items.length-1?' — 훌륭해요!':' — 4·5단계를 다시 보고 복습해 보세요.'); }; opts.appendChild(b); }); });
+const SC=document.querySelectorAll('.sc').length;
+document.querySelectorAll('.sc').forEach(c=>c.addEventListener('change',()=>{ const n=document.querySelectorAll('.sc:checked').length; const p=$('scProgress'); p.textContent='체크: '+n+' / '+SC; if(n===SC) p.textContent+=' — 🌟 완벽! 부품 실험실로 출발!'; }));
+</script>
+<a href="index.html" title="처음 화면으로" style="position:fixed;right:18px;bottom:18px;z-index:9999;display:inline-flex;align-items:center;gap:6px;background:#38bdf8;color:#0f172a;font-weight:800;font-size:.9rem;text-decoration:none;border-radius:999px;padding:10px 16px;box-shadow:0 6px 18px rgba(0,0,0,.35);font-family:'Segoe UI','Malgun Gothic',sans-serif">🏠 홈</a>
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5차시 — 형성평가 (인공지능 툴 제작·자동화)</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI','Malgun Gothic',sans-serif; background:linear-gradient(160deg,#0f172a,#1e293b); color:#e2e8f0; min-height:100vh; }
+.container { max-width:820px; margin:0 auto; padding:20px 18px 80px; }
+.top-nav { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:8px; }
+.top-nav a { color:#7dd3fc; text-decoration:none; font-size:.9rem; }
+h1 { color:#c4b5fd; font-size:1.5rem; margin-bottom:6px; }
+.lesson-tag { display:inline-block; background:#a78bfa; color:#1e293b; font-weight:800; border-radius:8px; padding:3px 12px; font-size:.8rem; margin-bottom:10px; }
+.unit-tag { display:inline-block; background:#334155; color:#94a3b8; border-radius:8px; padding:3px 10px; font-size:.75rem; margin-left:6px; }
+.progress-wrap { background:#1e293b; border-radius:999px; height:12px; margin:18px 0 6px; overflow:hidden; border:1px solid #475569; }
+.progress-bar { height:100%; background:linear-gradient(90deg,#a78bfa,#7c3aed); width:0; transition:width .4s; }
+.progress-label { font-size:.8rem; color:#94a3b8; text-align:right; margin-bottom:16px; }
+.panel { background:rgba(30,41,59,.8); border:1px solid #475569; border-radius:18px; padding:28px; }
+.start-panel { text-align:center; }
+.start-panel h2 { color:#fbbf24; margin-bottom:14px; }
+.start-panel p { color:#cbd5e1; line-height:1.8; font-size:.93rem; margin-bottom:8px; }
+.hint-box { background:rgba(167,139,250,.08); border:1px solid rgba(167,139,250,.3); border-radius:12px; padding:14px 18px; margin:18px auto; max-width:560px; font-size:.85rem; line-height:1.7; text-align:left; }
+.hint-box b { color:#c4b5fd; }
+.pre-est { display:flex; align-items:center; gap:10px; justify-content:center; flex-wrap:wrap; margin:14px 0; font-size:.9rem; }
+.pre-est select { background:#1e293b; color:#fde68a; border:1px solid #64748b; border-radius:8px; padding:6px 12px; font-family:inherit; font-size:.9rem; }
+.q-domain { display:inline-block; font-size:.75rem; padding:3px 12px; border-radius:999px; margin-bottom:12px; font-weight:700; }
+.q-domain.d1 { background:rgba(251,191,36,.15); color:#fbbf24; }
+.q-domain.d2 { background:rgba(56,189,248,.15); color:#7dd3fc; }
+.q-domain.d3 { background:rgba(74,222,128,.15); color:#86efac; }
+.q-text { font-size:1.08rem; line-height:1.7; margin-bottom:20px; font-weight:600; }
+.q-text .qnum { color:#a78bfa; }
+.opts { display:flex; flex-direction:column; gap:10px; margin-bottom:20px; }
+.opt { background:#334155; border:2px solid #64748b; border-radius:12px; padding:13px 16px; cursor:pointer; font-size:.95rem; transition:.2s; display:flex; align-items:center; gap:12px; font-family:inherit; color:#e2e8f0; text-align:left; width:100%; line-height:1.5; }
+.opt:hover:not(:disabled) { border-color:#a78bfa; }
+.opt .onum { background:#1e293b; width:26px; height:26px; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:.85rem; flex-shrink:0; color:#94a3b8; }
+.opt.selected { border-color:#a78bfa; background:#3b3663; } .opt.selected .onum { background:#a78bfa; color:#1e293b; }
+.opt.correct { border-color:#4ade80; background:#14532d; } .opt.correct .onum { background:#4ade80; color:#1e293b; }
+.opt.wrong { border-color:#f87171; background:#7f1d1d; } .opt.wrong .onum { background:#f87171; color:#1e293b; }
+.opt:disabled { cursor:default; }
+.conf-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:20px; }
+.conf-label { font-size:.88rem; color:#c4b5fd; font-weight:600; }
+.conf-btn { background:#334155; color:#cbd5e1; border:2px solid #64748b; border-radius:999px; padding:8px 18px; font-size:.85rem; cursor:pointer; font-family:inherit; transition:.2s; }
+.conf-btn:hover:not(:disabled) { border-color:#c4b5fd; }
+.conf-btn.sel { background:#4c1d95; border-color:#a78bfa; color:#e9d5ff; font-weight:700; }
+.conf-btn:disabled { cursor:default; opacity:.8; }
+.conf-hint { font-size:.75rem; color:#64748b; width:100%; }
+.action-row { display:flex; gap:10px; align-items:center; }
+.btn-check { background:linear-gradient(135deg,#a78bfa,#7c3aed); color:#f8fafc; font-weight:800; border:none; border-radius:12px; padding:13px 30px; font-size:1rem; cursor:pointer; font-family:inherit; transition:.2s; }
+.btn-check:hover:not(:disabled) { transform:translateY(-2px); box-shadow:0 6px 16px rgba(167,139,250,.35); }
+.btn-check:disabled { opacity:.4; cursor:default; }
+.key-hint { font-size:.78rem; color:#64748b; }
+.feedback { margin-top:18px; border-radius:12px; padding:14px 18px; font-size:.9rem; line-height:1.7; display:none; }
+.feedback.show { display:block; animation:fadeIn .3s; }
+.feedback.ok { background:rgba(74,222,128,.1); border:1px solid rgba(74,222,128,.4); }
+.feedback.no { background:rgba(248,113,113,.1); border:1px solid rgba(248,113,113,.4); }
+.feedback b.head { display:block; margin-bottom:6px; font-size:1rem; }
+.feedback.ok b.head { color:#4ade80; } .feedback.no b.head { color:#f87171; }
+.feedback .meta { margin-top:8px; font-size:.82rem; color:#c4b5fd; border-top:1px dashed #475569; padding-top:6px; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+.result-score { text-align:center; margin-bottom:24px; }
+.result-score .big { font-size:3rem; font-weight:800; color:#fbbf24; }
+.result-score .msg { color:#cbd5e1; font-size:1rem; margin-top:6px; }
+.r-sec-title { color:#c4b5fd; font-size:1.05rem; margin:26px 0 12px; }
+.domain-bars { display:flex; flex-direction:column; gap:12px; }
+.dbar-row { display:flex; align-items:center; gap:12px; font-size:.88rem; }
+.dbar-name { width:170px; flex-shrink:0; }
+.dbar-track { flex:1; background:#1e293b; height:16px; border-radius:999px; overflow:hidden; border:1px solid #475569; }
+.dbar-fill { height:100%; border-radius:999px; transition:width .8s; }
+.dbar-pct { width:60px; text-align:right; font-weight:700; }
+.cal-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.cal-cell { border-radius:12px; padding:14px; font-size:.85rem; line-height:1.6; border:1px solid; }
+.cal-cell h5 { font-size:.92rem; margin-bottom:6px; } .cal-cell .cnt { font-size:1.6rem; font-weight:800; }
+.cal-cell.good { background:rgba(74,222,128,.08); border-color:rgba(74,222,128,.4); } .cal-cell.good h5,.cal-cell.good .cnt { color:#4ade80; }
+.cal-cell.danger { background:rgba(248,113,113,.1); border-color:rgba(248,113,113,.5); } .cal-cell.danger h5,.cal-cell.danger .cnt { color:#f87171; }
+.cal-cell.lucky { background:rgba(251,191,36,.08); border-color:rgba(251,191,36,.4); } .cal-cell.lucky h5,.cal-cell.lucky .cnt { color:#fbbf24; }
+.cal-cell.aware { background:rgba(56,189,248,.08); border-color:rgba(56,189,248,.4); } .cal-cell.aware h5,.cal-cell.aware .cnt { color:#38bdf8; }
+.cal-note { margin-top:12px; font-size:.83rem; color:#94a3b8; line-height:1.65; background:rgba(15,23,42,.5); border-radius:10px; padding:12px 14px; }
+.cal-note b { color:#c4b5fd; }
+.est-box { margin-top:12px; background:rgba(251,191,36,.07); border:1px dashed rgba(251,191,36,.45); border-radius:10px; padding:12px 14px; font-size:.86rem; line-height:1.65; }
+.est-box b { color:#fbbf24; }
+.wrong-list { display:flex; flex-direction:column; gap:10px; }
+.wrong-item { background:rgba(248,113,113,.06); border:1px solid rgba(248,113,113,.3); border-radius:12px; padding:14px; font-size:.87rem; line-height:1.65; }
+.wrong-item b { color:#fca5a5; } .wrong-item .ans { color:#4ade80; }
+.review-reco { margin-top:16px; background:rgba(56,189,248,.08); border:1px solid rgba(56,189,248,.35); border-radius:12px; padding:14px 18px; font-size:.9rem; line-height:1.7; }
+.review-reco a { color:#7dd3fc; font-weight:700; }
+.reflect { margin-top:16px; background:rgba(167,139,250,.08); border:1px dashed rgba(167,139,250,.5); border-radius:12px; padding:14px 16px; }
+.reflect h4 { color:#c4b5fd; font-size:.95rem; margin-bottom:8px; }
+.reflect p { font-size:.85rem; color:#cbd5e1; line-height:1.6; margin-bottom:8px; }
+.reflect textarea { width:100%; min-height:70px; background:#0f172a; color:#e2e8f0; border:1px solid #64748b; border-radius:8px; padding:9px 11px; font-family:inherit; font-size:.86rem; resize:vertical; }
+.result-actions { text-align:center; margin-top:26px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+.btn-sub { background:#334155; color:#cbd5e1; border:1px solid #64748b; border-radius:10px; padding:11px 22px; font-size:.9rem; cursor:pointer; font-family:inherit; text-decoration:none; display:inline-block; }
+.hidden { display:none !important; }
+@media(max-width:560px){ .cal-grid{grid-template-columns:1fr} .dbar-name{width:110px;font-size:.78rem} }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top-nav">
+    <a href="sim_circuit.html">← 4차시: 회로 설계</a>
+    <a href="index.html">🏠 홈</a>
+  </div>
+  <span class="lesson-tag">5차시</span><span class="unit-tag">03 인공지능 툴 제작하기 · 04 정보 통신과 자동화</span>
+  <h1>📝 형성평가 — 인공지능 툴 제작과 자동화</h1>
+  <div class="progress-wrap"><div class="progress-bar" id="pbar"></div></div>
+  <div class="progress-label" id="plabel">시작 전</div>
+
+  <div class="panel start-panel" id="startPanel">
+    <h2>🎯 20문제 도전!</h2>
+    <p>1~4차시(프롬프트 엔지니어링 / 자동화와 마이크로컨트롤러 / LED·밝기 센서·서보 모터 등 전기·전자 부품)에서 배운 내용을 확인합니다.<br>각 문제마다 <b style="color:#c4b5fd">답</b>과 <b style="color:#c4b5fd">확신도</b>를 함께 선택해요.</p>
+    <div class="pre-est">🔮 <b>시작 전 예측</b> — 20문제 중 몇 개나 맞힐 것 같나요?
+      <select id="preEst"><option value="">선택</option><option value="5">7개 이하</option><option value="8">8~12개</option><option value="11">13~16개</option><option value="14">17~20개</option></select>
+    </div>
+    <div class="hint-box">
+      <b>🧠 확신도가 왜 중요할까?</b><br>
+      "내가 아는 것"과 "안다고 착각하는 것"을 구분하는 힘이 <b>메타인지</b>입니다. 결과에서 <b>예측 vs 실제</b>와 <b>확신도 정확도</b>를 함께 분석해 드려요!<br><br>
+      <b>📝 문제 형식:</b> 모든 문제가 <b>5지선다</b>입니다.<br>
+      <b>⌨️ 키보드:</b> 숫자키 <b>1~5</b> = 보기 선택 · <b>Q/W/E</b> = 확신도 · <b>Enter</b> = 확인/다음
+    </div>
+    <button class="btn-check" id="startBtn">평가 시작 (Enter)</button>
+  </div>
+
+  <div class="panel hidden" id="quizPanel">
+    <span class="q-domain" id="qDomain"></span>
+    <div class="q-text" id="qText"></div>
+    <div class="opts" id="qOpts"></div>
+    <div class="conf-row" id="confRow">
+      <span class="conf-label">🧠 확신도:</span>
+      <button class="conf-btn" data-c="high">😎 확실해요 (Q)</button>
+      <button class="conf-btn" data-c="mid">🤔 아마도? (W)</button>
+      <button class="conf-btn" data-c="low">🎲 찍었어요 (E)</button>
+      <span class="conf-hint">답과 확신도를 모두 선택해야 확인할 수 있어요</span>
+    </div>
+    <div class="action-row"><button class="btn-check" id="checkBtn" disabled>정답 확인</button><span class="key-hint">Enter ⏎</span></div>
+    <div class="feedback" id="feedback"></div>
+  </div>
+
+  <div class="panel hidden" id="resultPanel">
+    <div class="result-score"><div class="big" id="scoreBig"></div><div class="msg" id="scoreMsg"></div></div>
+    <div class="est-box" id="estBox"></div>
+    <h3 class="r-sec-title">📊 영역별 성취도</h3>
+    <div class="domain-bars" id="domainBars"></div>
+    <h3 class="r-sec-title">🧠 메타인지 분석 — 나는 나를 얼마나 알까?</h3>
+    <div class="cal-grid" id="calGrid"></div>
+    <div class="cal-note" id="calNote"></div>
+    <h3 class="r-sec-title" id="wrongTitle">📖 오답노트</h3>
+    <div class="wrong-list" id="wrongList"></div>
+    <div class="review-reco" id="reviewReco"></div>
+    <div class="reflect">
+      <h4>✍️ 성찰 — 다음에 더 잘하려면?</h4>
+      <p>「착각 주의」 문제가 있었다면 왜 확신했는지, 「감으로 맞힘」이 있었다면 무엇을 더 공부해야 하는지 적어 보세요.</p>
+      <textarea id="reflectTxt" placeholder="예) LED 극성을 확신하고 틀렸다. 긴 다리가 +극이라는 것을 실험실에서 다시 확인하겠다."></textarea>
+      <div style="margin-top:8px;display:flex;gap:8px;align-items:center"><button class="btn-sub" id="reflectSave">💾 저장</button><span id="reflectSaved" style="font-size:.78rem;color:#a78bfa"></span></div>
+    </div>
+    <div class="result-actions">
+      <button class="btn-check" id="retryBtn">다시 도전하기</button>
+      <a class="btn-sub" href="sim_components.html">🔬 부품 실험실 복습</a>
+      <a class="btn-sub" href="index.html">🏠 홈으로</a>
+    </div>
+  </div>
+</div>
+
+<script>
+/* domain: 1=프롬프트 엔지니어링(1차시) 2=자동화와 마이크로컨트롤러(2·4차시) 3=전기·전자 부품(3차시) */
+const QUESTIONS = [
+  { d:1, q:'인공지능 챗봇이 사용자 의도에 맞는 답을 내도록 <b>질문이나 명령을 설계·구성하는 과정</b>을 무엇이라 하는가?',
+    opts:['데이터 마이닝', '프롬프트 엔지니어링', '머신 러닝', '코딩', '디버깅'], a:1,
+    exp:'프롬프트(지시문) + 엔지니어링(설계) = 프롬프트 엔지니어링. 원하는 결과를 얻기 위해 지시문을 다듬는 과정입니다.' },
+  { d:1, q:'좋은 프롬프트의 구성 요소로 알맞지 <u>않은</u> 것은?',
+    opts:['역할 부여 ("너는 중학교 기술 선생님이야")', '목표·과제 ("3가지 아이디어를 제안해")', '배경 상황 ("중2 학생 대상 수업")', '출력 형식 ("표로 정리해")', '가능한 한 짧고 모호하게 쓰기'], a:4,
+    exp:'프롬프트는 구체적일수록 좋습니다. 역할·목표·배경·출력 형식·예시를 넣으면 답의 품질이 올라가요.' },
+  { d:1, q:'"학교 축제 포스터 문구 추천해 줘"라는 프롬프트에 챗봇이 엉뚱한 답을 했다. 가장 알맞은 수정은?',
+    opts:['같은 질문을 여러 번 반복한다', '"포스터"라는 단어를 지운다', '축제 이름·날짜·분위기·대상(중학생)·글자 수 등 조건을 추가한다', '영어로 바꿔서 묻는다', '다른 챗봇을 쓴다'], a:2,
+    exp:'결과가 마음에 들지 않으면 조건(배경·대상·형식)을 더 구체적으로 추가해 다시 묻는 것이 프롬프트 수정의 기본입니다.' },
+  { d:1, q:'겟GPT 같은 AI 툴 제작 플랫폼에서 <b>나만의 챗봇</b>을 만들 때 가장 먼저 해야 할 일은?',
+    opts:['챗봇 이름 꾸미기', '해결할 문제와 챗봇의 역할 정하기', '배포 링크 공유하기', '친구에게 자랑하기', '아이콘 고르기'], a:1,
+    exp:'문제 정의 → 역할 정하기 → 프롬프트 작성 → 테스트 → 수정(되먹임) → 공유 순서입니다. 무엇을 해결할지가 먼저예요.' },
+  { d:1, q:'인공지능 툴이 만든 결과물을 활용할 때 바람직한 태도는?',
+    opts:['결과가 항상 정확하므로 그대로 쓴다', '출처와 사실을 확인하고 내 판단으로 다듬는다', '내가 만든 것처럼 출처를 숨긴다', '개인 정보를 많이 넣을수록 좋다', '틀린 답이 나오면 다시 묻지 않는다'], a:1,
+    exp:'AI는 틀린 정보를 그럴듯하게 말할 수 있습니다. 사실 확인, 출처 밝히기, 개인 정보 보호가 중요해요.' },
+  { d:2, q:'<b>인간의 개입 없이</b> 기계와 시스템이 스스로 작업을 수행하는 것을 무엇이라 하는가?',
+    opts:['수동화', '자동화', '디지털화', '기계화', '표준화'], a:1,
+    exp:'자동화(automation) — 교과서 스스로 확인하기 ①번 정답. 사람이 조작하지 않아도 스스로 작동합니다.' },
+  { d:2, q:'다음 중 <b>자동화</b>의 예로 알맞지 <u>않은</u> 것은?',
+    opts:['사람이 다가가면 열리는 자동문', '어두워지면 켜지는 가로등', '설정 온도에 맞춰 스스로 켜지고 꺼지는 에어컨', '손으로 손잡이를 돌려 여는 창문', '버튼을 누르면 층을 찾아가는 엘리베이터'], a:3,
+    exp:'손으로 직접 돌려 여는 창문은 사람이 모든 과정을 조작하므로 자동화가 아닙니다.' },
+  { d:2, q:'자동문이 작동하는 과정을 입력 → 처리 → 출력으로 바르게 짝지은 것은?',
+    opts:['모터 → 센서 → 마이크로컨트롤러', '센서가 사람 감지 → 마이크로컨트롤러가 판단 → 모터가 문을 연다', '마이크로컨트롤러 → 모터 → 센서', '모터가 문을 연다 → 센서 감지 → 판단', '센서 → 모터 → 판단'], a:1,
+    exp:'입력(센서) → 처리(마이크로컨트롤러) → 출력(모터). 사람의 눈 → 뇌 → 팔과 같은 순서입니다.' },
+  { d:2, q:'프로그래밍이 가능한 입·출력 장치가 있는 <b>아주 작은 컴퓨터</b>로, 마이크로비트·아두이노가 대표적인 것은?',
+    opts:['센서', '액추에이터', '마이크로컨트롤러', '스피커', '저항'], a:2,
+    exp:'마이크로컨트롤러 — 센서 값을 읽어 판단하고 출력 부품에 명령을 내리는 자동화의 두뇌입니다.' },
+  { d:2, q:'마이크로비트에 3핀(G·V·S) 센서 모듈을 연결할 때 바른 연결은?',
+    opts:['G→3V, V→GND, S→0번 핀', 'G→GND, V→3V, S→0~2번 핀', 'G→0번 핀, V→GND, S→3V', 'G→GND, V→0번 핀, S→3V', '세 선을 모두 GND에'], a:1,
+    exp:'G(Ground)는 GND, V(전원)는 3V, S(Signal, 신호)는 0~2번 핀. 거꾸로 연결하면 부품이 망가질 수 있어요.' },
+  { d:3, q:'빛을 내는 반도체 소자로, 전기가 직접 빛으로 바뀌어 <b>에너지 효율이 높은</b> 출력 부품은?',
+    opts:['밝기 센서', '서보 모터', '발광 다이오드(LED)', '초음파 센서', '피에조 버저'], a:2,
+    exp:'발광 다이오드(LED) — 열로 빛을 내는 전구와 달리 전기가 곧바로 빛이 되어 효율이 높습니다.' },
+  { d:3, q:'LED의 극성에 대한 설명으로 옳은 것은?',
+    opts:['긴 다리가 −극, 짧은 다리가 +극이다', '긴 다리가 +극, 짧은 다리가 −극이다', '두 다리의 극성은 같다', '극성이 없어 어느 쪽으로 꽂아도 켜진다', '다리 길이와 극성은 관계가 없다'], a:1,
+    exp:'긴 다리 +극, 짧은 다리 −극. 다이오드는 한 방향으로만 전기를 흘려 거꾸로 꽂으면 켜지지 않습니다.' },
+  { d:3, q:'LED 색별 작동 전압을 비교했을 때 옳은 것은? (적 1.8~2.2V, 녹 2.2~3.4V, 청 3.0~3.4V, 백 3.0~3.6V)',
+    opts:['모든 색의 작동 전압이 같다', '빨간색이 가장 높은 전압이 필요하다', '파란색·흰색은 3V 이상이 필요하다', '초록색은 1V면 켜진다', '전압이 높을수록 LED는 무조건 안전하다'], a:2,
+    exp:'빨강은 약 2V면 켜지지만 파랑·흰색은 3V 이상이 필요합니다. 전압이 너무 높으면 타 버리므로 저항을 함께 써요.' },
+  { d:3, q:'<b>밝기 센서(CdS)</b>의 특징으로 옳은 것은?',
+    opts:['빛이 있으면 저항이 커지고 없으면 작아진다', '빛이 있으면 저항이 작아지고 없으면 커진다', '빛의 양과 저항은 관계가 없다', '긴 다리가 +극이다', '소리를 감지한다'], a:1,
+    exp:'황화카드뮴(CdS)은 빛을 받으면 저항이 작아집니다. 극성 구별이 없고, 자동 가로등·스마트폰 화면 밝기 조절에 쓰여요.' },
+  { d:3, q:'<b>서보 모터</b>가 일반 모터와 다른 가장 큰 특징은?',
+    opts:['소리를 낼 수 있다', '빛을 낼 수 있다', '0°~180° 범위에서 원하는 각도와 속도로 회전을 조절할 수 있다', '거리를 측정할 수 있다', '전기 없이 움직인다'], a:2,
+    exp:'서보 모터는 지정한 각도에서 정확히 멈춥니다. 로봇의 정밀 제어나 자동 물체 분류기에 쓰이는 이유예요.' },
+  { d:3, q:'초음파를 내보내고 물체에 반사되어 <b>되돌아온 시간 차</b>로 거리를 측정하는 센서는?',
+    opts:['터치 센서', '밝기 센서', '초음파 센서', '온·습도 센서', '기울기 센서'], a:2,
+    exp:'초음파 센서 — 3cm~400cm 거리 측정. 자동차 트렁크 발 감지, 로봇 청소기 장애물 감지에 활용됩니다.' },
+  { d:3, q:'손의 전류를 감지하는 <b>정전식</b> 방식으로 스마트폰 화면·도어락에 쓰이는 입력 부품은?',
+    opts:['터치 센서', 'LED', '서보 모터', '스피커', '초음파 센서'], a:0,
+    exp:'터치 센서 — 전도체(손)가 닿으면 인식합니다. 전기가 통하지 않는 장갑을 끼면 반응하지 않을 수 있어요.' },
+  { d:3, q:'다음 부품을 <b>입력(신호를 받아들임)</b>과 <b>출력(신호를 내보냄)</b>으로 바르게 나눈 것은?',
+    opts:['입력: LED, 서보 모터 / 출력: 밝기 센서, 터치 센서', '입력: 밝기 센서, 초음파 센서 / 출력: LED, 서보 모터, 스피커', '입력: 스피커 / 출력: 초음파 센서', '입력: 서보 모터 / 출력: 밝기 센서', '모두 출력 부품이다'], a:1,
+    exp:'센서는 입력, 빛·움직임·소리를 만드는 LED·서보 모터·스피커는 출력 부품입니다. 교과서 스스로 확인하기 ②번(X)과 같은 내용이에요.' },
+  { d:3, q:'전기 신호를 <b>소리</b>로 바꾸어 출력하며, 신호의 세기에 따라 높낮이와 크기가 달라지는 부품은?',
+    opts:['밝기 센서', '스피커(피에조 버저)', 'LED', '서보 모터', '마이크로컨트롤러'], a:1,
+    exp:'스피커·피에조 버저 — 전기 신호가 빠를수록(Hz가 클수록) 높은 소리가 납니다.' },
+  { d:2, q:'"어두운 복도에 불을 자동으로 켜는 장치"를 만들려 할 때 알맞은 부품 조합은?',
+    opts:['초음파 센서 + 스피커', '밝기 센서 + 마이크로비트 + LED', '터치 센서 + 서보 모터', '온도 센서 + LED', '소리 센서 + 서보 모터'], a:1,
+    exp:'빛의 양을 느끼는 밝기 센서(입력) → 마이크로비트가 "기준보다 어두우면"을 판단(처리) → LED 점등(출력).' },
+];
+const DOMAIN_NAMES = { 1:'프롬프트 엔지니어링', 2:'자동화·마이크로컨트롤러', 3:'전기·전자 부품' };
+const DOMAIN_CLASS = { 1:'d1', 2:'d2', 3:'d3' };
+const DOMAIN_LINK = { 1:'sim_prompt.html', 2:'sim_automation.html', 3:'sim_components.html' };
+const DOMAIN_COLOR = { 1:'#fbbf24', 2:'#7dd3fc', 3:'#86efac' };
+const DOMAINS = [1, 2, 3];
+const N = QUESTIONS.length;
+let order = [], idx = 0, answered = false, selOpt = null, selConf = null, records = [], preEst = '';
+const $ = id => document.getElementById(id);
+function startQuiz() { preEst = $('preEst').value; order = QUESTIONS.map((_, i) => i).sort(() => Math.random() - .5); idx = 0; records = []; $('startPanel').classList.add('hidden'); $('resultPanel').classList.add('hidden'); $('quizPanel').classList.remove('hidden'); showQuestion(); }
+function showQuestion() {
+  const q = QUESTIONS[order[idx]]; answered = false; selOpt = null; selConf = null;
+  $('pbar').style.width = (idx / N * 100) + '%'; $('plabel').textContent = '문제 ' + (idx + 1) + ' / ' + N;
+  $('qDomain').textContent = '📚 ' + DOMAIN_NAMES[q.d]; $('qDomain').className = 'q-domain ' + DOMAIN_CLASS[q.d];
+  $('qText').innerHTML = '<span class="qnum">Q' + (idx + 1) + '.</span> ' + q.q;
+  const optsEl = $('qOpts'); optsEl.innerHTML = '';
+  q.opts.forEach((o, i) => { const b = document.createElement('button'); b.className = 'opt'; b.innerHTML = '<span class="onum">' + (i + 1) + '</span><span>' + o + '</span>'; b.onclick = () => selectOpt(i); optsEl.appendChild(b); });
+  document.querySelectorAll('.conf-btn').forEach(b => { b.classList.remove('sel'); b.disabled = false; });
+  $('checkBtn').disabled = true; $('checkBtn').textContent = '정답 확인'; $('feedback').className = 'feedback'; $('feedback').innerHTML = '';
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+function selectOpt(i) { if (answered) return; selOpt = i; document.querySelectorAll('#qOpts .opt').forEach((b, j) => b.classList.toggle('selected', j === i)); updateCheckBtn(); }
+function selectConf(c) { if (answered) return; selConf = c; document.querySelectorAll('.conf-btn').forEach(b => b.classList.toggle('sel', b.dataset.c === c)); updateCheckBtn(); }
+function updateCheckBtn() { $('checkBtn').disabled = !(selOpt !== null && selConf !== null); }
+function checkAnswer() {
+  if (answered || selOpt === null || selConf === null) return; answered = true;
+  const q = QUESTIONS[order[idx]]; const correct = selOpt === q.a;
+  records.push({ d:q.d, correct, conf:selConf, qIdx:order[idx], picked:selOpt });
+  document.querySelectorAll('#qOpts .opt').forEach((b, j) => { b.disabled = true; if (j === q.a) b.classList.add('correct'); else if (j === selOpt && !correct) b.classList.add('wrong'); });
+  document.querySelectorAll('.conf-btn').forEach(b => b.disabled = true);
+  const fb = $('feedback'); fb.className = 'feedback show ' + (correct ? 'ok' : 'no');
+  let meta = correct && selConf === 'high' ? '🧠 확신 + 정답 — 진짜 실력이에요.' : correct ? '🧠 정답이지만 확신이 없었죠? 해설을 읽고 "왜" 맞는지 확실히 해 두세요.' : selConf === 'high' ? '🧠 <b>착각 주의!</b> 확신했는데 틀렸어요. 해설을 꼭 두 번 읽으세요.' : '🧠 모른다는 걸 알고 있었네요. 그것도 메타인지! 이제 해설로 채우면 됩니다.';
+  fb.innerHTML = '<b class="head">' + (correct ? '⭕ 정답입니다!' : '❌ 아쉬워요!') + '</b>' + q.exp + '<div class="meta">' + meta + '</div>';
+  $('checkBtn').disabled = false; $('checkBtn').textContent = idx + 1 < N ? '다음 문제 →' : '결과 보기 🎉';
+}
+function nextStep() { if (!answered) { checkAnswer(); return; } idx++; if (idx < N) showQuestion(); else showResult(); }
+function showResult() {
+  $('quizPanel').classList.add('hidden'); $('resultPanel').classList.remove('hidden'); $('pbar').style.width = '100%'; $('plabel').textContent = '완료!';
+  const total = records.length, score = records.filter(r => r.correct).length;
+  $('scoreBig').textContent = score + ' / ' + total;
+  $('scoreMsg').textContent = score === total ? '🏆 만점! 자동화 메이커 마스터!' : score >= 16 ? '🌟 훌륭해요! 조금만 더 다듬으면 완벽!' : score >= 11 ? '💪 좋은 출발! 오답 영역을 복습해요.' : '📚 아직 기초가 필요해요. 1차시부터 차근차근 다시!';
+  const RANGE = { '5':[0, 7], '8':[8, 12], '11':[13, 16], '14':[17, 20] };
+  if (preEst && RANGE[preEst]) { const [lo, hi] = RANGE[preEst]; const lbl = { '5':'7개 이하', '8':'8~12개', '11':'13~16개', '14':'17~20개' }[preEst];
+    $('estBox').innerHTML = score >= lo && score <= hi ? '🎯 <b>예측 적중!</b> 예측 「' + lbl + '」 → 실제 ' + score + '개. 자신의 이해 수준을 정확히 알고 있어요.' : score > hi ? '😮 <b>예측보다 잘했어요.</b> 예측 「' + lbl + '」 → 실제 ' + score + '개. 자신감을 가져도 좋아요.' : '⚠️ <b>예측보다 낮았어요.</b> 예측 「' + lbl + '」 → 실제 ' + score + '개. 아래 오답노트가 그 지도입니다.'; }
+  else $('estBox').innerHTML = '🔮 시작 전 예측을 선택하지 않았어요. 다음엔 먼저 예측해 보세요.';
+  const bars = $('domainBars'); bars.innerHTML = ''; const domainScores = {};
+  DOMAINS.forEach(d => { const rs = records.filter(r => r.d === d), ok = rs.filter(r => r.correct).length, pct = rs.length ? Math.round(ok / rs.length * 100) : 0; domainScores[d] = pct;
+    const row = document.createElement('div'); row.className = 'dbar-row'; row.innerHTML = '<span class="dbar-name">' + DOMAIN_NAMES[d] + '</span><div class="dbar-track"><div class="dbar-fill" style="width:0;background:' + DOMAIN_COLOR[d] + '"></div></div><span class="dbar-pct" style="color:' + DOMAIN_COLOR[d] + '">' + ok + '/' + rs.length + '</span>';
+    bars.appendChild(row); requestAnimationFrame(() => setTimeout(() => row.querySelector('.dbar-fill').style.width = pct + '%', 60)); });
+  const hi = r => r.conf === 'high';
+  const cells = { good:records.filter(r => hi(r) && r.correct).length, danger:records.filter(r => hi(r) && !r.correct).length, lucky:records.filter(r => !hi(r) && r.correct).length, aware:records.filter(r => !hi(r) && !r.correct).length };
+  $('calGrid').innerHTML = '<div class="cal-cell good"><h5>✅ 알고 있음</h5><span class="cnt">' + cells.good + '문제</span><br>확신 + 정답 — 진짜 실력!</div><div class="cal-cell danger"><h5>⚠️ 착각 주의!</h5><span class="cnt">' + cells.danger + '문제</span><br>확신 + 오답 — 가장 먼저 복습!</div><div class="cal-cell lucky"><h5>🍀 감으로 맞힘</h5><span class="cnt">' + cells.lucky + '문제</span><br>불확신 + 정답 — 개념을 다지면 진짜 실력.</div><div class="cal-cell aware"><h5>🧭 모름을 앎</h5><span class="cnt">' + cells.aware + '문제</span><br>불확신 + 오답 — 복습하면 OK!</div>';
+  const acc = Math.round((cells.good + cells.aware) / total * 100);
+  $('calNote').innerHTML = (cells.danger === 0 ? '👍 <b>착각이 없어요!</b> ' : '🔍 <b>「착각 주의」 ' + cells.danger + '문제</b>부터 오답노트로 확인하세요. ') + '<br><b>메타인지 정확도 ' + acc + '%</b> — (확신+정답) + (불확신+오답)의 비율.';
+  const wrongs = records.filter(r => !r.correct); const wl = $('wrongList'); wl.innerHTML = '';
+  if (!wrongs.length) { $('wrongTitle').textContent = '📖 오답노트 — 없음! 🎉'; wl.innerHTML = '<div style="color:#4ade80;font-size:.9rem">모든 문제를 맞혔습니다. 완벽해요!</div>'; }
+  else { $('wrongTitle').textContent = '📖 오답노트 (' + wrongs.length + '문제)';
+    wrongs.sort((a, b) => (b.conf === 'high') - (a.conf === 'high')).forEach(r => { const q = QUESTIONS[r.qIdx]; const div = document.createElement('div'); div.className = 'wrong-item';
+      div.innerHTML = '<b>Q. ' + q.q.replace(/<[^>]+>/g, '') + '</b><br>내 답: ' + q.opts[r.picked] + (r.conf === 'high' ? ' <span style="color:#f87171">(확신했음 ⚠️)</span>' : '') + '<br><span class="ans">정답: ' + q.opts[q.a] + '</span><br>' + q.exp + '<br><a href="' + DOMAIN_LINK[q.d] + '" style="color:#7dd3fc;font-size:.82rem">↗ ' + DOMAIN_NAMES[q.d] + ' 차시로 복습</a>'; wl.appendChild(div); }); }
+  const weakest = [...DOMAINS].sort((a, b) => domainScores[a] - domainScores[b])[0];
+  $('reviewReco').innerHTML = domainScores[weakest] === 100 ? '🎓 모든 영역을 완벽히 이해했어요! 축하합니다!' : '💡 <b>복습 추천:</b> 「' + DOMAIN_NAMES[weakest] + '」 영역이 가장 약해요 (' + domainScores[weakest] + '%). <a href="' + DOMAIN_LINK[weakest] + '">여기를 눌러 해당 차시로 이동</a>해 복습한 뒤 다시 도전해 보세요!';
+  try { const v = localStorage.getItem('ict-quiz2-reflect'); if (v) $('reflectTxt').value = v; } catch (e) {}
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+$('reflectSave').onclick = () => { try { localStorage.setItem('ict-quiz2-reflect', $('reflectTxt').value); } catch (e) {} $('reflectSaved').textContent = '✔ 저장됨 ' + new Date().toLocaleTimeString('ko-KR', { hour:'2-digit', minute:'2-digit' }); };
+$('startBtn').onclick = startQuiz; $('checkBtn').onclick = nextStep; $('retryBtn').onclick = startQuiz;
+document.querySelectorAll('.conf-btn').forEach(b => b.onclick = () => selectConf(b.dataset.c));
+document.addEventListener('keydown', e => {
+  if (document.activeElement && ['TEXTAREA', 'SELECT', 'INPUT'].includes(document.activeElement.tagName)) return;
+  if (!$('startPanel').classList.contains('hidden')) { if (e.key === 'Enter') { e.preventDefault(); startQuiz(); } return; }
+  if (!$('quizPanel').classList.contains('hidden')) {
+    if (['1', '2', '3', '4', '5'].includes(e.key) && !answered) { selectOpt(parseInt(e.key) - 1); return; }
+    const confMap = { q:'high', w:'mid', e:'low' };
+    if (confMap[e.key.toLowerCase()] && !answered) { selectConf(confMap[e.key.toLowerCase()]); return; }
+    if (e.key === 'Enter') { e.preventDefault(); if (!$('checkBtn').disabled) nextStep(); }
+    return;
+  }
+  if (!$('resultPanel').classList.contains('hidden') && e.key === 'Enter') { e.preventDefault(); startQuiz(); }
+});
+</script>
+<a href="index.html" title="처음 화면으로" style="position:fixed;right:18px;bottom:18px;z-index:9999;display:inline-flex;align-items:center;gap:6px;background:#38bdf8;color:#0f172a;font-weight:800;font-size:.9rem;text-decoration:none;border-radius:999px;padding:10px 16px;box-shadow:0 6px 18px rgba(0,0,0,.35);font-family:'Segoe UI','Malgun Gothic',sans-serif">🏠 홈</a>
+</body>
+</html>
